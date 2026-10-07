@@ -2261,10 +2261,26 @@ items = [
 ["items_end", "Items End", [("shield_round_a",0)], 0, 0, 1, 0, 0],
 
 ]
+
+# === MEIO 1493: S2 JAPANESE ASSETS INJECTION ===
+from meio_s2_items import s2_items
+items_end_index = -1
+for i in range(len(items)-1, -1, -1):
+    if items[i][0] == "items_end":
+        items_end_index = i
+        break
+if items_end_index >= 0:
+    items[items_end_index:items_end_index] = s2_items
+else:
+    items.extend(s2_items)
+# === END MEIO 1493 INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "items"
     var_set = { "items" : items }
+
+
     from modmerger import modmerge
     modmerge(var_set)
 except:
