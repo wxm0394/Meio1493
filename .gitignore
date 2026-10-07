@@ -1,0 +1,6 @@
+*.pyc
+*.pyo
+__pycache__/
+_build_output/
+*.log
+.DS_Store
