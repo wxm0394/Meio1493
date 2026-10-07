@@ -2262,17 +2262,17 @@ items = [
 
 ]
 
-# === MEIO 1493: S2 JAPANESE ASSETS INJECTION ===
-from meio_s2_items import s2_items
+# === MEIO 1493: S2 ONR SAMPLE TRIAL INJECTION ===
+from onr_items import onr_items
 items_end_index = -1
 for i in range(len(items)-1, -1, -1):
     if items[i][0] == "items_end":
         items_end_index = i
         break
 if items_end_index >= 0:
-    items[items_end_index:items_end_index] = s2_items
+    items[items_end_index:items_end_index] = onr_items
 else:
-    items.extend(s2_items)
+    items.extend(onr_items)
 # === END MEIO 1493 INJECTION ===
 
 # modmerger_start version=201 type=2
