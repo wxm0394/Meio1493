@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_game_menus import *
 from header_parties import *
 from header_items import *
@@ -3622,6 +3623,15 @@ TOTAL:  {reg5}"),
        [(jump_to_menu, "mnu_cheat_find_item"),]
        ),
 
+      ("camp_cheat_get_onr_sample",[], "【1493测试】直接将大铠/乌帽子/薙刀放入背包",
+       [
+         (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
+         (troop_add_item, "trp_player", "itm_onr_samurai_eboshi"),
+         (troop_add_item, "trp_player", "itm_gk_naginata_1"),
+         (display_message, "@[明应1493] 已将 大铠、乌帽子、薙刀 直接放入物品栏！"),
+        ]
+       ),
+
       ("camp_cheat_0",[],"{!}Increase player RTR.",
        [
           (try_begin),
@@ -3980,6 +3990,15 @@ TOTAL:  {reg5}"),
        ]
        ),
 
+      ("cheat_find_item_jump_meio",[], "【明应1493】直达新增日式装备范围 (864 - 930)",
+       [
+        (assign, "$cheat_find_item_range_begin", "itm_onr_o_yoroi_a"),
+        (val_div, "$cheat_find_item_range_begin", max_inventory_items),
+        (val_mul, "$cheat_find_item_range_begin", max_inventory_items),
+        (jump_to_menu, "mnu_cheat_find_item"),
+       ]
+       ),
+
        ("cheat_find_item_choose_this",[], "{!}Choose from this range.",
        [
         (troop_clear_inventory, "trp_find_item_cheat"),
@@ -4094,6 +4113,15 @@ TOTAL:  {reg5}"),
 			 #
      ],
     [
+
+      ("action_get_onr_sample",[], "【1493测试】直接获取小样装备 (大铠/乌帽子/薙刀)",
+       [
+         (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
+         (troop_add_item, "trp_player", "itm_onr_samurai_eboshi"),
+         (troop_add_item, "trp_player", "itm_gk_naginata_1"),
+         (display_message, "@[明应1493] 已将 大铠、乌帽子、薙刀 直接放入物品栏！"),
+        ]
+       ),
 
       ("camp_recruit_prisoners",
        [(troops_can_join, 1),
@@ -14712,6 +14740,14 @@ TOTAL:  {reg5}"),
        [
            (jump_to_menu,"mnu_town_trade_assessment_begin"),
         ]),
+
+      ("meio_refresh_merchants", [],
+       "【明应1493测试】立即刷新本镇武器店与防具店库存",
+       [
+         (call_script, "script_refresh_center_weaponsmiths"),
+         (call_script, "script_refresh_center_armories"),
+         (display_message, "@[明应1493] 已刷新所有城镇武器店与防具店库存！"),
+       ]),
 
       ("trade_with_arms_merchant",[(party_slot_ge, "$current_town", slot_town_weaponsmith, 1)],
        "Trade with the arms merchant.",
