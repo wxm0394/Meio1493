@@ -51,3 +51,8 @@
 3. 外来资产一律加前缀（gk_ 下克上，tp_ Tainted Paths），不覆盖已有 ID。
 4. 材质和着色器使用 Linux 原生渲染能接受的写法，不引入 Windows 专用着色器。
 5. 每个会话结束时必须能编译通过。
+
+## 运行故障修复记录 (2026-10-08)
+- 现象：启动游戏报 `Error: Unable to open Modules/Meio1493/map.txt` 并跳出。
+- 根因：`map.txt`、`game_variables.txt`、`game_variables_pop.txt` 属于非源码编译生成的静态预制数据，在初次建立基线复制资产时遗漏。
+- 修复：从底座同步补齐上述 3 个文件；将 `~/.mbwarband/last_module_warband` 默认指向 `Meio1493`；经测试引擎加载通过。
