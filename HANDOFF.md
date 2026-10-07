@@ -57,3 +57,8 @@
 3. 外来资产一律加前缀（gk_ 下克上，onr_ Onin no Ran，tp_ Tainted Paths），不覆盖已有 ID。
 4. 材质和着色器使用 Linux 原生渲染能接受的写法，不引入 Windows 专用着色器。
 5. 每个会话结束时必须能编译通过。
+
+## 运行故障修复记录 (2026-10-08 第二次)
+- 现象：载入游戏时触发 `zsh: segmentation fault (core dumped) ./mb_warband_linux` 闪退。
+- 根因：`onr_Kabuto_variants.brf` 属于《Onin no Ran》1011 时代的废弃未完成草稿（原模组 module.ini 实际未加载该文件），内部包含空字符串名称的坏材质纹理 (`get_object failed for texture: `)，导致 Linux OpenGL 引擎空指针解引用崩溃。
+- 修复：从 `module.ini` 中彻底拔除 `onr_Kabuto_variants`，删除该损毁 BRF；实际所需乌帽子与笠錣兜网格由 `onr_items1.brf` 完整提供。实测启动渲染 798 帧全通，崩溃排除。
