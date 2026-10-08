@@ -78123,12 +78123,11 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
 
   (assign, ":end", 0),
   (try_begin),
-    (lt, ":roller", 0),
-    (assign, ":roller", "trp_player"),
-  (try_end),
-  (try_begin),
-    (lt, ":target", 0),
-    (assign, ":target", "trp_player"),
+    (ge, "$cheat_mode", 1),
+    (assign, reg0, ":difmod"),
+    (assign, reg1, ":target"),
+    (assign, reg2, ":roller"),
+    (display_message, "@DEBUG [roll_for_charisma]: difmod={reg0}, target={reg1}, roller={reg2}"),
   (try_end),
 
     (store_attribute_level, ":cha", ":roller", ca_charisma),
