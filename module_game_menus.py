@@ -3622,7 +3622,7 @@ TOTAL:  {reg5}"),
       ("camp_cheat_find_item",[], "Find an item...",
        [(jump_to_menu, "mnu_cheat_find_item"),]
        ),
-
+    ] + ([
       ("camp_cheat_get_onr_sample",[], "【1493测试】直接将和风全套小样放入背包(大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
        [
          (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
@@ -3636,6 +3636,7 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+    ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_cheat_0",[],"{!}Increase player RTR.",
        [
@@ -3994,8 +3995,8 @@ TOTAL:  {reg5}"),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
-
-      ("cheat_find_item_jump_meio",[], "【明应1493】直达新增日式装备范围 (864 - 930)",
+    ] + ([
+      ("cheat_find_item_jump_meio",[], "【明应1493】直达新增日式装备范围",
        [
         (assign, "$cheat_find_item_range_begin", "itm_onr_o_yoroi_a"),
         (val_div, "$cheat_find_item_range_begin", max_inventory_items),
@@ -4003,6 +4004,7 @@ TOTAL:  {reg5}"),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
+    ] if ONR_DEBUG_MENUS else []) + [
 
        ("cheat_find_item_choose_this",[], "{!}Choose from this range.",
        [
@@ -4117,8 +4119,7 @@ TOTAL:  {reg5}"),
 			 (assign, "$g_current_opened_troop_dthehun", "$g_player_troop"),
 			 #
      ],
-    [
-
+    ([
       ("action_get_onr_sample",[], "【1493测试】直接获取和风全套小样 (大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
        [
          (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
@@ -4132,6 +4133,7 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+    ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_recruit_prisoners",
        [(troops_can_join, 1),
@@ -14750,7 +14752,7 @@ TOTAL:  {reg5}"),
        [
            (jump_to_menu,"mnu_town_trade_assessment_begin"),
         ]),
-
+    ] + ([
       ("meio_refresh_merchants", [],
        "【明应1493测试】立即刷新本镇武器店与防具店库存",
        [
@@ -14758,6 +14760,7 @@ TOTAL:  {reg5}"),
          (call_script, "script_refresh_center_armories"),
          (display_message, "@[明应1493] 已刷新所有城镇武器店与防具店库存！"),
        ]),
+    ] if ONR_DEBUG_MENUS else []) + [
 
       ("trade_with_arms_merchant",[(party_slot_ge, "$current_town", slot_town_weaponsmith, 1)],
        "Trade with the arms merchant.",

@@ -78,3 +78,5 @@
 3. 外来资产一律加前缀（gk_ 下克上，onr_ Onin no Ran，tp_ Tainted Paths），不覆盖已有 ID。
 4. 材质和着色器使用 Linux 原生渲染能接受的写法，不引入 Windows 专用着色器。
 5. 每个会话结束时必须能编译通过。
+6. 测试菜单开关 `ONR_DEBUG_MENUS` (在 `module_constants.py`)：发布前必须保持 0。
+

@@ -1,8 +1,12 @@
+# -*- coding: utf-8 -*-
 from ID_items import *
 from ID_quests import *
 from ID_factions import *
 
 from compiler import *
+
+# MEIO 1493 Debug switches (发布前必须保持 0)
+ONR_DEBUG_MENUS = 0
 ##############################################################
 # These constants are used in various files.
 # If you need to define a value that will be used in those files,
