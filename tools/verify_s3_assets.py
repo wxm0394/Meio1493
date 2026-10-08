@@ -29,7 +29,9 @@ NEW_MALE_HAIRS = [
 ]
 
 NEW_FEMALE_HAIRS = [
-    "gekokujo_woman_hair_%d" % i for i in range(1, 10)
+    "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
+    "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
+    "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11"
 ]
 
 NEW_MALE_FACES = [
@@ -155,16 +157,23 @@ def verify():
     face_mats = parse_brf_materials(faces_brf)
     face_mats.update(parse_brf_materials(jouraku_faces_brf))
 
-    # 4. 检查 24 款发型网格
-    all_hairs = NEW_MALE_HAIRS + NEW_FEMALE_HAIRS
+    with open(jouraku_faces_brf, 'rb') as f:
+        jouraku_data = f.read()
+
+    # 4. 检查 24 款发型网格 (15 男 在 gk_gekokujo_hair / 9 女 在 gk_new_faces_n_things)
     mesh_err = 0
-    for h in all_hairs:
+    for h in NEW_MALE_HAIRS:
         pat = struct.pack('<I', len(h)) + h.encode('ascii')
         if pat not in hair_data:
-            errors.append("发型网格不存在于 gk_gekokujo_hair.brf: %s" % h)
+            errors.append("男发网格不存在于 gk_gekokujo_hair.brf: %s" % h)
+            mesh_err += 1
+    for h in NEW_FEMALE_HAIRS:
+        pat = struct.pack('<I', len(h)) + h.encode('ascii')
+        if pat not in jouraku_data:
+            errors.append("女发网格不存在于 gk_new_faces_n_things.brf: %s" % h)
             mesh_err += 1
     if mesh_err == 0:
-        print("[PASS] 全部 24 款发型网格在 gk_gekokujo_hair.brf 中核验通过 (%d 男 / %d 女)" % (len(NEW_MALE_HAIRS), len(NEW_FEMALE_HAIRS)))
+        print("[PASS] 全部 24 款发型网格核验通过 (%d 男 在 gk_gekokujo_hair / %d 女 在 gk_new_faces_n_things)" % (len(NEW_MALE_HAIRS), len(NEW_FEMALE_HAIRS)))
 
     # 5. 检查 7 款脸部材质及其全部关联贴图 (diffA, diffB, bump, enviro, spec)
     all_faces = NEW_MALE_FACES + NEW_FEMALE_FACES

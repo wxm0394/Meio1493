@@ -67,7 +67,7 @@
 | 序号 | 兵种 ID | 兵种名称 | 性别 | 键值 | 槽位 | 原始索引 | 改前解析 (s2_done) | 改后解析 (当前) | 变化影响评估 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `Galeas` | Galeas | male | `fk1` | 脸贴图 | **32** | `manface_mideast2` | `manface_asian2` | 符合预期：东亚脸原位承接 |
-| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_p` | `gekokujo_woman_hair_1` | 符合预期：和式发型原位承接 |
+| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_p` | `FCO_ponytail` | 符合预期：和式发型原位承接 |
 | 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
 | 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
 | 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
@@ -90,7 +90,7 @@
 | 序号 | 兵种 ID | 兵种名称 | 性别 | 键值 | 槽位 | 原始索引 | 改前截断 (s2_done) | 改后截断 (当前) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `Galeas` | Galeas | male | `fk1` | 脸贴图 | **32** | `manface_white3` | `gekokujo_manface_asian3` |
-| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_t_new` | `gekokujo_woman_hair_1` |
+| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_t_new` | `FCO_ponytail` |
 | 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
 | 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
 | 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |

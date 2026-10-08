@@ -238,10 +238,10 @@ skins = [
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
      "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-     # S3: Gekokujo Japanese female hairs (9)
-     "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
-     "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
-     "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
+     # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
+     "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
+     "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
+     "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
      ],
      ["lucheyelashes", "lucheyelashes_mascara"],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
@@ -372,10 +372,10 @@ skins = [
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-        # S3: Gekokujo Japanese female hairs (9)
-        "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
-        "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
-        "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
+        # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
+        "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
+        "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
+        "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
         ],
      ["lucheyelashes", "lucheyelashes_mascara"],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
@@ -462,10 +462,10 @@ skins = [
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-        # S3: Gekokujo Japanese female hairs (9)
-        "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
-        "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
-        "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
+        # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
+        "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
+        "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
+        "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
         ],
      ["lucheyelashes", "lucheyelashes_mascara"],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
