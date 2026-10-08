@@ -78117,9 +78117,28 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
  # (call_script, "script_roll_for_charisma", Difficulty_Modifier, Target_Troop, Propositioning_Troop),
  # Outputs none
  ("roll_for_charisma", [
-  (store_trigger_param_1, ":difmod"),
-  (store_trigger_param_2, ":target"), # Should default to 0, which is the player troop
-  (store_trigger_param_3, ":roller"),
+  (store_script_param, ":difmod", 1),
+  (store_script_param, ":target", 2),
+  (store_script_param, ":roller", 3),
+
+  (try_begin),
+    (lt, ":roller", 0),
+    (try_begin),
+      (ge, "$cheat_mode", 1),
+      (assign, reg0, ":roller"),
+      (display_message, "@DEBUG [roll_for_charisma]: invalid roller={reg0}, fallback to trp_player"),
+    (try_end),
+    (assign, ":roller", "trp_player"),
+  (try_end),
+  (try_begin),
+    (lt, ":target", 0),
+    (try_begin),
+      (ge, "$cheat_mode", 1),
+      (assign, reg0, ":target"),
+      (display_message, "@DEBUG [roll_for_charisma]: invalid target={reg0}, fallback to $g_talk_troop"),
+    (try_end),
+    (assign, ":target", "$g_talk_troop"),
+  (try_end),
 
   (assign, ":end", 0),
   (try_begin),
