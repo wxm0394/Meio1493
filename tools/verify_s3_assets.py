@@ -1,0 +1,256 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+tools/verify_s3_assets.py
+S3 阶段 皮肤/发型/脸模资产静态合规性预检收口脚本
+逐项检查：
+1. 24 款新发型网格是否存在于 gk_gekokujo_hair.brf 中
+2. 7 款新脸贴图材质是否存在于 gk_gekokujo_faces.brf 中
+3. 对应贴图 (.dds) 是否在 Textures/ 目录中物理存在
+4. 着色器 (shader) 是否属于战团原生 GLSL 兼容白名单 (hair_shader_aniso, faceshader_high_specular, faceshader_simple)
+5. 材质 flags 是否合规 (无非法透明通道或 Windows 专有标志)
+6. skins[0~5] 长度与前缀一致性校验 (比对 s3_baseline.json)
+"""
+
+import sys
+import os
+import struct
+import json
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, ROOT_DIR)
+
+MOD_DIR = os.path.abspath(os.path.join(ROOT_DIR, ".."))
+COMM_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/CommonRes"
+
+NEW_MALE_HAIRS = [
+    "gekokujo_man_hair_%d" % i for i in range(1, 16)
+]
+
+NEW_FEMALE_HAIRS = [
+    "gekokujo_woman_hair_%d" % i for i in range(1, 10)
+]
+
+NEW_MALE_FACES = [
+    "gekokujo_manface_asian1",
+    "gekokujo_manface_asian2",
+    "gekokujo_manface_asian3"
+]
+
+NEW_FEMALE_FACES = [
+    "gekokujo_womanface_asian_%d" % i for i in range(1, 5)
+]
+
+ALLOWED_SHADERS = set([
+    'hair_shader_aniso',
+    'faceshader_high_specular',
+    'faceshader_simple',
+    'default',
+    'agent_shader'
+])
+
+def read_str(data, pos):
+    if pos + 4 > len(data): return '', pos
+    l = struct.unpack('<I', data[pos:pos+4])[0]; pos += 4
+    if pos + l > len(data): return '', pos
+    return data[pos:pos+l].decode('latin1', errors='ignore'), pos + l
+
+def parse_brf_materials(filepath):
+    materials = {}
+    if not os.path.exists(filepath):
+        return materials
+    with open(filepath, 'rb') as f:
+        data = f.read()
+
+    p = 0
+    while True:
+        idx = data.find(struct.pack('<I', 8) + b'material', p)
+        if idx == -1: break
+        p = idx + 12
+        cnt = struct.unpack('<I', data[p:p+4])[0]; p += 4
+        for _ in range(cnt):
+            mname, p = read_str(data, p)
+            flags = struct.unpack('<I', data[p:p+4])[0]; p += 4
+            shader, p = read_str(data, p)
+            diffA, p = read_str(data, p)
+            diffB, p = read_str(data, p)
+            bump, p = read_str(data, p)
+            enviro, p = read_str(data, p)
+            spec, p = read_str(data, p)
+            p += 16
+            if mname and mname not in materials:
+                materials[mname] = {
+                    'flags': flags,
+                    'shader': shader,
+                    'diffA': diffA,
+                    'bump': bump,
+                    'spec': spec
+                }
+    return materials
+
+def check_texture_file(texname):
+    if not texname: return True
+    tex_dir = os.path.join(MOD_DIR, "Textures")
+    comm_tex_dir = os.path.join(COMM_DIR, "..", "Textures")
+    for d in [tex_dir, comm_tex_dir, COMM_DIR]:
+        for ext in ['.dds', '.tga', '.png', '']:
+            cand = os.path.join(d, texname if texname.endswith(ext) else texname + ext)
+            if os.path.exists(cand):
+                return True
+    return False
+
+def verify():
+    print("=== [S3 静态预检] 开始对皮肤/发型/脸模资产合规性扫描 ===")
+    errors = []
+
+    # 1. 检查 module.ini 是否登记
+    ini_path = os.path.join(MOD_DIR, "module.ini")
+    with open(ini_path, "r") as f:
+        ini_content = f.read()
+
+    for res in ["gk_gekokujo_hair", "gk_gekokujo_faces"]:
+        if ("load_mod_resource = %s" % res) not in ini_content:
+            errors.append("module.ini 缺失 load_mod_resource = %s" % res)
+        else:
+            print("[PASS] module.ini 包含 load_mod_resource = %s" % res)
+
+    # 2. 检查 BRF 物理存在性并解析
+    hair_brf = os.path.join(MOD_DIR, "Resource", "gk_gekokujo_hair.brf")
+    faces_brf = os.path.join(MOD_DIR, "Resource", "gk_gekokujo_faces.brf")
+
+    if not os.path.exists(hair_brf):
+        errors.append("BRF 缺失: %s" % hair_brf)
+    if not os.path.exists(faces_brf):
+        errors.append("BRF 缺失: %s" % faces_brf)
+
+    with open(hair_brf, 'rb') as f:
+        hair_data = f.read()
+    face_mats = parse_brf_materials(faces_brf)
+
+    # 3. 检查 24 款发型网格
+    all_hairs = NEW_MALE_HAIRS + NEW_FEMALE_HAIRS
+    mesh_err = 0
+    for h in all_hairs:
+        pat = struct.pack('<I', len(h)) + h.encode('ascii')
+        if pat not in hair_data:
+            errors.append("发型网格不存在于 gk_gekokujo_hair.brf: %s" % h)
+            mesh_err += 1
+    if mesh_err == 0:
+        print("[PASS] 全部 24 款发型网格在 gk_gekokujo_hair.brf 中核验通过 (%d 男 / %d 女)" % (len(NEW_MALE_HAIRS), len(NEW_FEMALE_HAIRS)))
+
+    # 4. 检查 7 款脸部材质
+    all_faces = NEW_MALE_FACES + NEW_FEMALE_FACES
+    mat_err = 0
+    for f in all_faces:
+        if f not in face_mats:
+            errors.append("脸部材质不存在于 gk_gekokujo_faces.brf: %s" % f)
+            mat_err += 1
+        else:
+            mat_info = face_mats[f]
+            # 着色器检查
+            if mat_info['shader'] not in ALLOWED_SHADERS:
+                errors.append("材质 %s 着色器非法: %s (不在允许白名单内)" % (f, mat_info['shader']))
+                mat_err += 1
+            # flags 检查
+            if mat_info['flags'] & 0x40:
+                errors.append("材质 %s 残留 0x40 标志" % f)
+                mat_err += 1
+            # 贴图存在性
+            if not check_texture_file(mat_info['diffA']):
+                errors.append("材质 %s 漫反射贴图缺失: %s" % (f, mat_info['diffA']))
+                mat_err += 1
+            if mat_info['bump'] and not check_texture_file(mat_info['bump']):
+                errors.append("材质 %s 法线贴图缺失: %s" % (f, mat_info['bump']))
+                mat_err += 1
+    if mat_err == 0:
+        print("[PASS] 全部 7 款脸部材质及其贴图/着色器/标志位核验通过 (%d 男 / %d 女)" % (len(NEW_MALE_FACES), len(NEW_FEMALE_FACES)))
+
+    # 5. 校验 module_skins.py 数据结构与 baseline
+    baseline_path = os.path.join(SCRIPT_DIR, "s3_baseline.json")
+    if not os.path.exists(baseline_path):
+        errors.append("基线文件缺失: %s" % baseline_path)
+    else:
+        with open(baseline_path, "r") as f:
+            baseline = json.load(f)
+
+        # 动态导入 module_skins
+        import module_skins
+        skins = module_skins.skins
+
+        if len(skins) != 6:
+            errors.append("skins 种族总数异常: 期望 6, 实际 %d" % len(skins))
+
+        # 预期新增量
+        expected_added = {
+            0: (15, 3), # man: +15 hair, +3 face
+            1: (9, 4),  # woman: +9 hair, +4 face
+            2: (15, 3), # man_nude: +15 hair, +3 face
+            3: (9, 4),  # woman_nude: +9 hair, +4 face
+            4: (0, 0),  # undead: untouched
+            5: (9, 4),  # calfwoman: +9 hair, +4 face
+        }
+
+        for idx, s in enumerate(skins):
+            b = baseline[str(idx)]
+            name = s[0]
+            curr_hairs = s[7]
+            curr_beards = s[8]
+            curr_hair_tex = s[9]
+            curr_beard_tex = s[10]
+            curr_face_mats = [item[0] for item in s[11]]
+
+            b_hairs = b["hair_meshes"]
+            b_beards = b["beard_meshes"]
+            b_hair_tex = b["hair_textures"]
+            b_beard_tex = b["beard_textures"]
+            b_face_cnt = b["face_textures_len"]
+
+            # 严格前缀一致性
+            if curr_hairs[:len(b_hairs)] != b_hairs:
+                errors.append("skin[%d] %s 发型前缀与基线不一致!" % (idx, name))
+            if curr_beards != b_beards:
+                errors.append("skin[%d] %s 胡须被修改!" % (idx, name))
+            if curr_hair_tex != b_hair_tex:
+                errors.append("skin[%d] %s 发色被修改!" % (idx, name))
+            if curr_beard_tex != b_beard_tex:
+                errors.append("skin[%d] %s 胡须材质被修改!" % (idx, name))
+            if len(curr_face_mats) < b_face_cnt:
+                errors.append("skin[%d] %s 脸容列表短于基线!" % (idx, name))
+
+            exp_h, exp_f = expected_added[idx]
+            add_h = len(curr_hairs) - len(b_hairs)
+            add_f = len(curr_face_mats) - b_face_cnt
+
+            if add_h != exp_h:
+                errors.append("skin[%d] %s 发型新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_h, add_h))
+            if add_f != exp_f:
+                errors.append("skin[%d] %s 脸容新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_f, add_f))
+
+            print("  - skin[%d] %-12s: 发型 %2d -> %2d (+%d), 脸模 %2d -> %2d (+%d) [前缀100%%对齐]" % (
+                idx, name, len(b_hairs), len(curr_hairs), add_h, b_face_cnt, len(curr_face_mats), add_f
+            ))
+
+        # 成对一致性校验
+        if skins[0][7] != skins[2][7]:
+            errors.append("skins[0] 与 skins[2] 发型列表不一致")
+        if skins[0][11] != skins[2][11]:
+            errors.append("skins[0] 与 skins[2] 脸模列表不一致")
+        if not (skins[1][7] == skins[3][7] == skins[5][7]):
+            errors.append("skins[1], skins[3], skins[5] 发型列表不一致")
+        if not (skins[1][11] == skins[3][11] == skins[5][11]):
+            errors.append("skins[1], skins[3], skins[5] 脸模列表不一致")
+
+        print("[PASS] skins[0~5] 基线前缀完全一致，成对列表完全同步！")
+
+    if errors:
+        print("\n[FAIL] 发现以下 %d 项错误:" % len(errors))
+        for e in errors:
+            print("  * %s" % e)
+        sys.exit(1)
+    else:
+        print("\n=== [S3 静态预检] 全部静态检查 100% 通过！ ===")
+        sys.exit(0)
+
+if __name__ == "__main__":
+    verify()

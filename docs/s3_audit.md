@@ -383,4 +383,86 @@
 6. **Gekokujo 资源清单与冲突检测** 全部 PASS，零致命碰撞；
 7. **基线快照** `tools/s3_baseline.json` 固化完毕。
 
-> **遵照铁律**：阶段 A 结束，当前工作区零业务改动，停下等待用户审查与放行指令！
+---
+
+## 七、阶段 B 放行前小核对补充节 (Phase B Pre-flight Audit)
+
+> 依据阶段 A 审核通过意见及放行附加条件，在动手追加前完成以下深度核验与规划：
+
+### 7.1 着色器精确核验 (`core_shaders.brf`)
+在战团原生核心着色器库 `/home/wxm/GOG Games/Mount Blade Warband/game/CommonRes/core_shaders.brf`（共 139 个着色器）中进行精确名称二进制检索：
+* `hair_shader_aniso`：**存在 (True)**，战团原生各向异性发丝着色器，支持发色调色板实时着色。
+* `faceshader_high_specular`：**存在 (True)**，战团原生高精度面容着色器，支持法线映射与高光。
+* `faceshader_simple`：**存在 (True)**，原生远景/LOD 面容着色器。
+* **结论**：所用着色器 100% 具备原生 GLSL 实现，无需替换等价着色器。
+
+### 7.2 `skins[0]` 现有 20 款男脸贴图名称与下标定位
+底座 `skins[0]` 当前 20 款男性脸部贴图完整清单如下：
+
+| 下标 | 贴图/材质名 | 基础肤色 | 绑定材质 | 发色调色板数 | 说明与查重结论 |
+|---|---|---|---|---|---|
+| 0 | `manface_young_2` | `0xffcbe0e0` | `['hair_blonde']` | 3 | 底座原生 |
+| 1 | `manface_midage` | `0xffdfefe1` | `['hair_blonde']` | 5 | 底座原生 |
+| 2 | `manface_young` | `0xffd0e0e0` | `['hair_blonde']` | 4 | 底座原生 |
+| 3 | `manface_young_3` | `0xffdceded` | `['hair_blonde']` | 3 | 底座原生 |
+| 4 | `manface_7` | `0xffc0c8c8` | `['hair_blonde']` | 2 | 底座原生 |
+| 5 | `manface_midage_2` | `0xfde4c8d8` | `['hair_blonde']` | 3 | 底座原生 |
+| 6 | `manface_rugged` | `0xffb0aab5` | `['hair_blonde']` | 2 | 底座原生 |
+| 7 | `manface_african` | `0xff807c8a` | `['hair_blonde']` | 2 | 底座原生 |
+| **8** | `manface_asian1` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已在其中 (下标 8)！** |
+| **9** | `manface_asian2` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已在其中 (下标 9)！** |
+| **10** | `manface_asian3` | `0xffbbb6ae` | `['hair_blonde']` | 2 | **已在其中 (下标 10)！** |
+| 11 | `manface_mideast1` | `0xffaeb0a6` | `['hair_blonde']` | 2 | 底座原生 |
+| 12 | `manface_mideast2` | `0xffd0c8c1` | `['hair_blonde']` | 2 | 底座原生 |
+| 13 | `manface_mideast3` | `0xffe0e8e8` | `['hair_blonde']` | 2 | 底座原生 |
+| 14 | `manface_black1` | `0xff87655c` | `['hair_blonde']` | 2 | 底座原生 |
+| 15 | `manface_black2` | `0xff5a342d` | `['hair_blonde']` | 2 | 底座原生 |
+| 16 | `manface_black3` | `0xff634d3e` | `['hair_blonde']` | 2 | 底座原生 |
+| 17 | `manface_white1` | `0xffe0e8e8` | `['hair_blonde']` | 5 | 底座原生 |
+| 18 | `manface_white2` | `0xffe0e8e8` | `['hair_blonde']` | 6 | 底座原生 |
+| 19 | `manface_white3` | `0xffe0e8e8` | `['hair_blonde']` | 4 | 底座原生 |
+
+> **关键查重结论**：`manface_asian1~3` 已物理存在于底座的下标 8、9、10！阶段 B 追加时**绝对不重复追加 `manface_asian1~3`**，而仅追加 Gekokujo 专有的 `gekokujo_manface_asian1~3`（3 款新脸模）。
+
+### 7.3 `face_textures` 条目完整字段结构与 Gekokujo 原定义复刻
+在 `module_skins.py` 中，`face_textures` 列表的每个条目为 4 元组：
+```python
+(
+    texture_name,       # [0] str: 材质/贴图名称
+    skin_color_hex,     # [1] int: 基础肤色调制颜色 (32-bit ARGB 整数)
+    hair_materials,     # [2] list of str: 允许关联的发丝材质名称
+    hair_colors         # [3] list of int: 允许的发色调色板 (ARGB 颜色列表)
+)
+```
+
+为杜绝套用旧条目导致发色、肤色失真，新追加条目 100% 复制 Gekokujo 原定义数值：
+* **男性追加条目（3 款）**：
+  ```python
+  ("gekokujo_manface_asian1", 0xffe0e8e8, ["hair_blonde"], [0xff171313, 0xff007080c]),
+  ("gekokujo_manface_asian2", 0xfde4c8d8, ["hair_blonde"], [0xff171313, 0xff007080c]),
+  ("gekokujo_manface_asian3", 0xffe3e8e1, ["hair_blonde"], [0xff171313, 0xff007080c]),
+  ```
+* **女性追加条目（4 款）**：
+  ```python
+  ("gekokujo_womanface_asian_1", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+  ("gekokujo_womanface_asian_2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+  ("gekokujo_womanface_asian_3", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+  ("gekokujo_womanface_asian_4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+  ```
+
+### 7.4 女发导入范围核减（9 款）与暂缓名单
+* **正式导入**：`gekokujo_woman_hair_1` ~ `gekokujo_woman_hair_9`（共 9 款标准和式发型）。
+* **暂缓导入**：`gekokujo_woman_hair_ren`、`gekokujo_woman_hair_corean`、`gekokujo_woman_hair_coolsims`（在外来资产登记表标注“来源待确认”）。
+
+### 7.5 阶段 C 预期变化集合（固定为 14 条记录）
+由于追加只发生在列表末尾，所有小于旧上限的索引其解析结果物理不变。预期在阶段 C 发生解析变化的记录有且仅有以下 14 条越界回环记录：
+1. **12 条女性脸贴图索引 5 或 6**：
+   * 旧长度 5：索引 5 模 5 得 0 (`womanface_young_gaolu`)，索引 6 模 5 得 1 (`womanface_b_gaolu`)；
+   * 新长度 9：索引 5 原位解析为 `gekokujo_womanface_asian_1`，索引 6 原位解析为 `gekokujo_womanface_asian_2`。
+2. **1 条女性发型索引 16** (`npc7` Deshavi)：
+   * 旧长度 16：16 模 16 得 0 (`woman_hair_p`)；
+   * 新长度 25：16 原位解析为 `gekokujo_woman_hair_1`。
+3. **1 条男性脸贴图索引 32** (`Galeas`)：
+   * 旧长度 20：32 模 20 得 12 (`manface_mideast2`)；
+   * 新长度 23：32 模 23 得 9 (`manface_asian2`)。
+* **阶段 C 校验铁律**：阶段 C 变化集必须严格等于此 14 条记录，若出现任何第 15 条变化，即判定为 bug 并立即停止。

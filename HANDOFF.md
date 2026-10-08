@@ -4,77 +4,42 @@
 1493 明应政变 mod，基于 Dickplomacy Reloaded（《Onin no Ran 重铸版》）。
 
 ## 当前状态
-- 最近完成的阶段：S3 阶段 A（皮肤/发型/脸型资产原位追加只读核对完成，等待用户确认放行阶段 B）
-- 当前 git 提交：S3 阶段 A 只读核对完成 (已打标签 s2_done)
+- 最近完成的阶段：S3 阶段 B（皮肤/发型/脸型资产原位追加实施完成，等待用户放行阶段 C）
+- S2 验收状态：S2 阶段（78 件日式装备移植与游戏内验收）已获用户确认验收通过 (Git 标签 `s2_done`)
+- 当前 git 提交：阶段 B 完成皮肤/发型/脸型资产原位追加
 - 能否编译：是 (WRECK 1.0.0 编译通过，0 错误，0 语法警告)
 - 能否进游戏：是 (实测启动渲染，日志正常保存，0 崩溃，0 红字)
+- 资产静态预检：100% 通过 (python2 tools/verify_s3_assets.py PASS)
 - 成人系统守护：100% 通过 (python2/python3 tools/guard_adult_system.py PASS)
+  - 注：守卫脚本存在已知漏洞，未修（已知局限：当前脚本规则未覆盖 skins[4] undead 垫片的同步校验）
 
-## 本次会话完成工作 (S2 阶段 0 ~ 阶段 3)
+## 阶段进展概览
+- **S1 基础构建**：已完成。
+- **S2 日式装备移植 (78件)**：验收通过。全 78 件装备数据还原、BRF/贴图隔离及合规性预检 100% PASS，作弊与商店调试功能正常，已固化标签 `s2_done`。
+- **S3 皮肤/发型/脸型原位追加 (当前阶段)**：
+  - **阶段 A（只读核对）**：已完成。面部代码布局验证、148 条越界名单摸清、Dummy 垫片机制查明、女性头模与形变帧机制确认、冲突排查 0 碰撞、基线快照 `tools/s3_baseline.json` 与审计报告 `docs/s3_audit.md` 固化。
+  - **阶段 B（追加实施）**：已完成。
+    - BRF 与贴图：`gk_gekokujo_hair.brf`、`gk_gekokujo_faces.brf` 导入 `Resource/` 并挂接 `module.ini`；7 款 DDS 贴图与法线放入 `Textures/`。
+    - 发型末尾追加：男发 15 款（追加至 skins[0] 与 skins[2]，总数 21 -> 36）；女发 9 款（追加至 skins[1]、skins[3]、skins[5]，总数 16 -> 25，暂缓 3 款未确认女发）。
+    - 脸部材质末尾追加：男脸 3 款（追加至 skins[0] 与 skins[2]，总数 20 -> 23）；女脸 4 款（追加至 skins[1]、skins[3]、skins[5]，总数 5 -> 9）。
+    - 预检与编译：`verify_s3_assets.py` 静态扫描 100% 通过，`compile.py` 0 错误，成人红线守卫 100% 通过。
+  - **阶段 C（前后对比与校验）**：待执行。运行对比脚本生成 `docs/s3_diff.md`，严格断言变化集仅且仅有预期的 14 条越界回环记录。
+  - **阶段 D（交接清单）**：待执行。生成游戏内捏人可用范围及 NPC 解析报告。
+- **S4 兵种树构建与装备分发**：后续阶段（包含 1493 势力兵种树、日式装备分发、面容代码规划）。
+- **S5 领主与历史人物配置**：后续阶段（包含大名/领主剔除与重设，剔除已故畠山政长等）。
 
-### 阶段 0：数据源与回归测试
-- **环境确认**：确认本机 Linux (Kali) 环境下 Mono 无法运行 WPF 界面程序 `Decomp.exe`（缺 `PresentationFramework`）。依据官方差异报告与 `process_items.py` 写入规范，编写独立逆向还原脚本 `tools/parse_items.py`。
-- **回归测试**：以 `native_1010/Native/item_kinds1.txt` 经 `convert_1011_to_wb.py` 转换为 v3 后还原，与 `native_1010/ModuleSystem/module_items.py` 源码进行全维度对比。
-  - 条目数：433 / 433 (100% 一致)
-  - 价格、重量、护甲、伤害、速度、射程：全部 100% 一致
-  - 差异项：仅 2 项（`spear_e_2-5m` 的 `-` 替换为 `_`，`sword_viking_1` 剑鞘空格规整），完全符合编译器标准行为（<= 3 项限制）。产出报告 `reports/s2_items_regression.md`。
-- **全量还原**：从《Onin no Ran》移植版 `item_kinds1.txt` 成功还原全部 471 件装备，产出 `tools/onr_items_raw.py`。
-
-### 阶段 1：候选清单筛选
-- 依据 S2 核心精选池建立完整候选映射表：涵盖大铠 (10 款)、腹卷 (7 款)、直垂与小袖 (9 款)、乌帽子与笠錣兜 (10 款)、足具草鞋/胫当 (8 款)、和式武器 (20 款，恪守零铁炮红线)、阵笠与和服 (14 款)。
-- 产出完整映射报告 `reports/s2_candidates.md`（含 5 项待用户审阅确认项）。
-
-### 阶段 2：资源子集与碰撞报告
-- 提取并隔离所需 BRF（全部添加 `onr_` 与 `gk_` 前缀，严格登记至 `module.ini`）。
-- **关键缺陷定位与修复**：解决此前阵笠/菅笠灰模无贴图问题——补充复制并登记材质依赖包 `gk_gekokujo_helmets.brf` 及 `gekokujo_headwrap*.dds`。
-- 全量碰撞扫描：所选网格、材质与贴图与 Native 1.174 及 Meio1493 底座进行比对，碰撞数均为 0。产出 `reports/s2_collision.md`。
-
-### 阶段 3：小样试验 (当前停驻点)
-- **范围常量审计**：通读 `module_constants.py` 中 10 类物品范围常量，证明末尾注入对贸易、食物、书籍、战马闭合区间 0 影响；通过在 `items_end` 前注入，确保 `all_items_end` 完整覆盖。产出 `reports/s2_item_ranges.md`。
-- **试验小样注入**：在独立文件 `onr_items.py` 注入 3 件代表性装备：
-  1. 大铠：`onr_o_yoroi_a` (`O-Yoroi`)
-  2. 头盔：`onr_samurai_eboshi` (`Samurai Eboshi`)
-  3. 长柄武器：`gk_naginata_1` (`Naginata`)
-- **编译与自测**：WRECK 1.0.0 编译 0 错误，Linux 原生游戏引擎加载无崩溃。
-
-## 改动的文件
-- `tools/parse_items.py`: 物品反向还原工具（新增）
-- `tools/onr_items_raw.py`: Onin no Ran 还原数据（新增中间产物）
-- `onr_items.py`: S2 小样试验数据模块（新增）
-- `module_items.py`: 注入 `onr_items`（修改）
-- `module.ini`: 补全 `gk_gekokujo_helmets` 资源（修改）
-- `reports/s2_items_regression.md`: 回归测试报告（新增）
-- `reports/s2_candidates.md`: 候选清单报告（新增）
-- `reports/s2_collision.md`: 资源碰撞审计报告（新增）
-- `reports/s2_item_ranges.md`: 物品范围常量影响报告（新增）
-- `HANDOFF.md`: 状态同步更新
-
-
-### 修复记录（小样物品无法调出排查）：
-1. **作弊菜单分页问题**：原版 `cheat_find_item` 默认只展示 0-95 号物品（战马/面包）。小样装备位于 875-877，在菜单中增加了【直达新增日式装备范围】选项，并在营地行动与作弊菜单增加了【直接放入背包】一键测试按钮。
-2. **商店阵营归属缺失**：Warband 的 `troop_add_merchandise_with_faction` 依赖物品元组第 10 项阵营列表。原小样数据缺少阵营列表导致全阵营商人不刷。已补齐 `all_kingdoms` 与 `abundance(100)`，并在城镇集市增加了【立即刷新武器/防具店】按钮。
-3. **module.ini 资源次序**：纠正 `gk_gekokujo_helmets` 须先于 `gk_gekokujo_helmets_kasa` 加载。
-
-## 当前完成状态
-- **S2 收尾与标签确立**：修复 5 款兜盔 `itp_fit_to_head` 残留标志，全 78 件装备合规性预检 100% PASS，打入标签 `s2_done`。
-- **S3 阶段 A（只读核对）完成 (当前停驻点)**：
-  - A1: 面部代码双算法 20/20 验证 100% PASS；澄清全库物理记录 3087 组 vs 有效面部代码 2824 组 (2320 男 + 504 女，排除 263 条零值占位)；生成 148 条越界名单。
-  - A2: 对比 `skins[0]` 与 `skins[4]` 5 个列表，证明 100% 相同且源码注释明确为 Dummy Spacer 同源垫片，建议保持 B1 规则仅追加 skins[0] 与 skins[2]。
-  - A3: 确认 `corprus_female_head` 4 个变形帧与 43 滑块按需绑定运行机理，保持 4 个 keys 不变零风险。
-  - A4: 列出 27 款发型与 4+4 脸部材质清单，扫描 229 个活跃 BRF 与 Textures 碰撞均为 0，查明底座 `early_load.brf` 已自带 `manface_asian1~3`。
-  - A5: 生成基线快照 `tools/s3_baseline.json`，产出完整审计报告 `docs/s3_audit.md`。
-
-## 未完成或下一步
-- **等待用户审查并放行 S3 阶段 B**（追加资产至 module_skins.py、复制 BRF/贴图加 gk_ 前缀、挂接 module.ini）。
-- 阶段 B 完成后产出 `docs/s3_diff.md` 前后对比报告。
-- 阶段 D 交接清单（游戏内捏人范围与 NPC 对比清单）。
-
-## 外来资产登记
-| 前缀 | 来源 mod | 授权状态 | 备注 |
+## 外来资产登记表
+| 前缀 / 资源项 | 来源 mod | 授权状态 | 备注与导入状态 |
 |---|---|---|---|
-| onr_ | Onin no Ran | 1011 经典开源/重铸合规 | S2 导入大铠、腹卷、直垂、乌帽子、笠錣兜、草鞋 |
-| gk_ | 下克上 | 开源/自由使用 (Marty Olson 授权) | S2 导入太刀、薙刀、长枪、和弓、町人服、阵笠 |
-| tp_ | Tainted Paths | 待确认 | S7 仅提取浴场网格与场景 |
+| `onr_` | Onin no Ran | 1011 经典开源/重铸合规 | S2 导入大铠、腹卷、直垂、乌帽子、笠錣兜、草鞋 (44 件) |
+| `gk_` (装备) | 下克上 (Gekokujo) | 开源/自由使用 (Marty Olson 授权) | S2 导入太刀、薙刀、长枪、和弓、町人服、阵笠 (34 件) |
+| `gk_gekokujo_hair` (男发 15 款) | 下克上 (Gekokujo) | 开源/自由使用 (Marty Olson 授权) | S3 导入 15 款男性发型网格 (原生 hair_blonde 材质) |
+| `gk_gekokujo_hair` (女发 9 款) | 下克上 (Gekokujo) | 开源/自由使用 (Marty Olson 授权) | S3 导入 9 款标准女性发型 (gekokujo_woman_hair_1~9) |
+| `gekokujo_woman_hair_ren` | 下克上 (Gekokujo) | **来源待确认** | S3 暂缓导入，未加入 module_skins |
+| `gekokujo_woman_hair_corean` | 下克上 (Gekokujo) | **来源待确认** | S3 暂缓导入，未加入 module_skins |
+| `gekokujo_woman_hair_coolsims` | 下克上 (Gekokujo) | **来源待确认** | S3 暂缓导入，未加入 module_skins |
+| `gk_gekokujo_faces` (脸部材质 7 款) | 下克上 (Gekokujo) | 开源/自由使用 (Marty Olson 授权) | S3 导入 3 男 + 4 女东亚脸模材质与贴图 |
+| `tp_` | Tainted Paths | 待确认 | S7 仅提取浴场网格与场景 |
 
 ## 通用规则
 1. 底座是 Dickplomacy Reloaded，不改它的玩法机制，只换数据和资源。
@@ -84,7 +49,7 @@
 5. 每个会话结束时必须能编译通过。
 6. 测试菜单开关 `ONR_DEBUG_MENUS` (在 `module_constants.py`)：发布前必须保持 0。
 
-## 成人系统红线清单 (引自 s3_investigation.md)
+## 成人系统红线清单
 | 文件 | 保护级别 | 红线规则与绝对禁忌 |
 |---|---|---|
 | `header_troops.py` | **绝对不可碰** | 严禁修改 `tf_` 基础标志位及 `troop_type_mask` (0x0F) |
