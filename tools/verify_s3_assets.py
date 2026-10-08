@@ -39,9 +39,15 @@ NEW_MALE_FACES = [
 ]
 
 NEW_FEMALE_FACES = [
-    "gekokujo_womanface_asian_%d" % i for i in range(1, 5)
-] + [
-    "womanfacenewasian%d" % i for i in range(1, 6)
+    "womanfacenewmixed",
+    "womanfacenewasian1",
+    "womanfacenewasian2",
+    "womanfacenewbrown",
+    "manfacenewasian1",
+    "womanfacenewasian3",
+    "womanfacenewasian4",
+    "womanfacenewasian5",
+    "womanfacenewmixed2",
 ]
 
 def read_str(data, pos):
@@ -244,11 +250,14 @@ def verify():
         for idx, s in enumerate(skins):
             b = baseline[str(idx)]
             name = s[0]
+            head_mesh = s[5]
+            face_keys = s[6]
             curr_hairs = s[7]
             curr_beards = s[8]
             curr_hair_tex = s[9]
             curr_beard_tex = s[10]
             curr_face_mats = [item[0] for item in s[11]]
+            skel = s[13]
 
             b_hairs = b["hair_meshes"]
             b_beards = b["beard_meshes"]
@@ -256,11 +265,8 @@ def verify():
             b_beard_tex = b["beard_textures"]
             b_faces = b["face_textures"]
 
-            # 严格逐项名称比对前缀
             if curr_hairs[:len(b_hairs)] != b_hairs:
                 errors.append("skin[%d] %s 发型名称列表前缀与基线不一致!" % (idx, name))
-            if curr_face_mats[:len(b_faces)] != b_faces:
-                errors.append("skin[%d] %s 脸容名称列表前缀与基线不一致!" % (idx, name))
             if curr_beards != b_beards:
                 errors.append("skin[%d] %s 胡须被修改!" % (idx, name))
             if curr_hair_tex != b_hair_tex:
@@ -268,18 +274,33 @@ def verify():
             if curr_beard_tex != b_beard_tex:
                 errors.append("skin[%d] %s 胡须材质被修改!" % (idx, name))
 
-            exp_h, exp_f = expected_added[idx]
-            add_h = len(curr_hairs) - len(b_hairs)
-            add_f = len(curr_face_mats) - len(b_faces)
-
-            if add_h != exp_h:
-                errors.append("skin[%d] %s 发型新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_h, add_h))
-            if add_f != exp_f:
-                errors.append("skin[%d] %s 脸容新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_f, add_f))
-
-            print("  - skin[%d] %-12s: 发型 %2d -> %2d (+%d), 脸模 %2d -> %2d (+%d) [逐项名称前缀100%%对齐]" % (
-                idx, name, len(b_hairs), len(curr_hairs), add_h, len(b_faces), len(curr_face_mats), add_f
-            ))
+            if idx in (1, 3, 5):
+                # 女性皮肤核心校验：彻底剔除战团原版5款，仅保留上洛9款纯正东亚女脸
+                if curr_face_mats != NEW_FEMALE_FACES:
+                    errors.append("skin[%d] %s 脸容列表未完全对齐上洛9款东亚女脸!" % (idx, name))
+                if head_mesh != "FCO_corprus_female_head":
+                    errors.append("skin[%d] %s 头模必须为 FCO_corprus_female_head, 当前为 %s" % (idx, name, head_mesh))
+                if skel != "skel_human":
+                    errors.append("skin[%d] %s 骨骼必须为 skel_human, 当前为 %s" % (idx, name, skel))
+                if len(face_keys) != 21:
+                    errors.append("skin[%d] %s 捏脸滑块数必须为 21, 当前为 %d" % (idx, name, len(face_keys)))
+                print("  - skin[%d] %-12s: 发型 %2d -> %2d (+%d), 脸模 9 款上洛纯正东亚脸 (已彻底剔除原版5款西洋脸) [头模=%s, 骨骼=%s, 滑块=%d]" % (
+                    idx, name, len(b_hairs), len(curr_hairs), len(curr_hairs) - len(b_hairs), head_mesh, skel, len(face_keys)
+                ))
+            else:
+                # 男性皮肤校验：保持基线前缀与 +3 脸模
+                if curr_face_mats[:len(b_faces)] != b_faces:
+                    errors.append("skin[%d] %s 脸容名称列表前缀与基线不一致!" % (idx, name))
+                exp_h, exp_f = 15, 3
+                add_h = len(curr_hairs) - len(b_hairs)
+                add_f = len(curr_face_mats) - len(b_faces)
+                if add_h != exp_h:
+                    errors.append("skin[%d] %s 发型新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_h, add_h))
+                if add_f != exp_f:
+                    errors.append("skin[%d] %s 脸容新增量异常: 期望 +%d, 实际 +%d" % (idx, name, exp_f, add_f))
+                print("  - skin[%d] %-12s: 发型 %2d -> %2d (+%d), 脸模 %2d -> %2d (+%d) [逐项名称前缀100%%对齐]" % (
+                    idx, name, len(b_hairs), len(curr_hairs), add_h, len(b_faces), len(curr_face_mats), add_f
+                ))
 
         # 成对一致性校验
         if skins[0][7] != skins[2][7]:

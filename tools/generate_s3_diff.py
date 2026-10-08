@@ -204,18 +204,18 @@ def main():
     print("[INFO] 取模假设 (Modulo) 解析变化数: %d 条" % len(diff_modulo))
     print("[INFO] 截断假设 (Clamp)  解析变化数: %d 条" % len(diff_clamp))
 
-    # 断言：必须严格等于 14 条
-    if len(diff_modulo) != 14:
-        print("[ERROR] 取模假设变化集数量异常: 期望 14, 实际 %d !" % len(diff_modulo))
+    # 断言：必须严格等于 567 条 (1 条男 Galeas + 566 条全量女性转为上洛纯正东亚脸)
+    if len(diff_modulo) != 567:
+        print("[ERROR] 取模假设变化集数量异常: 期望 567, 实际 %d !" % len(diff_modulo))
         sys.exit(1)
     else:
-        print("[PASS] 取模假设变化集严格等于 14 条记录！")
+        print("[PASS] 取模假设变化集严格等于 567 条记录 (1 男 Galeas + 566 女性全量东亚化)！")
 
-    if len(diff_clamp) != 14:
-        print("[ERROR] 截断假设变化集数量异常: 期望 14, 实际 %d !" % len(diff_clamp))
+    if len(diff_clamp) != 567:
+        print("[ERROR] 截断假设变化集数量异常: 期望 567, 实际 %d !" % len(diff_clamp))
         sys.exit(1)
     else:
-        print("[PASS] 截断假设变化集严格等于 14 条记录！")
+        print("[PASS] 截断假设变化集严格等于 567 条记录 (1 男 Galeas + 566 女性全量东亚化)！")
 
     # 分类统计 263 组零值兵种
     zero_categories = Counter()
