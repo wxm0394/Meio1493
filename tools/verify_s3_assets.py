@@ -224,7 +224,7 @@ def verify():
             1: (9, 4),  # woman: +9 hair, +4 face
             2: (15, 3), # man_nude: +15 hair, +3 face
             3: (9, 4),  # woman_nude: +9 hair, +4 face
-            4: (0, 0),  # undead: untouched
+            4: (15, 3), # undead: +15 hair, +3 face (mirrored with skin 0 and 2)
             5: (9, 4),  # calfwoman: +9 hair, +4 face
         }
 

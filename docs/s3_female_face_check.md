@@ -19,23 +19,42 @@
 
 ---
 
-## 二、BRF 网格物理拓扑与 UV 对比分析
+## 二、BRF 网格物理拓扑与 UV 对比分析 (OpenBRF 流式解析)
 
-通过二进制解析器提取 `CommonRes/meshes_face_gen.brf` 中的原生 `female_head` 与底座 `Resource/misc.brf` 中的 `corprus_female_head`：
+使用符合官方 OpenBRF 规范的流式二进制解析工具（`tools/verify_brf_heads.py`）无硬编码偏移流式解析三款女性头模：
+1. 战团原生 / Gekokujo 基础头模：`CommonRes/meshes_face_gen.brf` 之 `female_head`
+2. 底座当前女头模：`Meio1493/Resource/misc.brf` 之 `corprus_female_head`
+3. 上洛定制女头模：`Gekokujo - Jouraku/Resource/new_faces_n_things.brf` 之 `FCO_corprus_female_head`
 
-| 拓扑与几何指标 | 战团原生 / Gekokujo `female_head` | 底座 `corprus_female_head` | 对比结论 |
-|---|---|---|---|
-| **基础顶点数 (`num_verts`)** | **234** | **824** | **完全不同** |
-| **展开顶点数 / UV数 (`vert_cnt`)** | ~350 | **829** | **完全不同** |
-| **三角面数 (`face_count`)** | ~450 | **1532** | **完全不同** |
-| **UV 最大差值与比对** | **不可比** (顶点数 234 vs 824) | **不可比** (顶点数 234 vs 824) | **不可比** |
+### 1. 几何拓扑提取与对比矩阵
 
-### 核心物理结论与破相根因
-1. **物理拓扑完全不可比**：原生 `female_head` 是战团 2010 年的原生轻量模型（234 顶点），而 `corprus_female_head` 是后来社区通过高模重塑的 Queen's Blade 娃娃脸模型（824 顶点）。
-2. **UV 展开方式完全脱节**：
-   * Gekokujo 的 4 款东亚女脸贴图（`gekokujo_womanface_asian_1~4`）是按 **234 顶点的原生 `female_head` UV** 绘制的。
-   * 底座头模 `corprus_female_head` 的 UV 映射坐标完全重构，五官顶点权重与 UV 缝合线专为 `womanface_*_gaolu` 洋娃娃贴图设计。
-3. **破相现象成因**：将原生 UV 的和风贴图蒙在 824 顶点的洋娃娃模型上，眼球、嘴唇、鼻翼坐标发生数十倍的距离偏移，加上仅有的 4 个高卢滑块强行拉扯，在游戏内必然呈现类似“外星人/鱼人”的严重撕裂与畸形。
+| 拓扑与几何指标 | 原生 `female_head` | 底座 `corprus_female_head` | 上洛 `FCO_corprus_female_head` | 物理对比结论 |
+|---|---|---|---|---|
+| **所属文件** | `CommonRes/meshes_face_gen.brf` | `Meio1493/Resource/misc.brf` | 上洛 `Resource/new_faces_n_things.brf` | — |
+| **网格起始偏移** | `0x2E5FC` (189948) | `0x14FD52` (1375570) | `0x483920` (4733216) | — |
+| **基础顶点数 (`num_verts`)** | **234** | **824** | **824** | 原生(234) vs 高卢/上洛(824) 完全不同；底座与上洛一致 |
+| **`num_verts` 字段文件物理偏移** | **`0x2E61A` (189978)** | **`0x14FD78` (1375608)** | **`0x48394A` (4733258)** | 4 字节小端 uint32 实测解包对齐 |
+| **展开顶点数 / UV数 (`vert_cnt`)** | **234** | **829** | **829** | 底座与上洛 100% 对齐 (829) |
+| **三角面数 (`face_cnt`)** | **408** | **1532** | **1532** | 底座与上洛 100% 对齐 (1532) |
+| **变形帧数 (`morph_cnt`)** | **28** (原生 28 滑块) | **4** (高卢 4 滑块) | **20** (上洛微调滑块) | 形变控制帧数不同 |
+
+### 2. 两两同序号 UV 欧氏距离比对结果
+
+| 比对组合 | 是否可比 | 比对结论与数值分析 |
+|---|---|---|
+| **`female_head` vs `corprus_female_head`** | **不可比** | 基础顶点数与 UV 展开点数不同 (234 vs 829)，拓扑不匹配，无法按同序号逐点做差。 |
+| **`female_head` vs `FCO_corprus_female_head`** | **不可比** | 基础顶点数与 UV 展开点数不同 (234 vs 829)，拓扑不匹配，无法按同序号逐点做差。 |
+| **`corprus_female_head` vs `FCO_corprus_female_head`** | **可比** | 展开点数 829 完全一致。<br>**UV 最大差值：0.00000000**<br>**UV 平均差值：0.00000000** |
+
+> **关键物理结论**：底座的 `corprus_female_head` 与上洛的 `FCO_corprus_female_head` 在基础几何网格与 UV 展开图上**100% 绝对一致，UV 差值为零**。两者的唯一区别是形变键数量（4 帧 vs 20 帧）。这从数学与几何上证明：**专为上洛头模制作的贴图，在底座当前头模上贴图映射 100% 完美吻合，绝无几何拉伸与错位**。
+
+### 3. 文件物理偏移确认说明 (解析原理)
+根据 OpenBRF 源码规范：
+* `mesh` chunk 内部由对象计数 `uint32` 开头，每个 mesh 对象依次由 `name: string` (长度 uint32 + 字符串字节)、`flags: uint32` (4 字节)、`material: string` (长度 uint32 + 材质字符串) 构成。
+* 材质字符串读取完毕后的下一个 4 字节整数即为基础顶点数 `num_verts`：
+  1. `female_head`: 位于 `0x2E5FC`，name 长度 11 ("female_head")，flags 4B (`0x00030000`)，material 长度 7 ("default")，偏移计算 `189948 + 4 + 11 + 4 + 4 + 7 = 189978` (`0x2E61A`)，该处 4 字节读取解包得到 **234**。
+  2. `corprus_female_head`: 位于 `0x14FD52`，name 长度 19 ("corprus_female_head")，flags 4B (`0x00030000`)，material 长度 7 ("default")，偏移计算 `1375570 + 4 + 19 + 4 + 4 + 7 = 1375608` (`0x14FD78`)，该处 4 字节读取解包得到 **824**。
+  3. `FCO_corprus_female_head`: 位于 `0x483920`，name 长度 23 ("FCO_corprus_female_head")，flags 4B (`0x00030000`)，material 长度 7 ("default")，偏移计算 `4733216 + 4 + 23 + 4 + 4 + 7 = 4733258` (`0x48394A`)，该处 4 字节读取解包得到 **824**。
 
 ---
 
@@ -54,35 +73,59 @@
 | `gekokujo_womanface_asian_4` | `0xffe3e8ef` | `4293126383` (`0xffe3e8ef`) | **100% 一致** | `['0xff0c0d19', '0xff007080c']` | `['0xff0c0d19', '0xff007080c']` | **100% 一致** |
 
 ### 异常色值特别说明
-* **`0xfde4c8d8`**：最高字节为 `0xfd`（Alpha=253 而非 255）。这是 Gekokujo 原版作者调色时出现的 2 阶透明度微差。Warband 引擎对脸模肤色只读取低 24 位 RGB，Alpha 通道在光照渲染阶段被丢弃，物理上安全。
-* **`0xff007080c`**：十六进制共 9 位（数值为 `68451502092`，超出 32 位整型范围）。这是战团早期模块系统中流传的历史笔误，在 `0xff` 后面多打了一个 `0`（原意应为深黑棕发色 `0xff07080c`）。Warband 引擎在加载时进行 `unsigned int` 32 位截断处理（变为 `0xF0B0800C`）。S3 数据层为了与原版 100% 字节对齐，完整保留了这一历史原貌。
+* **`0xfde4c8d8`**：与原 mod 取值一致，引擎行为未验证。
+* **`0xff007080c`**：与原 mod 取值一致，引擎行为未验证。
 
 ---
 
-## 四、改用上洛 `womanfacenewasian1~5` 方案设计（先不修改，等确认）
+## 四、路径 B 方案设计（只出方案，严禁改动数据文件）
 
-若用户决定保持底座的 `corprus_female_head`（824 顶点）体系统治，则必须换用专为该头模绘制的上洛贴图：
+### 1. 上洛 5 款东亚女脸材质与贴图结构
 
-### 1. 资源引入清单
-从上洛（`Gekokujo - Jouraku`）导入下列专为 824 顶点头模绘制的和风贴图：
-* `womanfacenewasian1.dds`（及对应的 aged 贴图）
-* `womanfacenewasian2.dds`
-* `womanfacenewasian3.dds`
-* `womanfacenewasian4.dds`
-* `womanfacenewasian5.dds`
+在上洛（`Gekokujo - Jouraku`）中，`skins.txt` 声明的材质名及在 `new_faces_n_things.brf` 中的实际底层贴图关联矩阵如下：
 
-### 2. 贴图槽位映射设计
-将 `module_skins.py` 中后 4 张贴图（原 Gekokujo 贴图）替换为上洛东亚贴图：
-```python
-      # 替换为上洛 824 顶点头模专用东亚女脸：
-      ("womanfacenewasian1", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-      ("womanfacenewasian2", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-      ("womanfacenewasian3", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-      ("womanfacenewasian4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-```
+| 材质名 | 肤色 (十进制 / 16进制) | 发网限制 | 发色限制清单 | 对应头模 | diffuseA (主贴图) | diffuseB (衰老贴图) | bump (法线贴图) | spec (高光贴图) |
+|---|---|---|---|---|---|---|---|---|
+| `womanfacenewasian1` | `4292861919` (`0xffdfdfdf`) | `hair_blonde` | `[0xffa5381f, 0xff502a19, 0xff19180c, 0xff0c0d19]` | 824 顶点头模 | `cokjanwomanfaceasian1.dds` | `cokjanwomanfaceasian1old.dds` | `womanface_s11_n.dds` | `womanface_s11_aged_n.dds` |
+| `womanfacenewasian2` | `4293451749` (`0xffe8dfdf`) | `hair_blonde` | `[0xff502a19, 0xff19180c, 0xff0c0d19]` | 824 顶点头模 | `cokjanwomanfaceasian2.dds` | `cokjanwomanfaceasian2old.dds` | `womanface_s10_n.dds` | `womanface_s10_aged_n.dds` |
+| `womanfacenewasian3` | `4289699710` (`0xffaf9f7e`) | `hair_blonde` | `[0xff0c0d19, 0xff007080c]` | 824 顶点头模 | `cokjanwomanfaceasian3.dds` | `cokjanwomanfaceasian3old.dds` | `womanface_s18_n.dds` | `womanface_s18_aged_n.dds` |
+| `womanfacenewasian4` | `4293126383` (`0xffe3e8ef`) | `hair_blonde` | `[0xff0c0d19, 0xff007080c]` | 824 顶点头模 | `cokjanwomanfaceasian4.dds` | `cokjanwomanfaceasian4old.dds` | `womanface_s21_n.dds` | `womanface_s21_aged_n.dds` |
+| `womanfacenewasian5` | `4292861919` (`0xffdfdfdf`) | `hair_blonde` | `[0xff0c0d19, 0xff007080c]` | 824 顶点头模 | `cokjanwomanfaceasian5.dds` | `cokjanwomanfaceasian5old.dds` | `womanface_s21_n.dds` | `womanface_s21_aged_n.dds` |
 
-### 3. 两套解决路径对比
-* **路径 A（降维恢复原生）**：头模改回 234 顶点的 `female_head` + `woman_face_keys`，保留现有 4 张 Gekokujo 贴图。五官捏脸滑块全部恢复，脸型质朴自然。
-* **路径 B（改用上洛贴图）**：保留 824 顶点的 `corprus_female_head`，导入上洛 `womanfacenewasian1~5` 替换现有 4 张。保留日系现代娃娃脸风格。
+#### 贴图物理存在性扫描结果
+对上述 18 张相关 DDS 文件（主贴图、衰老贴图、法线贴图、高光贴图）进行物理路径扫描：
+* **当前 `Meio1493/Textures/`**：**全部缺失 (MISSING)**。
+* **上洛 `Gekokujo - Jouraku/Textures/`**：**全部存在 (EXISTS)**，可直接物理拷贝。
+* **材质定义所在 BRF**：上洛 `Resource/new_faces_n_things.brf`，着色器统一使用原生兼容的 `faceshader_high_specular`。
 
-**当前状态**：保持原代码不动，报告已就绪，等待用户指令选定路径。
+### 2. 关系判定：替换现有 4 张 vs 并存追加
+
+* **方案对比**：
+  * **并存追加方案（不可行）**：若在现有 9 张（5 高卢 + 4 Gekokujo）末尾再追加 5 张上洛贴图，列表总数变为 14。不仅导致破相贴图残留（玩家捏人依然会翻到外星人脸），还会改变女性脸模列表模数（由 9 变 14），引发其它女性兵种非预期二次位移。
+  * **替换现有 4 张方案（推荐，零副作用）**：将 `module_skins.py` 中后 4 张原 Gekokujo 贴图（索引 5~8）直接原地替换为上洛东亚贴图 `womanfacenewasian1~4`。
+    - 槽位 5: `womanfacenewasian1`（替换原 `gekokujo_womanface_asian_1`）
+    - 槽位 6: `womanfacenewasian2`（替换原 `gekokujo_womanface_asian_2`）
+    - 槽位 7: `womanfacenewasian3`（替换原 `gekokujo_womanface_asian_3`）
+    - 槽位 8: `womanfacenewasian4`（替换原 `gekokujo_womanface_asian_4`）
+
+### 3. 追加/替换后测算影响
+
+1. **女脸总数**：保持 **9 款**（5 底座高卢 + 4 上洛东亚），长度 100% 恒定。
+2. **6 个皮肤的同步清单**：
+   - `skins[1]` (`woman`)：9 款
+   - `skins[3]` (`woman_nude`)：9 款
+   - `skins[5]` (`calfwoman`)：9 款
+   - 顺序、字段结构与数量 100% 同步，完全符合 `guard_adult_system.py` 的强一致性校验。
+3. **对 14 条预期变化记录的影响**：
+   - 阶段 C 核对出的 14 条变化记录中，女性脸贴图索引 5 和 6 的 12 个兵种（Lady Tuan 等 9 位贵妇及 3 位快速战斗女性）原位承接 `womanfacenewasian1` 与 `womanfacenewasian2`。
+   - **全库兵种变化数量依然严格等于 14 条**，0 增量扩散，旧兵种外观绝对不变。
+   - **全库面部代码分布测算验证**：全库 504 组有效女性面部代码中，最大脸贴图索引为 6（0: 304组, 1: 42组, 2: 48组, 3: 96组, 4: 2组, 5: 5组, 6: 7组），没有任何兵种索引 >= 7，全库绝无任何漂移风险。
+
+### 4. 外来资产许可登记
+* 上洛（Gekokujo - Jouraku）基于 Gekokujo 衍生开发。
+* 许可原文路径：`Modules/Gekokujo - Jouraku/README/gekokujo-readme.txt` (行 344-350)。
+* 授权条款摘要："Everything I modified and created is also available free to use in your own works, with no permission required (just credit me in a readme like this)..." 明确允许自由复用与衍生。
+
+---
+
+> **当前状态**：方案已明确就绪，严禁改动任何数据文件，等待用户指令选定路径。

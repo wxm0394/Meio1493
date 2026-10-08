@@ -4,14 +4,15 @@
 1493 明应政变 mod，基于 Dickplomacy Reloaded（《Onin no Ran 重铸版》）。
 
 ## 当前状态
-- 最近完成的阶段：S3 补强完成（全量 3087 组面部代码核对通过、skins[4] 镜像补全、守卫反向验证 100% 拦截、红字报错修复，等待用户审查放行阶段 D）
+- 最近完成的阶段：S3 女脸修复与收尾完成（措辞修正对齐、OpenBRF 流式头模拓扑与 UV 解析验证、物理偏移标定、路径 B 方案详述、验证清单表格化，等待用户审查放行，不进阶段 D）
 - S2 验收状态：S2 阶段（78 件日式装备移植与游戏内验收）已获用户确认验收通过 (Git 标签 `s2_done`)
-- 当前 git 提交：S3 补强与红字修复完成
+- 当前 git 提交：S3 女脸修复与收尾完成
 - 能否编译：是 (WRECK 1.0.0 编译通过，0 错误，0 语法警告)
 - 能否进游戏：是（捏人/捏脸功能可用，发型正确应用；女性头模 UV 差异及替代方案已就绪，待选定路径）
 - 资产静态预检：100% 通过 (python2 tools/verify_s3_assets.py PASS)
 - 成人系统守护：100% 通过 (python2/python3 tools/guard_adult_system.py PASS，已覆盖 0/2/4、1/3/5 全种族强一致性)
-- 守卫反向验证：100% 通过 (4 组破坏性篡改均被准确拦截，详见 `docs/guard_negative_test.md`)
+- 头模流式验证：100% 通过 (python3 tools/verify_brf_heads.py PASS，底座与上洛 UV 最大差 0.00000000)
+
 
 ## 阶段进展概览
 - **S1 基础构建**：已完成。
@@ -33,14 +34,15 @@
 - **S5 领主与历史人物配置**：后续阶段（包含大名/领主剔除与重设，剔除已故畠山政长等）。
 
 ## S3 待游戏内验证清单
-1. **测试角色外观抽检**：
-   - **Galeas（男，脸贴图索引 32）**：沙瑞兹（Shariz）酒馆常驻赎金经纪人，作弊传送酒馆检视其面部发型是否正常回环为东亚男脸。
-   - **Lady Tuan（女，脸贴图索引 5）**：库吉特汗国（kingdom_3）贵妇，按 Q 在角色列表查询其所在据点后前往大厅检视。
-2. **红字报错消退确认**：
-   - 进入酒馆对话或搭讪女角色，确认 `roll_for_charisma` 与 `dplmc_store_is_female_troop_1_troop_2` 的 `Invalid Troop ID: -100000` 红字不再触发。
-   - 在大地图等待日结算/自建兵树触发器刷新，确认 Simple trigger 134 的 `Invalid Quick String ID: 4519` 红字彻底消除。
-3. **女性头模与贴图路线决策确认**：
-   - 根据 `docs/s3_female_face_check.md`，选定是采用**路径 A（降维回 Native 234 顶点头模 + 原生 27 滑块）**，还是**路径 B（保留 824 顶点头模，改用上洛专配贴图 womanfacenewasian1~5）**。
+| 项目 | 操作 | 预期 | 实测结果 |
+|---|---|---|---|
+| **捏人界面翻看女脸** | 开启新游戏进入捏人界面，选择女性，逐张翻看全部 9 款女脸贴图 (前 5 款高卢 + 后 4 款现 Gekokujo) | 确认前 5 款正常，记录后 4 款外星人变形表现 (供决定是否执行路径 B) | |
+| **进退成人场景一致性** | 任意方式触发成人场景 (脱衣触发 `type += 2`)，交互完毕退出场景 (穿衣恢复 `type -= 2`) | 退出后角色发型、脸型、胡须 100% 保持不变，不出现光头、异形或僵尸 (验证 0/2/4 与 1/3/5 镜像对齐) | |
+| **Galeas 外观抽检** | 作弊传送至沙瑞兹 (Shariz) 酒馆，检视常驻赎金经纪人 Galeas (男，脸贴图索引 32) | 面部发型正常回环为东亚男脸，无红字报错 | |
+| **Lady Tuan 外观抽检** | 按 Q 在角色列表查询库吉特汗国 (kingdom_3) 贵妇 Lady Tuan 当前城堡，前往大厅检视 (女，脸贴图索引 5) | 面部正常承接东亚女脸第 1 款，无红字报错 | |
+| **魅力红字报错排查** | 进入酒馆搭讪或与异性领主/NPC 对话，触发 `roll_for_charisma` 与 `dplmc_store_is_female_troop_1_troop_2` | 控制台无 `SCRIPT ERROR: Invalid Troop ID: -100000` 红字输出 | |
+| **Quick String 越界排查** | 大地图扎营等待 24~48 小时，等待每日/每周触发器及 Simple Trigger 134 执行 | 控制台无 `SCRIPT ERROR: Invalid Quick String ID: 4519` 红字输出 | |
+| **女脸修复路线决策** | 阅读 `docs/s3_female_face_check.md`，确认选定路径 A (降维回 Native 234 顶点头模) 或路径 B (保持 824 顶点头模并替换为上洛 4 款贴图) | 选定后放行后续阶段修改，严禁擅自提前修改数据 | |
 
 ## 外来资产登记表
 | 前缀 / 资源项 | 来源 mod | 授权状态 | 备注与许可原文路径 |
@@ -53,7 +55,9 @@
 | `gekokujo_woman_hair_corean` | 下克上 (Gekokujo) | 待核实 | 许可路径同上；S3 暂缓导入，未加入 module_skins |
 | `gekokujo_woman_hair_coolsims` | 下克上 (Gekokujo) | 待核实 | 许可路径同上；S3 暂缓导入，未加入 module_skins |
 | `gk_gekokujo_faces` (脸模 7 款) | 下克上 (Gekokujo) | 待核实 | 许可路径: `Modules/gekokujo/README/gekokujo-readme.txt` (S3 导入 3 男 + 4 女脸模及 7 款 OLD/aged 贴图) |
+| 上洛脸部贴图 (待选方案 B) | 上洛 (Gekokujo - Jouraku) | 允许复用 | 许可路径: `Modules/Gekokujo - Jouraku/README/gekokujo-readme.txt` (行 344-350，自由使用且无需授权，需注明出处) |
 | `tp_` | Tainted Paths | 待核实 | S7 仅提取浴场网格与场景，许可待核实 |
+
 
 ## 通用规则
 1. 底座是 Dickplomacy Reloaded，不改它的玩法机制，只换数据和资源。
