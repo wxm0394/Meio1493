@@ -14,11 +14,11 @@
 | Skin 索引 | 种族标识 | 编译发型数 | 源码发型数 | 编译脸贴图数 | 源码脸贴图数 | 顺序与内容一致性 |
 |---|---|---|---|---|---|---|
 | `0` | `man` | 36 | 36 | 23 | 23 | **100% 一致** |
-| `1` | `woman` | 25 | 25 | 10 | 10 | **100% 一致** |
+| `1` | `woman` | 25 | 25 | 14 | 14 | **100% 一致** |
 | `2` | `man_nude` | 36 | 36 | 23 | 23 | **100% 一致** |
-| `3` | `woman_nude` | 25 | 25 | 10 | 10 | **100% 一致** |
+| `3` | `woman_nude` | 25 | 25 | 14 | 14 | **100% 一致** |
 | `4` | `undead` | 36 | 36 | 23 | 23 | **100% 一致** |
-| `5` | `calfwoman` | 25 | 25 | 10 | 10 | **100% 一致** |
+| `5` | `calfwoman` | 25 | 25 | 14 | 14 | **100% 一致** |
 
 ---
 
@@ -67,19 +67,19 @@
 | 序号 | 兵种 ID | 兵种名称 | 性别 | 键值 | 槽位 | 原始索引 | 改前解析 (s2_done) | 改后解析 (当前) | 变化影响评估 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `Galeas` | Galeas | male | `fk1` | 脸贴图 | **32** | `manface_mideast2` | `manface_asian2` | 符合预期：东亚脸原位承接 |
-| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_p` | `FCO_ponytail` | 符合预期：和式发型原位承接 |
-| 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
-| 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
-| 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 6 | `kingdom_3_lady_6` | Lady Ruha | female | `fk1` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 7 | `kingdom_3_lady_10` | Lady Dulua | female | `fk1` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 8 | `kingdom_3_lady_12` | Lady Thalatha | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
-| 9 | `kingdom_3_lady_13` | Lady Yasreen | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
-| 10 | `kingdom_3_lady_18` | Lady Qutala | female | `fk1` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 11 | `kingdom_3_lady_20` | Lady Mechet | female | `fk1` | 脸贴图 | **5** | `womanface_young_gaolu` | `womanfacenewasian1` | 符合预期：东亚脸原位承接 |
-| 12 | `quick_battle_troop_2` | Usiatra | female | `fk2` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 13 | `quick_battle_troop_8` | Gamara | female | `fk2` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
-| 14 | `quick_battle_troop_10` | Zaira | female | `fk2` | 脸贴图 | **6** | `womanface_b_gaolu` | `womanfacenewasian2` | 符合预期：东亚脸原位承接 |
+| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_p` | `gekokujo_woman_hair_1` | 符合预期：和式发型原位承接 |
+| 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_young` | `gekokujo_womanface_asian_1` | 符合预期：东亚脸原位承接 |
+| 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_young` | `gekokujo_womanface_asian_1` | 符合预期：东亚脸原位承接 |
+| 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 6 | `kingdom_3_lady_6` | Lady Ruha | female | `fk1` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 7 | `kingdom_3_lady_10` | Lady Dulua | female | `fk1` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 8 | `kingdom_3_lady_12` | Lady Thalatha | female | `fk1` | 脸贴图 | **5** | `womanface_young` | `gekokujo_womanface_asian_1` | 符合预期：东亚脸原位承接 |
+| 9 | `kingdom_3_lady_13` | Lady Yasreen | female | `fk1` | 脸贴图 | **5** | `womanface_young` | `gekokujo_womanface_asian_1` | 符合预期：东亚脸原位承接 |
+| 10 | `kingdom_3_lady_18` | Lady Qutala | female | `fk1` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 11 | `kingdom_3_lady_20` | Lady Mechet | female | `fk1` | 脸贴图 | **5** | `womanface_young` | `gekokujo_womanface_asian_1` | 符合预期：东亚脸原位承接 |
+| 12 | `quick_battle_troop_2` | Usiatra | female | `fk2` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 13 | `quick_battle_troop_8` | Gamara | female | `fk2` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
+| 14 | `quick_battle_troop_10` | Zaira | female | `fk2` | 脸贴图 | **6** | `womanface_b` | `gekokujo_womanface_asian_2` | 符合预期：东亚脸原位承接 |
 
 ---
 
@@ -90,19 +90,19 @@
 | 序号 | 兵种 ID | 兵种名称 | 性别 | 键值 | 槽位 | 原始索引 | 改前截断 (s2_done) | 改后截断 (当前) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `Galeas` | Galeas | male | `fk1` | 脸贴图 | **32** | `manface_white3` | `gekokujo_manface_asian3` |
-| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_t_new` | `FCO_ponytail` |
-| 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
-| 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
-| 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 6 | `kingdom_3_lady_6` | Lady Ruha | female | `fk1` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 7 | `kingdom_3_lady_10` | Lady Dulua | female | `fk1` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 8 | `kingdom_3_lady_12` | Lady Thalatha | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
-| 9 | `kingdom_3_lady_13` | Lady Yasreen | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
-| 10 | `kingdom_3_lady_18` | Lady Qutala | female | `fk1` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 11 | `kingdom_3_lady_20` | Lady Mechet | female | `fk1` | 脸贴图 | **5** | `womanface_african_gaolu` | `womanfacenewasian1` |
-| 12 | `quick_battle_troop_2` | Usiatra | female | `fk2` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 13 | `quick_battle_troop_8` | Gamara | female | `fk2` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
-| 14 | `quick_battle_troop_10` | Zaira | female | `fk2` | 脸贴图 | **6** | `womanface_african_gaolu` | `womanfacenewasian2` |
+| 2 | `npc7` | Deshavi | female | `fk1` | 发型 | **16** | `woman_hair_t_new` | `gekokujo_woman_hair_1` |
+| 3 | `kingdom_3_lady_2` | Lady Tuan | female | `fk1` | 脸贴图 | **5** | `womanface_african` | `gekokujo_womanface_asian_1` |
+| 4 | `kingdom_3_lady_4` | Lady Ayasu | female | `fk1` | 脸贴图 | **5** | `womanface_african` | `gekokujo_womanface_asian_1` |
+| 5 | `kingdom_3_lady_5` | Lady Ravin | female | `fk1` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 6 | `kingdom_3_lady_6` | Lady Ruha | female | `fk1` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 7 | `kingdom_3_lady_10` | Lady Dulua | female | `fk1` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 8 | `kingdom_3_lady_12` | Lady Thalatha | female | `fk1` | 脸贴图 | **5** | `womanface_african` | `gekokujo_womanface_asian_1` |
+| 9 | `kingdom_3_lady_13` | Lady Yasreen | female | `fk1` | 脸贴图 | **5** | `womanface_african` | `gekokujo_womanface_asian_1` |
+| 10 | `kingdom_3_lady_18` | Lady Qutala | female | `fk1` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 11 | `kingdom_3_lady_20` | Lady Mechet | female | `fk1` | 脸贴图 | **5** | `womanface_african` | `gekokujo_womanface_asian_1` |
+| 12 | `quick_battle_troop_2` | Usiatra | female | `fk2` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 13 | `quick_battle_troop_8` | Gamara | female | `fk2` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
+| 14 | `quick_battle_troop_10` | Zaira | female | `fk2` | 脸贴图 | **6** | `womanface_african` | `gekokujo_womanface_asian_2` |
 
 ---
 

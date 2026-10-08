@@ -230,29 +230,31 @@ skins = [
 #GAOLU faces
  (
      #"woman", skf_use_morph_key_10, "femalebody_u",  "femalefoot_l", "f_handL", "corprus_female_head",   #Native Dickplomacy 
-     "woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "corprus_female_head", #Queens Blade
-     [(40, 0, -1.0, 0.0, "Caucasian 2"),
-     (30, 0, 0.0, 1.0, "Caucasian 1"),
-     (10, 0, 0.0, 1.0, "Forehead"),
-     (280, 0, 0.0, 1.0, "Post-Edit")],
+     "woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_native", #Queens Blade body + Native 234 head
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
      "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-     # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
-     "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
-     "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
-     "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
+     # S3: Gekokujo Japanese female hairs (9)
+     "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
+     "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
+     "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
      ],
-     ["lucheyelashes", "lucheyelashes_mascara"],
+     [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
-     ["lucheyelashes_blonde"],
+     [],
      [
-         ("womanface_young_gaolu", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
-         ("womanface_b_gaolu", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_caucas_gaolu", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_brown_gaolu", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
-         ("womanface_african_gaolu", 0xff705C6E, ["hair_blonde"], [0xff120808, 0xff007080c]),
-         # S3: Jouraku Japanese female face textures for 824-vert corprus head (5)
+         ("womanface_young", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+         ("womanface_b", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_a", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_brown", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
+         ("womanface_african", 0xff808080, ["hair_blonde"], [0xff120808, 0xff007080c]),
+         # S3: Gekokujo Japanese female face textures (4)
+         ("gekokujo_womanface_asian_1", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_3", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         # S3: Jouraku Japanese female face textures (5)
          ("womanfacenewasian1", 0xffdfdfdf, ["hair_blonde"], [0xffa5381f, 0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian2", 0xffe8dfdf, ["hair_blonde"], [0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian3", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
@@ -364,29 +366,31 @@ skins = [
  # ),
 #GAOLU faces
  (
-     "woman_nude", skf_use_morph_key_10, "femalebody",  "femalefoot_l", "f_handL", "corprus_female_head",
-     [(40, 0, -1.0, 0.0, "Caucasian 2"),
-     (30, 0, 0.0, 1.0, "Caucasian 1"),
-     (10, 0, 0.0, 1.0, "Forehead"),
-     (280, 0, 0.0, 1.0, "Post-Edit")],
+     "woman_nude", skf_use_morph_key_10, "femalebody",  "femalefoot_l", "f_handL", "female_head_native",
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-        # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
-        "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
-        "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
-        "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
+        # S3: Gekokujo Japanese female hairs (9)
+        "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
+        "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
+        "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
         ],
-     ["lucheyelashes", "lucheyelashes_mascara"],
+     [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
-     ["lucheyelashes_blonde"],
+     [],
      [
-         ("womanface_young_gaolu", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
-         ("womanface_b_gaolu", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_caucas_gaolu", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_brown_gaolu", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
-         ("womanface_african_gaolu", 0xff705C6E, ["hair_blonde"], [0xff120808, 0xff007080c]),
-         # S3: Jouraku Japanese female face textures for 824-vert corprus head (5)
+         ("womanface_young", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+         ("womanface_b", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_a", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_brown", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
+         ("womanface_african", 0xff808080, ["hair_blonde"], [0xff120808, 0xff007080c]),
+         # S3: Gekokujo Japanese female face textures (4)
+         ("gekokujo_womanface_asian_1", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_3", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         # S3: Jouraku Japanese female face textures (5)
          ("womanfacenewasian1", 0xffdfdfdf, ["hair_blonde"], [0xffa5381f, 0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian2", 0xffe8dfdf, ["hair_blonde"], [0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian3", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
@@ -454,29 +458,31 @@ skins = [
 
  (
 	 #"calfwoman", skf_use_morph_key_10, "calfwoman",  "calfwoman_calf_l", "f_handL", "corprus_female_head", Break two meshes instead of all BUT two.
-     "calfwoman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "corprus_female_head",
-     [(40, 0, -1.0, 0.0, "Caucasian 2"),
-     (30, 0, 0.0, 1.0, "Caucasian 1"),
-     (10, 0, 0.0, 1.0, "Forehead"),
-     (280, 0, 0.0, 1.0, "Post-Edit")],
+     "calfwoman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_native",
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
-        # S3: Jouraku / Life50 corprus-adapted Japanese female hairs (9)
-        "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
-        "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
-        "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11",
+        # S3: Gekokujo Japanese female hairs (9)
+        "gekokujo_woman_hair_1", "gekokujo_woman_hair_2", "gekokujo_woman_hair_3",
+        "gekokujo_woman_hair_4", "gekokujo_woman_hair_5", "gekokujo_woman_hair_6",
+        "gekokujo_woman_hair_7", "gekokujo_woman_hair_8", "gekokujo_woman_hair_9",
         ],
-     ["lucheyelashes", "lucheyelashes_mascara"],
+     [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
-     ["lucheyelashes_blonde"],
+     [],
      [
-         ("womanface_young_gaolu", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
-         ("womanface_b_gaolu", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_caucas_gaolu", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
-         ("womanface_brown_gaolu", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
-         ("womanface_african_gaolu", 0xff705C6E, ["hair_blonde"], [0xff120808, 0xff007080c]),
-         # S3: Jouraku Japanese female face textures for 824-vert corprus head (5)
+         ("womanface_young", 0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+         ("womanface_b", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_a", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
+         ("womanface_brown", 0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
+         ("womanface_african", 0xff808080, ["hair_blonde"], [0xff120808, 0xff007080c]),
+         # S3: Gekokujo Japanese female face textures (4)
+         ("gekokujo_womanface_asian_1", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_3", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         ("gekokujo_womanface_asian_4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+         # S3: Jouraku Japanese female face textures (5)
          ("womanfacenewasian1", 0xffdfdfdf, ["hair_blonde"], [0xffa5381f, 0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian2", 0xffe8dfdf, ["hair_blonde"], [0xff502a19, 0xff19180c, 0xff0c0d19]),
          ("womanfacenewasian3", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),

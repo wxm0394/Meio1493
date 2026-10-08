@@ -29,9 +29,7 @@ NEW_MALE_HAIRS = [
 ]
 
 NEW_FEMALE_HAIRS = [
-    "FCO_ponytail", "FCO_longstraight", "FCO_straightshoulder",
-    "FCO_longshoulder", "FCO_woman_hair_o", "FCO_woman_hair_r",
-    "FCO_woman_hair_t", "woman_hair_yu30", "woman_hair_yu11"
+    "gekokujo_woman_hair_%d" % i for i in range(1, 10)
 ]
 
 NEW_MALE_FACES = [
@@ -41,6 +39,8 @@ NEW_MALE_FACES = [
 ]
 
 NEW_FEMALE_FACES = [
+    "gekokujo_womanface_asian_%d" % i for i in range(1, 5)
+] + [
     "womanfacenewasian%d" % i for i in range(1, 6)
 ]
 
@@ -160,7 +160,7 @@ def verify():
     with open(jouraku_faces_brf, 'rb') as f:
         jouraku_data = f.read()
 
-    # 4. 检查 24 款发型网格 (15 男 在 gk_gekokujo_hair / 9 女 在 gk_new_faces_n_things)
+    # 4. 检查 24 款发型网格 (15 男 + 9 女 均在 gk_gekokujo_hair.brf)
     mesh_err = 0
     for h in NEW_MALE_HAIRS:
         pat = struct.pack('<I', len(h)) + h.encode('ascii')
@@ -169,11 +169,11 @@ def verify():
             mesh_err += 1
     for h in NEW_FEMALE_HAIRS:
         pat = struct.pack('<I', len(h)) + h.encode('ascii')
-        if pat not in jouraku_data:
-            errors.append("女发网格不存在于 gk_new_faces_n_things.brf: %s" % h)
+        if pat not in hair_data:
+            errors.append("女发网格不存在于 gk_gekokujo_hair.brf: %s" % h)
             mesh_err += 1
     if mesh_err == 0:
-        print("[PASS] 全部 24 款发型网格核验通过 (%d 男 在 gk_gekokujo_hair / %d 女 在 gk_new_faces_n_things)" % (len(NEW_MALE_HAIRS), len(NEW_FEMALE_HAIRS)))
+        print("[PASS] 全部 24 款发型网格在 gk_gekokujo_hair.brf 中核验通过 (%d 男 / %d 女)" % (len(NEW_MALE_HAIRS), len(NEW_FEMALE_HAIRS)))
 
     # 5. 检查 7 款脸部材质及其全部关联贴图 (diffA, diffB, bump, enviro, spec)
     all_faces = NEW_MALE_FACES + NEW_FEMALE_FACES
@@ -234,11 +234,11 @@ def verify():
 
         expected_added = {
             0: (15, 3), # man: +15 hair, +3 face
-            1: (9, 5),  # woman: +9 hair, +5 face
+            1: (9, 9),  # woman: +9 hair, +9 face (4 Gekokujo + 5 Jouraku)
             2: (15, 3), # man_nude: +15 hair, +3 face
-            3: (9, 5),  # woman_nude: +9 hair, +5 face
+            3: (9, 9),  # woman_nude: +9 hair, +9 face
             4: (15, 3), # undead: +15 hair, +3 face (mirrored with skin 0 and 2)
-            5: (9, 5),  # calfwoman: +9 hair, +5 face
+            5: (9, 9),  # calfwoman: +9 hair, +9 face
         }
 
         for idx, s in enumerate(skins):
