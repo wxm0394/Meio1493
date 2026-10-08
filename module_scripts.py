@@ -78122,6 +78122,14 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
   (store_trigger_param_3, ":roller"),
 
   (assign, ":end", 0),
+  (try_begin),
+    (lt, ":roller", 0),
+    (assign, ":roller", "trp_player"),
+  (try_end),
+  (try_begin),
+    (lt, ":target", 0),
+    (assign, ":target", "trp_player"),
+  (try_end),
 
     (store_attribute_level, ":cha", ":roller", ca_charisma),
     (assign, ":required_cha", 12),

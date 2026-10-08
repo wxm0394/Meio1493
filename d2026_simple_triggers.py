@@ -2014,7 +2014,7 @@ trigger_134 = (
       (try_begin),
       (neg|troop_slot_eq, ":local_var_2", 0, 1),
       (call_script, "script_kct_seed_default_template_slots"),
-      (display_message, 1585267068834419111, 4521796),
+      (display_message, "@Default troop tree templates restored for old save", 0x4521796),
       (try_end),
       (call_script, "script_kct_migrate_legacy_v1"),
   ])

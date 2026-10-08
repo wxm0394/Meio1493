@@ -58,6 +58,8 @@ if names != expected:
 
 pair_checks = [
     ('man(0) vs man_nude(2)', 0, 2),
+    ('man(0) vs undead(4)', 0, 4),
+    ('man_nude(2) vs undead(4)', 2, 4),
     ('woman(1) vs woman_nude(3)', 1, 3),
     ('woman(1) vs calfwoman(5)', 1, 5),
     ('woman_nude(3) vs calfwoman(5)', 3, 5),
