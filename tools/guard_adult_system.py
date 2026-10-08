@@ -111,16 +111,48 @@ def check_scripts():
     else:
         info("module_scripts.py: 性别判定 val_mod 2 算术逻辑完好")
 
-    if 'script_start_fucking' not in content:
-        error("module_scripts.py: 未找到 script_start_fucking！")
-    else:
-        fucking_match = re.search(r'\("start_fucking",\s*\[(.*?)\],\s*\)', content, re.DOTALL)
-        if fucking_match:
-            chunk = fucking_match.group(1)
-            if '(lt, ":type", 2)' not in chunk or '(val_add, ":type", 2)' not in chunk:
-                error("module_scripts.py: script_start_fucking 脱衣算术块已被篡改！")
+    py_code = """
+import sys, os, hashlib
+sys.path.insert(0, '__ROOT__')
+try:
+    import module_scripts
+    found = False
+    for s in module_scripts.scripts:
+        if s[0] == "start_fucking":
+            found = True
+            h = hashlib.sha256(repr(s[1])).hexdigest()
+            expected = "854223d26ac21b1267386775f5fe8b7d9fc13c28bb074c0cd54912e37874dc86"
+            if h == expected:
+                print 'OK ' + h
             else:
-                info("module_scripts.py: script_start_fucking 进场加2脱衣逻辑完好")
+                print 'MISMATCH ' + h
+            break
+    if not found:
+        print 'NOT_FOUND'
+except Exception as e:
+    print 'ERROR ' + str(e)
+""".replace('__ROOT__', ROOT_DIR)
+
+    try:
+        proc = subprocess.Popen(["python2", "-c", py_code], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out, err = proc.communicate()
+        if sys.version_info[0] >= 3:
+            out_str = out.decode('utf-8', errors='ignore').strip()
+            err_str = err.decode('utf-8', errors='ignore').strip()
+        else:
+            out_str = out.strip()
+            err_str = err.strip()
+        if out_str.startswith('OK'):
+            h = out_str.split()[1]
+            info("module_scripts.py: start_fucking 脚本哈希与 s2_done 基线严格一致 (SHA256: %s)" % h[:16])
+        elif 'NOT_FOUND' in out_str:
+            error("module_scripts.py: 未找到 start_fucking 脚本！")
+        elif out_str.startswith('MISMATCH'):
+            error("module_scripts.py: start_fucking 脚本被篡改！哈希不匹配 s2_done 基线: " + out_str)
+        else:
+            error("module_scripts.py: 校验 start_fucking 异常: " + (err_str or out_str))
+    except Exception as e:
+        error("执行 start_fucking 校验失败: %s" % e)
 
 def check_mission_templates():
     p = os.path.join(ROOT_DIR, 'module_mission_templates.py')
