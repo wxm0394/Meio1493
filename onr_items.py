@@ -70,11 +70,11 @@ onr_items = [
   ["onr_tateage_eboshi", "Tateage-Eboshi", [('tateage_eboshi', 0)], itp_type_head_armor | itp_civilian | itp_merchandise, 0x0, 200, weight(1) | abundance(100) | head_armor(16), imodbits_cloth, [], all_kingdoms],
   ["onr_tachi_eboshi", "Tachi-Eboshi", [('tachi_eboshi', 0)], itp_type_head_armor | itp_civilian | itp_merchandise, 0x0, 220, weight(1) | abundance(100) | head_armor(16), imodbits_cloth, [], all_kingdoms],
   ["onr_happuri_eboshi", "Happuri Eboshi", [('happuri_eboshi', 0)], itp_type_head_armor | itp_civilian | itp_merchandise, 0x0, 320, weight(1.5) | abundance(100) | head_armor(22), imodbits_cloth, [], all_kingdoms],
-  ["onr_kasa_jikoro_kabuto", "Kasa-Jikoro Kabuto A", [('kasa_jikoro_kabuto_neutral', 0)], itp_type_head_armor | itp_fit_to_head | itp_merchandise, 0x0, 2800, weight(3) | abundance(100) | head_armor(44), imodbits_armor, [], all_kingdoms],
-  ["onr_kasa_jikoro_kabuto_2", "Kasa-Jikoro Kabuto B", [('kasa_jikoro_kabuto_hoso', 0)], itp_type_head_armor | itp_fit_to_head | itp_merchandise, 0x0, 3100, weight(3) | abundance(100) | head_armor(46), imodbits_armor, [], all_kingdoms],
-  ["onr_kasa_jikoro_kabuto_3", "Kasa-Jikoro Kabuto C", [('kasa_jikoro_kabuto_yama', 0)], itp_type_head_armor | itp_fit_to_head | itp_merchandise, 0x0, 3100, weight(3) | abundance(100) | head_armor(46), imodbits_armor, [], all_kingdoms],
-  ["onr_kasa_jikoro_kabuto_4", "Kasa-Jikoro Kabuto D", [('kabuto_hoso_a', 0)], itp_type_head_armor | itp_fit_to_head | itp_merchandise, 0x0, 2900, weight(3) | abundance(100) | head_armor(45), imodbits_armor, [], all_kingdoms],
-  ["onr_kasa_jikoro_kabuto_5", "Kasa-Jikoro Kabuto E", [('kabuto_hoso_b', 0)], itp_type_head_armor | itp_fit_to_head | itp_merchandise, 0x0, 2900, weight(3) | abundance(100) | head_armor(45), imodbits_armor, [], all_kingdoms],
+  ["onr_kasa_jikoro_kabuto", "Kasa-Jikoro Kabuto A", [('kasa_jikoro_kabuto_neutral', 0)], itp_type_head_armor | itp_merchandise, 0x0, 2800, weight(3) | abundance(100) | head_armor(44), imodbits_armor, [], all_kingdoms],
+  ["onr_kasa_jikoro_kabuto_2", "Kasa-Jikoro Kabuto B", [('kasa_jikoro_kabuto_hoso', 0)], itp_type_head_armor | itp_merchandise, 0x0, 3100, weight(3) | abundance(100) | head_armor(46), imodbits_armor, [], all_kingdoms],
+  ["onr_kasa_jikoro_kabuto_3", "Kasa-Jikoro Kabuto C", [('kasa_jikoro_kabuto_yama', 0)], itp_type_head_armor | itp_merchandise, 0x0, 3100, weight(3) | abundance(100) | head_armor(46), imodbits_armor, [], all_kingdoms],
+  ["onr_kasa_jikoro_kabuto_4", "Kasa-Jikoro Kabuto D", [('kabuto_hoso_a', 0)], itp_type_head_armor | itp_merchandise, 0x0, 2900, weight(3) | abundance(100) | head_armor(45), imodbits_armor, [], all_kingdoms],
+  ["onr_kasa_jikoro_kabuto_5", "Kasa-Jikoro Kabuto E", [('kabuto_hoso_b', 0)], itp_type_head_armor | itp_merchandise, 0x0, 2900, weight(3) | abundance(100) | head_armor(45), imodbits_armor, [], all_kingdoms],
 
   # ----------------------------------------------------------------------------
   # 1.5 足具/草鞋与胫当 (Footwear)
