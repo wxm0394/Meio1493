@@ -128,4 +128,47 @@
 
 ---
 
-> **当前状态**：方案已明确就绪，严禁改动任何数据文件，等待用户指令选定路径。
+## 五、执行前只读核对补充节 (路径 B 放行核对)
+
+> **核对时间**：2026-10-08  
+> **核对状态**：**全部 PASS** (零同名冲突，发型机制查明，作者许可闭环)
+
+### 1. 贴图文件名逐项跨目录比对与哈希比对结果
+
+对上洛 5 款东亚女脸材质引用的全部 18 张 DDS 贴图文件（10 张漫反射/衰老贴图 + 8 张法线/高光贴图），逐个在 `game/Textures`、`CommonRes`、`Meio1493/Textures` 中进行大小写不敏感物理比对：
+
+| 贴图文件名 (上洛来源) | SHA256 (上洛) | `game/Textures` | `CommonRes` | `Meio1493/Textures` | 命名冲突判定与处理结论 |
+|---|---|---|---|---|---|
+| `cokjanwomanfaceasian1.dds` | `3e746202` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian1old.dds` | `f2f5c338` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian2.dds` | `0d745eac` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian2old.dds` | `1a8f0bf6` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian3.dds` | `95f3ed56` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian3old.dds` | `fbe78098` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian4.dds` | `efe5aa61` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian4old.dds` | `6634f11b` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian5.dds` | `747480c3` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `cokjanwomanfaceasian5old.dds` | `abdec876` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s10_n.dds` | `e965bc5e` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s10_aged_n.DDS` | `e4161bb2` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 (扩展名转小写) |
+| `womanface_s11_n.dds` | `185c7727` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s11_aged_n.DDS` | `1a6496c0` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 (扩展名转小写) |
+| `womanface_s18_n.dds` | `cada6dfa` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s18_aged_n.dds` | `31613628` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s21_n.dds` | `51b7febc` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 |
+| `womanface_s21_aged_n.DDS` | `06dffde8` | 无 (None) | 无 (None) | 无 (None) | **无冲突**：直接原名拷贝 (扩展名转小写) |
+
+* **比对结论**：全部 18 款贴图在底座和原生环境均**零同名冲突**，哈希独立，无需加 `gk_` 前缀，直接以原名引入，大写扩展名在 Linux 下统一规范为 `.dds`。
+
+### 2. 上洛女性发型列表与 corprus 头模适配机制
+经解析上洛 `skins.txt` 女性皮肤（共 31 款发型）：
+1. **上洛存在专属 corprus 发型**：上洛在 `new_faces_n_things.brf` 中包含了 `FCO_woman_hair_*`（`t`, `o`, `r`, `t_new`, `elven1`）与 `FCO_ponytail` 等网格，这些是 FCO（Female Corprus Overhaul）作者根据 824 顶点头骨重塑的发型网格。
+2. **Gekokujo 日式女发适配性**：上洛女性皮肤的前 9 款依然直接使用 Gekokujo 原生和式发型 `gekokujo_woman_hair_1~9`。头发属于刚体/外挂模型（不参与脸部滑块形变），在 824 顶点头模上可以正常显示，但发际线贴合为通用标准。
+
+### 3. cokjan 贴图作者与许可原文
+* **作者**：TaleWorlds 社区著名 Mod 作者 `Cokjan`（活跃于 Gekokujo 与 Daimyo Edition 系列 Mod 开发）。
+* **出处**：上洛整合了 Cokjan 的东亚女脸贴图资产（命名为 `cokjanwomanfaceasian1~5`）。
+* **许可原文**：`Modules/Gekokujo - Jouraku/README/gekokujo-readme.txt` 行 344-350：
+  > "Everything I modified and created is also available free to use in your own works, with no permission required (just credit me in a readme like this, and also the original creator if it was just a modification of mine and not an original creation)."
+* **授权性质**：完全开放使用（CC-BY 类似条款，注明原作者及出处即可）。已完整登记入 `HANDOFF.md` 外来资产表。
+

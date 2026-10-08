@@ -39,7 +39,7 @@ NEW_MALE_FACES = [
 ]
 
 NEW_FEMALE_FACES = [
-    "gekokujo_womanface_asian_%d" % i for i in range(1, 5)
+    "womanfacenewasian%d" % i for i in range(1, 6)
 ]
 
 def read_str(data, pos):
@@ -122,7 +122,7 @@ def verify():
     with open(ini_path, "r") as f:
         ini_content = f.read()
 
-    for res in ["gk_gekokujo_hair", "gk_gekokujo_faces"]:
+    for res in ["gk_gekokujo_hair", "gk_gekokujo_faces", "gk_new_faces_n_things"]:
         if ("load_mod_resource = %s" % res) not in ini_content:
             errors.append("module.ini 缺失 load_mod_resource = %s" % res)
         else:
@@ -141,15 +141,19 @@ def verify():
     # 3. 检查 BRF 物理存在性并解析
     hair_brf = os.path.join(MOD_DIR, "Resource", "gk_gekokujo_hair.brf")
     faces_brf = os.path.join(MOD_DIR, "Resource", "gk_gekokujo_faces.brf")
+    jouraku_faces_brf = os.path.join(MOD_DIR, "Resource", "gk_new_faces_n_things.brf")
 
     if not os.path.exists(hair_brf):
         errors.append("BRF 缺失: %s" % hair_brf)
     if not os.path.exists(faces_brf):
         errors.append("BRF 缺失: %s" % faces_brf)
+    if not os.path.exists(jouraku_faces_brf):
+        errors.append("BRF 缺失: %s" % jouraku_faces_brf)
 
     with open(hair_brf, 'rb') as f:
         hair_data = f.read()
     face_mats = parse_brf_materials(faces_brf)
+    face_mats.update(parse_brf_materials(jouraku_faces_brf))
 
     # 4. 检查 24 款发型网格
     all_hairs = NEW_MALE_HAIRS + NEW_FEMALE_HAIRS
@@ -221,11 +225,11 @@ def verify():
 
         expected_added = {
             0: (15, 3), # man: +15 hair, +3 face
-            1: (9, 4),  # woman: +9 hair, +4 face
+            1: (9, 5),  # woman: +9 hair, +5 face
             2: (15, 3), # man_nude: +15 hair, +3 face
-            3: (9, 4),  # woman_nude: +9 hair, +4 face
+            3: (9, 5),  # woman_nude: +9 hair, +5 face
             4: (15, 3), # undead: +15 hair, +3 face (mirrored with skin 0 and 2)
-            5: (9, 4),  # calfwoman: +9 hair, +4 face
+            5: (9, 5),  # calfwoman: +9 hair, +5 face
         }
 
         for idx, s in enumerate(skins):
