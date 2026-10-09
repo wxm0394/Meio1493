@@ -4,16 +4,17 @@
 1493 明应政变 mod，基于 Dickplomacy Reloaded（《Onin no Ran 重铸版》）。
 
 ## 当前状态
-- **S4 第三轮日本化阿尔法（单人可玩）完成状态**：
-  - **D1~D10 硬性规则零违反**：全套日本化（7 大势力、君主领主贵妇觊觎者 253 人、23 城 48 堡 110 村、文化/称号/形容词）、保留细川紫与 kingdom_1~6 映射、ID 零改名、成人红线 100% 守卫 PASS、零新增外来资产、纯数据差异化无机制改动、史实严格分级标注、老存档不兼容。
-  - **阶段 0（势力与名册考据规划）**：产出 `docs/s4_alpha_roster.md`，确立 7 大势力、1493 地缘格局、23 城 48 堡 110 村划分、120 位领主分配（畠山政长已死绝不出现，细川政元掌权，足利义澄为傀儡）。
-  - **阶段 1（势力与文字日本化）**：提交点 `s4_alpha_names`。完成 6 大势力与文化名更名、7 势力称号与形容词日本化、补全细川君主 `trp_kingdom_7_lord`（细川政元）、253 位历史人物全面日本化，产出残余词扫描报告 `docs/s4_alpha_leftovers.md`。
-  - **阶段 2（兵种树与差异化）**：提交点 `s4_alpha_troops`。在 `[horses_begin, horses_end)` 激活 Onin no Ran 3 款和马（`onr_samurai_horse`, `onr_dragon_warhorse`, `onr_deer_warhorse`，带商队贩售标志）；通过 `tools/gen_troops.py` 自动化闭环生成 6 大势力 T1~T4 特色兵种树；通过 `tools/compare_troops.py` 输出横向平衡矩阵 `docs/s4_balance.md`，实现 7 国长短板互补无全能怪。
-  - **阶段 3（全闭环静态验证与单人测试清单）**：扩充 `tools/verify_s4_slice.py` 覆盖全部 7 大势力，7 项综合检查全部 PASS；完成 100 天挂机推进调查并输出测试指南 `docs/s4_alpha_test_checklist.md`。打标签 `s4_alpha`。
-- **用户实测反馈状态**：
-  - 用户反馈游戏内检查一切正常（2026-10-09）。
-  - 确认因改动了兵种树与派系配置，老存档不兼容（符合 Warband 引擎机制，测试需新开档）。
-  - Recruit 菜单此前因挂在 cheat_mode 未直接显示的问题已于本轮修复。
+- **S4 第四轮稳步推进完成状态（稳健演进、随时可进游戏测试、零卡拉迪亚推进）**：
+  - **D1~D12 硬性规则零违反**：D9作废（取消仓促交付阿尔法）；新增 D11（零卡拉迪亚：文本、CSV、图片、音乐、大地图、场景零残留）、D12（真实脚本计算与静态/实机测试分开单列汇报）。
+  - **阶段 A（语言文件最优先）**：提交点 `1eaef9c`。识别并解决 Warband 引擎优先读取 `languages/cns/*.csv` 覆盖底座英文名的机制；更新 7 势力、63 兵种、253 位君主领主贵妇觊觎者、23 城 48 堡 110 村、称号与援军；核心实体文件卡拉迪亚残留**严格为 0**（产出 `docs/s4_calradia_scan.md`）。
+  - **阶段 B（日本战马修复）**：提交点 `877f50c`。查明 `samurai_horse` 原为材质名而非网格，通过二进制补丁在 `Resource/onr_items1.brf` 原地补齐网格 `samurai_horse` 并独立绑定 `samurai_horse.dds`，彻底消灭 `Unable to find mesh samurai_horse`，三款战马物理完全闭环。
+  - **阶段 C（细川高雅紫色外观恢复与色彩审计）**：提交点 `54823ac`。重构 `tools/palette_audit.py` 并产出 `docs/s4_palette_audit.md`；细川 9 个兵种全面剔除红色/橙色杂色装备，严格锁定为纯正素白小袖、细川紫紺腹卷（`haramaki_hoso`）、紫威大铠（`oyoroi_hoso_a/b`）与细川紫漆筋兜（`kabuto_hoso_a/b`），重现全紫高雅风貌。
+  - **阶段 D（全势力兵种特色设计稿 v2）**：提交点 `d3e5f16`。产出 `docs/s4_troop_design_v2.md`（每势力一节、明确历史身份构成、非刀非枪主力兵种 >= 2、双手野太刀仅限少数精英、主色调绑定；严禁 1493 出现铁炮与赤备等时代错位产物；纯文档零改动代码）。
+  - **阶段 E（全模组卡拉迪亚痕迹、动作与地图调查）**：提交点 `f0c4252`。
+    - 产出卡拉迪亚痕迹盘点 `docs/s4_calradia_traces.md`（致命级/严重级/中度级场景、图标、音乐、野怪分类盘点）。
+    - 产出和风动作方案 `docs/s4_anim_plan.md`（锁定 Psiphoon 挥刀与 Shcherbyna 和弓动作，确立 503~514 成人动作槽位逐字节原位覆写保护方案）。
+    - 产出大地图调研 `docs/s4_map_options.md`（横向对比 ONR、下克上、人间五十年大地图数据与据点重算方案）。
+    - 归档授权凭证至 `docs/licenses/`（记录石锤部落与世纪风云/人间五十年正式授权凭证）。
 - **当前生效女性脸模体系**：East1135 28 键 `female_head_diaochan` 东方女性脸模体系（形变键 28、女脸贴图 9 款 `face_01`~`face_09`、发型 25 款、睫毛 0 款；男性使用 `male_head`，28 键、36 款男脸、23 款发型、5 款胡须）。
 - **着色器降级与资产隔离**：全局 6 个 BRF 文件的 84 处 `faceshader_high_specular` 安全降级为 `faceshader`；12 世纪男性资源等长重命名隔离；补全黑发法线贴图组。
 - **S2 验收状态**：S2 阶段（78 件日式装备移植与游戏内验收）已获用户确认验收通过（Git 标签 `s2_done`）。
@@ -21,6 +22,7 @@
 - **红线自动化守卫**：100% 通过（`python3 tools/guard_adult_system.py` PASS，5 组负向反向测试 100% 拦截）。
 
 ## 曾尝试但未采用的方案
+- **按 Token 额度仓促交付阿尔法（D9）**：因过于功利导致兵种搭配杂牌、文案脱节、破坏沉浸感，已按用户指令正式作废。
 - **上洛 FCO 头模系统**：头模 `corprus_female_head` / `FCO_corprus_female_head`（829 顶点），21 键 / 27 键，Cokjan 14 款 / 5 款女脸贴图，带假睫毛。因贴图风格偏现代油腻且睫毛材质在 Linux OpenGL 下容易丢贴图白模，已废弃。
 - **战团原版女脸系统**：头模 `female_head`（234 顶点），4 键形变滑块，原版 5 款欧美贴图。因模型面数过低且五官完全西化，不契合日本战国题材，已废弃。
 
@@ -28,27 +30,24 @@
 - **S1 基础构建**：已完成。
 - **S2 日式装备移植 (78件)**：已完成。全 78 件装备数据还原、BRF/贴图隔离及合规性预检 100% PASS，作弊与商店调试功能正常，已固化标签 `s2_done`。
 - **S3 皮肤/发型/脸型原位追加**：已完成。
-- **S4 1493 势力与兵种树（第三轮：日本化阿尔法单人可玩）**：
-  - **阶段 0（只读规划）**：已完成，输出势力/领主/据点分配名册 `docs/s4_alpha_roster.md`。
-  - **阶段 1（势力与文字日本化）**：已完成并提交，打标签 `s4_alpha_names`。
-  - **阶段 2（兵种树与差异化）**：已完成并提交，打标签 `s4_alpha_troops`。
-  - **阶段 3（检查与测试清单）**：已完成并提交，打标签 `s4_alpha`。
-- **S5 领主与历史人物深化**：后续阶段。
-
+- **S4 1493 势力与兵种树（第四轮：稳步演进与零卡拉迪亚推进）**：
+  - **阶段 A（语言文件日本化与零卡拉迪亚）**：已完成并提交 (`1eaef9c`)。
+  - **阶段 B（日本战马 BRF 网格与材质对齐）**：已完成并提交 (`877f50c`)。
+  - **阶段 C（细川高雅紫色外观恢复与色彩审计）**：已完成并提交 (`54823ac`)。
+  - **阶段 D（全势力兵种特色设计稿 v2）**：已完成并提交 (`d3e5f16`)。
+  - **阶段 E（卡拉迪亚痕迹盘点、动作移植方案、大地图调研与授权凭证）**：已完成并提交 (`f0c4252`)。
+- **S5 零卡拉迪亚深度实装（动作移植、音乐替换、大地图/据点重算与场景日本化）**：后续阶段。
 
 ## 外来资产登记表
 | 前缀 / 资源项 | 来源 mod | 授权状态 | 备注与许可原文路径 |
 |---|---|---|---|
-| `onr_` | Onin no Ran | 待核实 | 许可路径: `Modules/Onin no Ran/Onin no Ran Readme.txt` (S2 导入 44 件装备) |
-| `gk_` (装备) | 下克上 (Gekokujo) | 待核实 | 许可路径: `Modules/gekokujo/README/gekokujo-readme.txt` (S2 导入 34 件装备) |
-| `gk_gekokujo_hair` (男发 15 款) | 下克上 (Gekokujo) | 待核实 | 许可路径: `Modules/gekokujo/README/gekokujo-readme.txt` (S3 导入 15 款男发) |
-| `gk_gekokujo_hair` (女发 9 款) | 下克上 (Gekokujo) | 待核实 | 许可路径: `Modules/gekokujo/README/gekokujo-readme.txt` (S3 导入 9 款女发) |
-| `gk_gekokujo_faces` (男脸 3 款) | 下克上 (Gekokujo) | 待核实 | 许可路径: `Modules/gekokujo/README/gekokujo-readme.txt` (S3 导入 3 款男脸贴图) |
-| `meshes_face_gen2.brf` (`female_head_diaochan`) | 东方1135 (East1135 v1.3) | **待确认** (详见 `docs/license_east1135.md`) | 作者: 石锤部落；许可原文见 `docs/license_east1135.md`；协议限定子MOD，跨MOD借用待正式报备确认；男性材质已隔离 |
-| `face_01.dds` ~ `face_09.dds` (9 款) | 东方1135 (East1135 v1.3) | **待确认** (详见 `docs/license_east1135.md`) | 512×512 DXT1 东方女性脸贴图，许可状态同上 |
-| `face_01o.dds` | 东方1135 (East1135 v1.3) | **待确认** (详见 `docs/license_east1135.md`) | 512×512 DXT1 东方女老龄法线贴图，许可状态同上 |
-| `hair_black*.dds` (5 款) | 东方1135 (East1135 v1.3) | **待确认** (详见 `docs/license_east1135.md`) | 黑发法线贴图组，许可状态同上 |
-| `tp_` | Tainted Paths | 待核实 | S7 仅提取浴场网格与场景，许可待核实 |
+| `onr_` | Onin no Ran | **开源 OSP** | 详见 `docs/licenses/osp_licenses.md` (大铠、腹卷、战马、兜、小袖) |
+| `gk_` (装备/武器/笠) | 下克上 (Gekokujo) | **开源协议** | 详见 `docs/licenses/osp_licenses.md` (袋枪、和弓、太刀、阵笠) |
+| `gk_gekokujo_hair` (男发 15 款, 女发 9 款) | 下克上 (Gekokujo) | **开源协议** | 详见 `docs/licenses/osp_licenses.md` |
+| `meshes_face_gen2.brf` (`female_head_diaochan`) | 东方1135 (East1135 v1.3) | **已获授权** | 授权方: 石锤部落；详见 `docs/licenses/permission_record.md` |
+| `face_01.dds` ~ `face_09.dds` (9 款) | 东方1135 (East1135 v1.3) | **已获授权** | 授权方: 石锤部落；详见 `docs/licenses/permission_record.md` |
+| 和风模型/贴图/场景/音效 (待移植) | 人间五十年 (Life50-Furinkazan) | **已获授权** | 授权方: 世纪风云/人间五十年制作组；详见 `docs/licenses/permission_record.md` |
+| `shcherbyna_yumi`, `psiphoon_katana` (动作) | Jouraku / OSP | **开源 OSP** | 详见 `docs/licenses/osp_licenses.md` 与 `docs/s4_anim_plan.md` |
 
 ## 成人系统待手工回归清单 (用户待测空状态)
 | # | 回归测试项目 | 测试场景与触发方式 | 预期现象 | 用户实测状态 |
