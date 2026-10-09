@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import random
 
 from header_common import *
@@ -381,307 +382,341 @@ troops = [
    def_attrib|level(4),wp(60),knows_common,mercenary_face_1, mercenary_face_2],
 
 #peasant - retainer - footman - man-at-arms -  knight
-  ["swadian_recruit","Swadian Recruit","Swadian Recruits",tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_scythe,itm_hatchet,itm_pickaxe,itm_club,itm_stones,itm_tab_shield_heater_a,itm_leather_cap,itm_felt_hat,itm_felt_hat,
-    itm_shirt,itm_coarse_tunic,itm_leather_apron,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,swadian_face_younger_1, swadian_face_middle_2],
-  ["swadian_militia","Swadian Militia","Swadian Militia",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_bolts,itm_spiked_club,itm_fighting_pick,itm_boar_spear,itm_hunting_crossbow,itm_tab_shield_heater_a,
-    itm_padded_cloth,itm_red_gambeson,itm_arming_cap,itm_arming_cap,itm_ankle_boots,itm_wrapping_boots],
-   def_attrib|level(9),wp(75),knows_common,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_footman","Swadian Footman","Swadian Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_spear,itm_fighting_pick,itm_sword_medieval_b_small,itm_sword_medieval_a,itm_tab_shield_heater_b,
-    itm_mail_with_tunic_red,itm_ankle_boots,itm_mail_coif,itm_norman_helmet],
-   def_attrib|level(14),wp_melee(85),knows_common|knows_ironflesh_2|knows_shield_2|knows_athletics_2|knows_power_strike_2,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_infantry","Swadian Infantry","Swadian Infantry",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_pike,itm_fighting_pick,itm_bastard_sword_a,itm_sword_medieval_a,itm_sword_medieval_b_small,itm_tab_shield_heater_c,
-    itm_mail_with_surcoat,itm_haubergeon,itm_mail_chausses,itm_leather_boots,itm_segmented_helmet,itm_flat_topped_helmet,itm_helmet_with_neckguard],
-   def_attrib|level(20),wp_melee(105),knows_common|knows_riding_3|knows_ironflesh_2|knows_power_strike_2|knows_shield_3|knows_athletics_3,swadian_face_middle_1, swadian_face_old_2],
-  ["swadian_sergeant","Swadian Sergeant","Swadian Sergeants",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_awlpike_long,itm_bastard_sword_b,itm_morningstar,itm_sword_medieval_c,itm_tab_shield_heater_d,
-    itm_coat_of_plates,itm_brigandine_red,itm_mail_boots,itm_iron_greaves,itm_flat_topped_helmet,itm_guard_helmet,itm_mail_mittens,itm_gauntlets],
-   def_attrib|level(25),wp_melee(135),knows_common|knows_shield_4|knows_ironflesh_4|knows_power_strike_4|knows_athletics_4,swadian_face_middle_1, swadian_face_older_2],
-  ["swadian_skirmisher","Swadian Skirmisher","Swadian Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_bolts,itm_light_crossbow,itm_hunting_crossbow,itm_club,itm_voulge,itm_tab_shield_heater_a,
-    itm_red_gambeson,itm_padded_cloth,itm_ankle_boots,itm_arming_cap,itm_arming_cap],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_ironflesh_1,swadian_face_young_1, swadian_face_middle_2],
-  ["swadian_crossbowman","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_bolts,itm_crossbow,itm_light_crossbow,itm_fighting_pick,itm_sword_medieval_a,itm_shortened_voulge,itm_tab_shield_heater_b,
-    itm_leather_jerkin,itm_red_gambeson,itm_leather_boots,itm_ankle_boots,itm_norman_helmet,itm_segmented_helmet],
-   def_attrib|level(19),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (90) | wp_crossbow (100) | wp_throwing (90),knows_common|knows_riding_2|knows_ironflesh_1|knows_athletics_1,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_sharpshooter","Swadian Sharpshooter","Swadian Sharpshooters",tf_guarantee_ranged|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_bolts,itm_arrows,itm_crossbow,itm_crossbow,itm_heavy_crossbow,itm_sword_medieval_b_small,itm_sword_medieval_a,itm_long_voulge,itm_tab_shield_heater_c,
-    itm_haubergeon,itm_arena_armor_red,itm_leather_boots,itm_mail_chausses,itm_kettle_hat,itm_helmet_with_neckguard,itm_leather_gloves],
-   str_14 | agi_10 | int_4 | cha_4|level(24),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (100) | wp_crossbow (120) | wp_throwing (100),knows_common|knows_power_draw_3|knows_ironflesh_1|knows_power_strike_1|knows_athletics_2,swadian_face_middle_1, swadian_face_older_2],
-  ["swadian_man_at_arms","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_lance,itm_fighting_pick,itm_bastard_sword_b,itm_sword_medieval_b,itm_sword_medieval_c_small,itm_tab_shield_heater_cav_a,
-    itm_haubergeon,itm_mail_with_surcoat,itm_mail_chausses,itm_norman_helmet,itm_mail_coif,itm_flat_topped_helmet,itm_helmet_with_neckguard,itm_warhorse,itm_warhorse,itm_hunter],
-   def_attrib|level(21),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_knight","Swadian Knight","Swadian Knights",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_heavy_lance,itm_sword_two_handed_b,itm_sword_medieval_d_long,itm_morningstar,itm_morningstar,itm_sword_medieval_d_long,itm_tab_shield_heater_cav_b,
-    itm_coat_of_plates_red,itm_cuir_bouilli,itm_plate_boots,itm_guard_helmet,itm_great_helmet,itm_bascinet,itm_charger,itm_warhorse,itm_gauntlets,itm_mail_mittens],
-   def_attrib|level(28),wp_one_handed (150) | wp_two_handed (130) | wp_polearm (130) | wp_archery (75) | wp_crossbow (75) | wp_throwing (75),knows_common|knows_riding_5|knows_shield_5|knows_ironflesh_5|knows_power_strike_5,swadian_face_middle_1, swadian_face_older_2],
-  #SB : leather_jerkin -> arena_tunic_red
-  ["swadian_messenger","Swadian Messenger","Swadian Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_1,
-   [itm_sword_medieval_a,itm_arena_tunic_red,itm_leather_boots,itm_courser,itm_leather_gloves,itm_light_crossbow,itm_bolts],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_deserter","Swadian Deserter","Swadian Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_bolts,itm_light_crossbow,itm_hunting_crossbow,itm_dagger,itm_club,itm_shortened_voulge,itm_voulge,itm_long_voulge,itm_wooden_shield,itm_leather_jerkin,itm_padded_cloth,itm_hide_boots,itm_padded_coif,itm_nasal_helmet,itm_footman_helmet],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_ironflesh_1,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_prison_guard","Prison Guard","Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_pike,itm_great_sword,itm_morningstar,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_coat_of_plates,itm_plate_armor,itm_plate_boots,itm_guard_helmet,itm_helmet_with_neckguard,itm_bascinet,itm_guard_helmet,itm_leather_gloves],
-   def_attrib|level(25),wp(130),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_castle_guard","Castle Guard","Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_pike,itm_great_sword,itm_morningstar,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_tab_shield_heater_d,itm_coat_of_plates,itm_plate_armor,itm_plate_boots,itm_guard_helmet,itm_helmet_with_neckguard,itm_bascinet,itm_guard_helmet,itm_leather_gloves],
-   def_attrib|level(25),wp(130),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
+# ============================================================================
+  # S4: Kingdom 1 - Rokkaku Clan (南近江六角氏)
+  # Tactics: Pure Infantry (Zero Cavalry), Spear Phalanx, Koga Ninja Infiltrators
+  # Unique: Koga Shinobi with Throwing Daggers / Shuriken & Yari Phalanx
+  # ============================================================================
+# ============================================================================
+  # S4: Kingdom 1 - Rokkaku Clan (南近江六角氏)
+  # Tactics: Pure Infantry (Zero Cavalry), Spear Phalanx, Koga Ninja Infiltrators
+  # Unique: Koga Shinobi with Throwing Daggers / Shuriken & Yari Phalanx
+  # ============================================================================
+# ============================================================================
+  # S4: Kingdom 1 - Rokkaku Clan (南近江六角氏)
+  # Tactics: Pure Infantry (Zero Cavalry), Spear Phalanx, Koga Ninja Infiltrators
+  # Unique: Koga Shinobi with Throwing Daggers / Shuriken & Yari Phalanx
+  # ============================================================================
+  ["swadian_recruit","Rokkaku Ashigaru Recruit","Rokkaku Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_1,
+   [itm_gk_yari_bamboo_1,itm_stones,itm_onr_coarse_kosode_a,itm_onr_coarse_kosode_b,itm_gk_sugegasa_1,itm_onr_waraji_a,itm_onr_waraji_b],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
-# Vaegir watchman?
-  ["vaegir_recruit","Vaegir Recruit","Vaegir Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_scythe,itm_hatchet,itm_cudgel,itm_axe,itm_stones,itm_tab_shield_kite_a, itm_tab_shield_kite_a,
-    itm_linen_tunic, itm_rawhide_coat,itm_nomad_boots],
-   def_attrib|level(4),wp(60),knows_common, vaegir_face_younger_1, vaegir_face_middle_2],
-  ["vaegir_footman","Vaegir Footman","Vaegir Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_spiked_club,itm_hand_axe,itm_sword_viking_1,itm_two_handed_axe,itm_tab_shield_kite_a,itm_tab_shield_kite_b,itm_spear,itm_nomad_cap,itm_vaegir_fur_cap,itm_rawhide_coat,itm_nomad_armor,itm_nomad_boots],
-   def_attrib|level(9),wp(75),knows_common, vaegir_face_young_1, vaegir_face_middle_2],
-  ["vaegir_skirmisher","Vaegir Skirmisher","Vaegir Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_arrows,itm_spiked_mace,itm_two_handed_axe,itm_sword_khergit_1,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(60),knows_ironflesh_1|knows_power_draw_1|knows_power_throw_1,vaegir_face_young_1, vaegir_face_old_2],
-  ["vaegir_archer","Vaegir Archer","Vaegir Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_arrows,itm_two_handed_axe,itm_sword_khergit_1,itm_nomad_bow,itm_nomad_bow,itm_short_bow,
-    itm_leather_jerkin,itm_leather_vest,itm_nomad_boots,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_vaegir_fur_cap,itm_nomad_cap],
-   str_12 | agi_5 | int_4 | cha_4|level(19),wp_one_handed (70) | wp_two_handed (70) | wp_polearm (70) | wp_archery (110) | wp_crossbow (70) | wp_throwing (70),knows_ironflesh_1|knows_power_draw_3|knows_athletics_2|knows_power_throw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_marksman","Vaegir Marksman","Vaegir Marksmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_barbed_arrows,itm_two_handed_axe,itm_voulge,itm_sword_khergit_2,itm_strong_bow,itm_war_bow,itm_strong_bow,
-    itm_lamellar_vest,itm_studded_leather_coat,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet],
-   str_14 | agi_5 | int_4 | cha_4|level(24),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (140) | wp_crossbow (80) | wp_throwing (80),knows_ironflesh_2|knows_power_draw_5|knows_athletics_3|knows_power_throw_1|knows_power_strike_2,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_veteran","Vaegir Veteran","Vaegir Veterans",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_spiked_mace,itm_two_handed_axe,itm_sword_viking_1,itm_tab_shield_kite_b,itm_tab_shield_kite_c,itm_spear,
-    itm_steppe_cap,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_vaegir_fur_cap,itm_leather_jerkin,itm_studded_leather_coat,itm_nomad_boots,itm_saddle_horse],
-   def_attrib|level(14),wp_melee(85),knows_athletics_2|knows_ironflesh_1|knows_power_strike_2|knows_shield_2,vaegir_face_young_1, vaegir_face_old_2],
-  ["vaegir_infantry","Vaegir Infantry","Vaegir Infantries",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_pike,itm_two_handed_battle_axe_2,itm_sword_viking_2,itm_sword_khergit_2,itm_tab_shield_kite_c,itm_spear,
-    itm_mail_hauberk,itm_lamellar_vest,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet],
-   def_attrib|level(19),wp_melee(100),knows_athletics_3|knows_ironflesh_2|knows_power_strike_3|knows_shield_2,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_guard","Vaegir Guard","Vaegir Guards",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_fighting_axe,itm_bardiche,itm_two_handed_battle_axe_2,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_d,
-    itm_banded_armor,itm_lamellar_vest,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_vaegir_war_helmet,itm_vaegir_war_helmet,itm_vaegir_lamellar_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp_melee(130),knows_riding_2|knows_athletics_4|knows_shield_2|knows_ironflesh_3|knows_power_strike_4,vaegir_face_middle_1, vaegir_face_older_2],
-  ["vaegir_horseman","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_battle_axe,itm_sword_khergit_2,itm_lance,itm_tab_shield_kite_cav_a,itm_spear,
-    itm_studded_leather_coat,itm_lamellar_vest,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_steppe_horse,itm_hunter],
-   def_attrib|level(21),wp(100),knows_riding_3|knows_ironflesh_3|knows_power_strike_3,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_knight","Vaegir Knight","Vaegir Knights",tf_mounted|tf_guarantee_boots|tf_guarantee_gloves|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_bardiche,itm_great_bardiche,itm_war_axe,itm_fighting_axe,itm_lance,itm_lance,itm_tab_shield_kite_cav_b,
-    itm_banded_armor,itm_lamellar_vest,itm_lamellar_armor,itm_mail_boots,itm_plate_boots,itm_vaegir_war_helmet,itm_vaegir_war_helmet,itm_vaegir_lamellar_helmet,itm_hunter, itm_warhorse_steppe,itm_leather_gloves],
-   def_attrib|level(26),wp_one_handed (120) | wp_two_handed (140) | wp_polearm (120) | wp_archery (120) | wp_crossbow (120) | wp_throwing (120),knows_riding_4|knows_shield_2|knows_ironflesh_4|knows_power_strike_4,vaegir_face_middle_1, vaegir_face_older_2],
-  #SB : sword_medieval_b -> fighting_axe, itm_leather_jerkin -> itm_studded_leather_coat
-  ["vaegir_messenger","Vaegir Messenger","Vaegir Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_2,
-   [itm_fighting_axe,itm_studded_leather_coat,itm_leather_boots,itm_courser,itm_leather_gloves,itm_short_bow,itm_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_deserter","Vaegir Deserter","Vaegir Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_falchion,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_battle_fork,itm_bardiche,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_b,itm_studded_leather_coat,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_3,vaegir_face_middle_1, vaegir_face_older_2],
-  ["vaegir_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_battle_fork,itm_bardiche,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_d,itm_studded_leather_coat,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_3,vaegir_face_middle_1, vaegir_face_older_2],
+  ["swadian_militia","Rokkaku Yari Ashigaru","Rokkaku Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_a,itm_onr_kosode_b,itm_gk_jingasa_1,itm_gk_jingasa_2,itm_onr_kyahan,itm_onr_waraji_b],
+   str_9|agi_7|int_4|cha_4|level(9),wp(65),knows_common|knows_ironflesh_1|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
+  ["swadian_skirmisher","Rokkaku Yumi Ashigaru","Rokkaku Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_1,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_c,itm_onr_kosode_d,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(75),knows_common|knows_power_draw_1|knows_athletics_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
-  ["khergit_tribesman","Khergit Tribesman","Khergit Tribesmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_3,
-   [itm_arrows,itm_club,itm_spear,itm_hunting_bow,
-    itm_steppe_cap,itm_nomad_cap_b,itm_leather_vest,itm_steppe_armor,itm_nomad_boots,itm_khergit_leather_boots],
-   def_attrib|level(5),wp(50),knows_common|knows_riding_3|knows_power_draw_2|knows_horse_archery_2,khergit_face_younger_1, khergit_face_old_2],
-  ["khergit_skirmisher","Khergit Skirmisher","Khergit Skirmishers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_3,
-   [itm_arrows,itm_sword_khergit_1,itm_winged_mace,itm_spear,itm_nomad_bow,itm_javelin,itm_tab_shield_small_round_a,
-    itm_steppe_cap,itm_nomad_cap_b,itm_leather_steppe_cap_a,itm_khergit_armor,itm_steppe_armor,itm_leather_vest,itm_nomad_boots,itm_khergit_leather_boots,itm_steppe_horse,itm_saddle_horse],
-   def_attrib|level(10),wp_one_handed (60) | wp_two_handed (60) | wp_polearm (60) | wp_archery (80) | wp_crossbow (60) | wp_throwing (80),knows_common|knows_riding_4|knows_power_draw_3|knows_power_throw_1|knows_horse_archery_3,khergit_face_younger_1, khergit_face_old_2],
-  ["khergit_horseman","Khergit Horseman","Khergit Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_kingdom_3,
-   [itm_javelin,itm_light_lance,itm_sword_khergit_2,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_spear,
-    itm_leather_steppe_cap_a, itm_leather_steppe_cap_b,itm_nomad_robe,itm_nomad_vest,itm_khergit_leather_boots,itm_hide_boots,itm_spiked_helmet,itm_nomad_cap,itm_steppe_horse,itm_hunter],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_5|knows_power_draw_4|knows_ironflesh_2|knows_power_throw_3|knows_horse_archery_3|knows_shield_1|knows_power_strike_2,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_horse_archer","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_horse,0,0,fac_kingdom_3,
-   [itm_arrows,itm_sword_khergit_2,itm_winged_mace,itm_spear,itm_khergit_bow,itm_tab_shield_small_round_a,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_bodkin_arrows,itm_arrows,
-    itm_leather_steppe_cap_b,itm_nomad_cap_b,itm_tribal_warrior_outfit,itm_nomad_robe,itm_khergit_leather_boots,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_steppe_horse],
-   def_attrib|level(14),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (110) | wp_crossbow (80) | wp_throwing (110),knows_riding_5|knows_power_draw_4|knows_ironflesh_1|knows_horse_archery_4|knows_power_throw_3|knows_power_strike_1,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_veteran_horse_archer","Khergit Veteran Horse Archer","Khergit Veteran Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_winged_mace,itm_spear,itm_khergit_bow,itm_khergit_bow,itm_khergit_bow,
-    itm_nomad_bow,itm_arrows,itm_khergit_arrows,itm_khergit_arrows,itm_khergit_arrows,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c,
-    itm_khergit_cavalry_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap,itm_lamellar_vest_khergit,itm_tribal_warrior_outfit,itm_khergit_leather_boots,itm_leather_gloves,itm_steppe_horse,itm_courser],
-   def_attrib|level(21),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (130) | wp_crossbow (90) | wp_throwing (130),knows_riding_7|knows_power_draw_5|knows_ironflesh_3|knows_horse_archery_7|knows_power_throw_4|knows_shield_1|knows_power_strike_2,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_lancer","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all_wo_ranged,0,0,fac_kingdom_3,
-   [itm_jarid,itm_sword_khergit_4,itm_spiked_mace,itm_one_handed_war_axe_b,itm_hafted_blade_a,itm_hafted_blade_b,itm_heavy_lance,itm_lance,
-    itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_khergit_war_helmet,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves,itm_scale_gauntlets,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c,itm_courser,itm_warhorse_steppe,itm_warhorse_steppe,itm_warhorse_steppe],
-   def_attrib|level(23),wp_one_handed (110) | wp_two_handed (110) | wp_polearm (150) | wp_archery (110) | wp_crossbow (110) | wp_throwing (110),knows_riding_7|knows_power_strike_4|knows_power_draw_4|knows_power_throw_4|knows_ironflesh_4|knows_horse_archery_1|knows_shield_2,khergit_face_middle_1, khergit_face_older_2],
-  #SB : leather_jerkin-> nomad_robe, short_bow -> khergit_bow, arrows -> khergit_arrows
-  ["khergit_messenger","Khergit Messenger","Khergit Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_3,
-   [itm_sword_khergit_2,itm_nomad_robe,itm_leather_boots,itm_courser,itm_leather_gloves,itm_khergit_bow,itm_khergit_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(125),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_deserter","Khergit Deserter","Khergit Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_spear,itm_sword_khergit_1,itm_nomad_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap_b,itm_khergit_armor,itm_steppe_armor,itm_tribal_warrior_outfit,itm_nomad_boots,itm_steppe_horse,itm_saddle_horse,itm_steppe_horse],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_tab_shield_small_round_b,itm_tab_shield_small_round_a,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_iron_greaves,itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap],
-   def_attrib|level(24),wp(130),knows_athletics_5|knows_shield_2|knows_ironflesh_5|knows_power_strike_2,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
-   [itm_sword_khergit_4,itm_tab_shield_small_round_b,itm_tab_shield_small_round_a,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_iron_greaves,itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap],
-   def_attrib|level(24),wp(130),knows_athletics_5|knows_shield_2|knows_ironflesh_5|knows_power_strike_2,khergit_face_middle_1, khergit_face_older_2],
+  ["swadian_footman","Rokkaku Nobushi Jizamurai","Rokkaku Nobushi Jizamurais",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_onr_haramaki_dou_d,itm_onr_samurai_eboshi,itm_onr_happuri_eboshi,itm_onr_shino_suneate],
+   str_11|agi_10|int_4|cha_4|level(14),wp(85),knows_common|knows_ironflesh_2|knows_power_strike_2|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
+  ["swadian_crossbowman","Rokkaku Koga Shinobi","Rokkaku Koga Shinobi",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_1,
+   [itm_throwing_daggers,itm_throwing_daggers,itm_gk_tachi_1,itm_dagger,itm_onr_kosode_e,itm_onr_ori_eboshi,itm_onr_waraji_b,itm_onr_kyahan],
+   str_11|agi_14|int_5|cha_5|level(15),wp(95)|wp_throwing(120),knows_common|knows_power_throw_3|knows_athletics_4|knows_ironflesh_2|knows_power_strike_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
-  ["nord_recruit","Nord Recruit","Nord Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_axe,itm_hatchet,itm_spear,itm_tab_shield_round_a,itm_tab_shield_round_a,
-    itm_blue_tunic,itm_coarse_tunic,itm_hide_boots,itm_nomad_boots],
-   def_attrib|level(6),wp(50),knows_power_strike_1|knows_power_throw_1|knows_riding_1|knows_athletics_1,nord_face_younger_1, nord_face_old_2],
-  ["nord_footman","Nord Footman","Nord Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_4,
-   [itm_fighting_axe,itm_one_handed_war_axe_a,itm_spear,itm_tab_shield_round_a,itm_tab_shield_round_b,itm_javelin,itm_throwing_axes,
-    itm_leather_cap,itm_skullcap,itm_nomad_vest,itm_leather_boots,itm_nomad_boots],
-   def_attrib|level(10),wp(70),knows_ironflesh_2|knows_power_strike_2|knows_power_throw_2|knows_riding_2|knows_athletics_2|knows_shield_1,nord_face_young_1, nord_face_old_2],
-  ["nord_trained_footman","Nord Trained Footman","Nord Trained Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_one_handed_war_axe_a,itm_one_handed_war_axe_b,itm_one_handed_battle_axe_a,itm_tab_shield_round_b,
-    itm_skullcap,itm_nasal_helmet,itm_nordic_footman_helmet,itm_byrnie,itm_studded_leather_coat,itm_leather_boots],
-   def_attrib|level(14),wp(100),knows_ironflesh_3|knows_power_strike_3|knows_power_throw_2|knows_riding_2|knows_athletics_3|knows_shield_2,nord_face_young_1, nord_face_old_2],
-  ["nord_warrior","Nord Warrior","Nord Warriors",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_1,itm_one_handed_war_axe_b,itm_one_handed_battle_axe_a,itm_tab_shield_round_c,itm_javelin,
-    itm_nordic_footman_helmet,itm_nordic_fighter_helmet,itm_mail_shirt,itm_studded_leather_coat,itm_hunter_boots,itm_leather_boots],
-   def_attrib|level(19),wp(115),knows_ironflesh_4|knows_power_strike_4|knows_power_throw_3|knows_riding_2|knows_athletics_4|knows_shield_3,nord_face_young_1, nord_face_older_2],
-  ["nord_veteran","Nord Veteran","Nord Veterans",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_2,itm_sword_viking_2_small,itm_one_handed_battle_axe_b,itm_spiked_mace,itm_tab_shield_round_d,itm_javelin,itm_throwing_axes,
-    itm_nordic_helmet,itm_nordic_fighter_helmet,itm_mail_hauberk,itm_mail_shirt,itm_splinted_leather_greaves,itm_leather_boots,itm_leather_gloves],
-   def_attrib|level(24),wp(145),knows_ironflesh_5|knows_power_strike_5|knows_power_throw_4|knows_riding_3|knows_athletics_5|knows_shield_4,nord_face_young_1, nord_face_older_2],
-  ["nord_champion","Nord Huscarl","Nord Huscarls",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_3,itm_sword_viking_3_small,itm_great_axe,itm_one_handed_battle_axe_c,itm_tab_shield_round_e,itm_throwing_spears,itm_heavy_throwing_axes,itm_heavy_throwing_axes,
-    itm_nordic_huscarl_helmet,itm_nordic_warlord_helmet,itm_banded_armor,itm_mail_boots,itm_mail_chausses,itm_mail_mittens],
-   def_attrib|level(28),wp(170),knows_ironflesh_7|knows_power_strike_7|knows_power_throw_5|knows_riding_2|knows_athletics_7|knows_shield_6,nord_face_middle_1, nord_face_older_2],
-  ["nord_huntsman","Nord Huntsman","Nord Huntsmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_arrows,itm_rawhide_coat,itm_hatchet,itm_hunting_bow,itm_hide_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(11),wp_one_handed (60) | wp_two_handed (60) | wp_polearm (60) | wp_archery (70) | wp_crossbow (60) | wp_throwing (60),knows_power_strike_1|knows_ironflesh_1|knows_power_draw_1|knows_athletics_2,nord_face_young_1, nord_face_old_2],
-  ["nord_archer","Nord Archer","Nord Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_arrows,itm_axe,itm_short_bow,itm_padded_leather,itm_leather_jerkin,itm_padded_leather,itm_leather_boots,itm_nasal_helmet,itm_nordic_archer_helmet,itm_leather_cap],
-   str_11 | agi_5 | int_4 | cha_4|level(15),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (95) | wp_crossbow (80) | wp_throwing (80),knows_power_strike_1|knows_ironflesh_2|knows_power_draw_3|knows_athletics_5,nord_face_young_1, nord_face_old_2],
-  ["nord_veteran_archer","Nord Veteran Archer","Nord Veteran Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_bodkin_arrows,itm_sword_viking_2,itm_fighting_axe,itm_two_handed_axe,itm_long_bow,itm_mail_shirt,itm_mail_shirt,itm_byrnie,itm_leather_boots,itm_nordic_archer_helmet,itm_nordic_veteran_archer_helmet],
-   str_12 | agi_5 | int_4 | cha_4|level(19),wp_one_handed (95) | wp_two_handed (95) | wp_polearm (95) | wp_archery (120) | wp_crossbow (95) | wp_throwing (95),knows_power_strike_3|knows_ironflesh_4|knows_power_draw_5|knows_athletics_7,nord_face_middle_1, nord_face_older_2],
-  #SB : leather_jerkin -> arena_tunic_blue, short_bow -> long_bow
-  ["nord_messenger","Nord Messenger","Nord Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_4,
-   [itm_sword_viking_2,itm_arena_tunic_blue,itm_leather_boots,itm_courser,itm_leather_gloves,itm_long_bow,itm_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,nord_face_young_1, nord_face_older_2],
-  ["nord_deserter","Nord Deserter","Nord Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_two_handed_axe,itm_spear,itm_fighting_axe,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_throwing_axes,itm_nordic_archer_helmet,itm_leather_jerkin,itm_leather_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_power_strike_1|knows_ironflesh_1|knows_power_draw_1,nord_face_young_1, nord_face_older_2],
-  ["nord_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_round_d,itm_mail_hauberk,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_4,nord_face_middle_1, nord_face_older_2],
-  ["nord_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_round_d,itm_tab_shield_round_e,itm_mail_hauberk,itm_heraldic_mail_with_tabard,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_4,nord_face_middle_1, nord_face_older_2],
+  ["swadian_infantry","Rokkaku Kannonji Spearman","Rokkaku Kannonji Spearmen",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_a,itm_onr_haramaki_dou_b,itm_gk_jingasa_3,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   str_12|agi_10|int_4|cha_4|level(15),wp_melee(95),knows_common|knows_ironflesh_3|knows_power_strike_2|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
+  ["swadian_sergeant","Rokkaku Yari Phalanx Master","Rokkaku Yari Phalanx Masters",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_onr_haramaki_dout_a,itm_onr_haramaki_dout_b,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_15|agi_12|int_5|cha_5|level(21),wp_melee(120),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
-  ["rhodok_tribesman","Rhodok Tribesman","Rhodok Tribesmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_5,
-   [itm_pitch_fork,itm_tab_shield_pavise_a,
-    itm_shirt,itm_coarse_tunic,itm_wrapping_boots,itm_nomad_boots,itm_head_wrappings,itm_straw_hat],
-   def_attrib|level(4),wp(55),knows_common|knows_power_draw_2|knows_ironflesh_1,rhodok_face_younger_1, rhodok_face_old_2],
-  ["rhodok_spearman","Rhodok Spearman","Rhodok Spearmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_polearm,0,0,fac_kingdom_5,
-   [itm_spear,itm_pike,itm_spear,itm_tab_shield_pavise_a,itm_falchion,
-    itm_felt_hat_b,itm_common_hood,itm_leather_armor,itm_arena_tunic_green,itm_wrapping_boots,itm_nomad_boots],
-   def_attrib|level(9),wp(80),knows_common|knows_ironflesh_2|knows_shield_1|knows_power_strike_2|knows_athletics_1,rhodok_face_young_1, rhodok_face_old_2],
-  ["rhodok_trained_spearman","Rhodok Trained Spearman","Rhodok Trained Spearmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_pike,itm_war_spear,itm_tab_shield_pavise_b,
-    itm_footman_helmet,itm_padded_coif,itm_aketon_green,itm_aketon_green,itm_ragged_outfit,itm_nomad_boots,itm_leather_boots],
-   def_attrib|level(14),wp_one_handed (105) | wp_two_handed (105) | wp_polearm (115) | wp_archery (105) | wp_crossbow (105) | wp_throwing (105),knows_common|knows_ironflesh_3|knows_shield_2|knows_power_strike_2|knows_athletics_2,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_veteran_spearman","Rhodok Veteran Spearman","Rhodok Veteran Spearmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_glaive,itm_tab_shield_pavise_c,
-    itm_kettle_hat,itm_mail_coif,itm_mail_with_tunic_green,itm_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves],
-   def_attrib|level(19),wp_one_handed (115) | wp_two_handed (115) | wp_polearm (130) | wp_archery (115) | wp_crossbow (115) | wp_throwing (115),knows_common|knows_ironflesh_5|knows_shield_3|knows_power_strike_4|knows_athletics_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_sergeant","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_polearm|tf_guarantee_gloves,0,0,fac_kingdom_5,
-   [itm_glaive,itm_military_hammer,itm_military_cleaver_c,itm_tab_shield_pavise_d,
-    itm_full_helm, itm_bascinet_3,itm_bascinet_2,itm_surcoat_over_mail,itm_surcoat_over_mail,itm_heraldic_mail_with_surcoat,itm_mail_chausses,itm_leather_gloves,itm_mail_mittens],
-   def_attrib|level(25),wp_one_handed (130) | wp_two_handed (115) | wp_polearm (155) | wp_archery (115) | wp_crossbow (115) | wp_throwing (115),knows_common|knows_ironflesh_6|knows_shield_5|knows_power_strike_5|knows_athletics_5,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_crossbowman","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_falchion,itm_club_with_spike_head,itm_tab_shield_pavise_a,itm_crossbow,itm_bolts,
-    itm_arena_tunic_green,itm_felt_hat_b,itm_common_hood,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(10),wp(85),knows_common|knows_ironflesh_2|knows_shield_1|knows_power_strike_1|knows_athletics_2,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_trained_crossbowman","Rhodok Trained Crossbowman","Rhodok Trained Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_sword_medieval_b_small,itm_club_with_spike_head,itm_tab_shield_pavise_a,itm_crossbow,itm_bolts,
-    itm_common_hood,itm_leather_armor,itm_arena_armor_green,itm_nomad_boots],
-   def_attrib|level(15),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (90) | wp_crossbow (105) | wp_throwing (90),knows_common|knows_ironflesh_1|knows_shield_2|knows_power_strike_2|knows_athletics_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_veteran_crossbowman","Rhodok Veteran Crossbowman","Rhodok Veteran Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_sword_medieval_b_small,itm_fighting_pick,itm_club_with_spike_head,itm_tab_shield_pavise_b,itm_tab_shield_pavise_c,itm_heavy_crossbow,itm_bolts,
-    itm_leather_cap,itm_felt_hat_b,itm_aketon_green,itm_leather_boots],
-   def_attrib|level(20),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (100) | wp_crossbow (120) | wp_throwing (100),knows_common|knows_ironflesh_2|knows_shield_3|knows_power_strike_3|knows_athletics_4,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_sharpshooter","Rhodok Sharpshooter","Rhodok Sharpshooters",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_b,itm_military_pick,itm_military_hammer,itm_tab_shield_pavise_c,itm_sniper_crossbow,itm_steel_bolts,
-    itm_kettle_hat,itm_mail_coif,itm_mail_with_tunic_green,itm_leather_boots,itm_splinted_leather_greaves],
-   str_14 | agi_5 | int_4 | cha_4|level(25),wp_one_handed (110) | wp_two_handed (110) | wp_polearm (110) | wp_archery (100) | wp_crossbow (140) | wp_throwing (100),knows_common|knows_ironflesh_3|knows_shield_4|knows_power_strike_4|knows_athletics_6,rhodok_face_middle_1, rhodok_face_older_2],
-  #SB : short_bow, arrows -> light_crossbow & bolts, leather_jerkin -> arena_tunic_green
-  ["rhodok_messenger","Rhodok Messenger","Rhodok Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_5,
-   [itm_sword_medieval_b,itm_arena_tunic_green,itm_leather_boots,itm_courser,itm_leather_gloves,itm_light_crossbow,itm_steel_bolts],
-   def_attrib|agi_21|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_deserter","Rhodok Deserter","Rhodok Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_bolts,itm_crossbow,itm_falchion,itm_club_with_spike_head,itm_war_spear,itm_leather_cap,itm_tunic_with_green_cape,itm_aketon_green,itm_wrapping_boots],
-   def_attrib|str_10|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_pavise_b,itm_bascinet_2,itm_surcoat_over_mail,itm_mail_chausses,itm_iron_greaves,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_3,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_pavise_c,itm_bascinet_2,itm_surcoat_over_mail,itm_mail_chausses,itm_iron_greaves,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3|knows_power_strike_3,rhodok_face_middle_1, rhodok_face_older_2],
-#peasant - retainer - footman - man-at-arms -  knight
+  ["swadian_sharpshooter","Rokkaku Koga Jonin","Rokkaku Koga Jonin",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
+   [itm_throwing_daggers,itm_throwing_daggers,itm_gk_tachi_3,itm_gk_tachi_4,itm_onr_hitatare,itm_onr_tateage_eboshi,itm_onr_kyahan,itm_onr_shino_suneate],
+   str_14|agi_16|int_6|cha_6|level(22),wp(110)|wp_throwing(145),knows_common|knows_power_throw_4|knows_athletics_5|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
+  ["swadian_man_at_arms","Rokkaku Veteran Samurai","Rokkaku Veteran Samurai",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_onr_haramaki_douo,itm_onr_kasa_jikoro_kabuto_3,itm_onr_shino_suneate_b],
+   str_14|agi_12|int_5|cha_5|level(20),wp_melee(115),knows_common|knows_ironflesh_4|knows_power_strike_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
- ["sarranid_recruit","Sarranid Recruit","Sarranid Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_scythe,itm_hatchet,itm_pickaxe,itm_club,itm_stones,itm_tab_shield_heater_a,itm_sarranid_felt_hat,itm_turban,itm_sarranid_boots_a,
-    itm_sarranid_cloth_robe, itm_sarranid_cloth_robe_b],
-   def_attrib|level(4),wp(60),knows_common|knows_athletics_1,man_face_younger_1, man_face_middle_2],
- ["sarranid_footman","Sarranid Footman","Sarranid Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_bamboo_spear,itm_arabian_sword_a,itm_tab_shield_kite_a,itm_desert_turban,
-    itm_skirmisher_armor,itm_turban,itm_sarranid_boots_a,itm_sarranid_boots_b],
-   def_attrib|level(9),wp(75),knows_common|knows_athletics_2,man_face_young_1, man_face_old_2],
- ["sarranid_veteran_footman","Sarranid Veteran Footman","Sarranid Veteran Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_bamboo_spear,itm_arabian_sword_a,itm_arabian_sword_b,itm_tab_shield_kite_b,
-    itm_sarranid_boots_b,itm_sarranid_warrior_cap,itm_sarranid_leather_armor,itm_jarid,itm_arabian_sword_a,itm_mace_3],
-   def_attrib|level(14),wp_one_handed (85) | wp_two_handed (85) | wp_polearm (85) | wp_archery (75) | wp_crossbow (75) | wp_throwing (100),knows_common|knows_athletics_2|knows_power_throw_2|knows_ironflesh_1|knows_power_strike_2|knows_shield_2,man_face_young_1, man_face_old_2],
- ["sarranid_infantry","Sarranid Infantry","Sarranid Infantries",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_sarranid_mail_shirt,itm_sarranid_mail_coif,itm_jarid,itm_sarranid_boots_c,itm_sarranid_boots_b,itm_sarranid_axe_a,itm_arabian_sword_b,itm_mace_3,itm_spear,itm_tab_shield_kite_c],
-   def_attrib|level(20),wp_one_handed (105) | wp_two_handed (105) | wp_polearm (105) | wp_archery (75) | wp_crossbow (75) | wp_throwing (110),knows_common|knows_riding_3|knows_ironflesh_2|knows_power_strike_3|knows_shield_3 | knows_power_throw_3|knows_athletics_3,man_face_middle_1, man_face_old_2],
- ["sarranid_guard","Sarranid Guard","Sarranid Guards",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_military_pick,itm_sarranid_two_handed_axe_a,itm_jarid,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_d, itm_sarranid_boots_c,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_veiled_helmet,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_one_handed (135) | wp_two_handed (135) | wp_polearm (135) | wp_archery (75) | wp_crossbow (75) | wp_throwing (140),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_4|knows_power_throw_4|knows_athletics_5,man_face_middle_1, man_face_older_2],
- ["sarranid_skirmisher","Sarranid Skirmisher","Sarranid Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_turban,itm_desert_turban,itm_skirmisher_armor,itm_jarid,itm_jarid,itm_arabian_sword_a,itm_spiked_club,itm_tab_shield_small_round_a,itm_sarranid_warrior_cap,itm_sarranid_boots_a],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_power_throw_2|knows_ironflesh_1|knows_athletics_3,man_face_young_1, man_face_middle_2],
- ["sarranid_archer","Sarranid Archer","Sarranid Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_arrows,itm_arrows,itm_nomad_bow,itm_arabian_sword_a,itm_archers_vest,itm_sarranid_boots_b,itm_sarranid_helmet1,itm_sarranid_warrior_cap,itm_turban,itm_desert_turban],
-   def_attrib|level(19),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (100) | wp_crossbow (90) | wp_throwing (100),knows_common|knows_power_draw_3|knows_ironflesh_2|knows_power_throw_3|knows_athletics_4|knows_power_strike_1,man_face_young_1, man_face_old_2],
- ["sarranid_master_archer","Sarranid Master Archer","Sarranid Master Archers",tf_guarantee_ranged|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_barbed_arrows,itm_barbed_arrows,itm_arabian_sword_b,itm_mace_3,itm_strong_bow,itm_nomad_bow,
-    itm_arabian_armor_b,itm_sarranid_boots_c,itm_sarranid_boots_b,itm_sarranid_mail_coif],
-   str_14 | agi_5 | int_4 | cha_4|level(24),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (130) | wp_crossbow (100) | wp_throwing (130),knows_common|knows_power_draw_4|knows_power_throw_4|knows_ironflesh_3|knows_athletics_5|knows_power_strike_2,man_face_middle_1, man_face_older_2],
- ["sarranid_horseman","Sarranid Horseman","Sarranid Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_sarranid_boots_c,itm_sarranid_boots_b, itm_sarranid_horseman_helmet,itm_leather_gloves,itm_arabian_horse_a,itm_courser,itm_hunter],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,man_face_young_1, man_face_old_2],
- ["sarranid_mamluke","Sarranid Mamluke","Sarranid Mamlukes",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_heavy_lance,itm_scimitar_b,itm_sarranid_two_handed_mace_1,itm_sarranid_cavalry_sword,itm_tab_shield_small_round_c,
-    itm_mamluke_mail,itm_sarranid_boots_d,itm_sarranid_boots_c,itm_sarranid_veiled_helmet,itm_arabian_horse_b,itm_warhorse_sarranid,itm_scale_gauntlets,itm_mail_mittens],
-   def_attrib|level(27),wp_one_handed (150) | wp_two_handed (130) | wp_polearm (130) | wp_archery (75) | wp_crossbow (75) | wp_throwing (110),knows_common|knows_riding_6|knows_shield_5|knows_ironflesh_5|knows_power_strike_5,man_face_middle_1, man_face_older_2],
+  ["swadian_knight","Rokkaku Hatamoto Master","Rokkaku Hatamoto Masters",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_tachi_4,itm_gk_fukuro_yari_2,itm_onr_o_yoroi_a,itm_onr_kasa_jikoro_kabuto_4,itm_onr_shino_suneate_d,itm_onr_kegutsu],
+   str_17|agi_14|int_6|cha_6|level(25),wp_melee(135),knows_common|knows_ironflesh_5|knows_power_strike_5|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
-   #SB : fix misc filler troop's faction
-   ["sarranid_messenger","Sarranid Messenger","Sarranid Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_6,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_mail_chausses,itm_sarranid_helmet1,itm_courser,itm_hunter],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,man_face_young_1, man_face_old_2],
-  ["sarranid_deserter","Sarranid Deserter","Sarranid Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_arrows,itm_short_bow,itm_leather_covered_round_shield,itm_sarranid_leather_armor,itm_jarid,itm_arabian_sword_a,itm_mace_3,itm_bamboo_spear,itm_skirmisher_armor,itm_archers_vest,itm_sarranid_boots_b,itm_sarranid_helmet1,itm_sarranid_warrior_cap,itm_turban,itm_desert_turban,itm_arabian_horse_a],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,man_face_young_1, man_face_old_2],
-  ["sarranid_prison_guard","Prison Guard","Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_arabian_sword_d,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_c,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_helmet1,itm_sarranid_horseman_helmet,itm_mail_boots,itm_iron_greaves,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_melee(135)|wp_throwing(100),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,man_face_middle_1, man_face_older_2],
-  ["sarranid_castle_guard","Castle Guard","Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_arabian_sword_d,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_c, itm_sarranid_boots_d,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_helmet1,itm_sarranid_horseman_helmet,itm_mail_boots,itm_iron_greaves,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_melee(135)|wp_throwing(100),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,man_face_middle_1, man_face_older_2],
+  ["swadian_messenger","Rokkaku Messenger","Rokkaku Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
+   [itm_gk_tachi_1,itm_onr_kosode_a,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["swadian_deserter","Rokkaku Deserter","Rokkaku Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_a,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["swadian_prison_guard","Rokkaku Prison Guard","Rokkaku Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["swadian_castle_guard","Rokkaku Castle Guard","Rokkaku Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_a,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
-  # S4: Hosokawa Clan Troop Tree (6 Tiers, 9 Troops)
+  # ============================================================================
+  # S4: Kingdom 2 - Ashikaga Shogunate Exile (越中公方·正统幕府派)
+  # Tactics: Cold region armor, Naginata Sohei, Jinbo retainers, 1 Elite Cav
+  # Unique: Etchu Naginata Sohei (Great Naginata polearm)
+  # ============================================================================
+  ["vaegir_recruit","Ashikaga Ashigaru Recruit","Ashikaga Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_2,
+   [itm_gk_yari_bamboo_1,itm_hatchet,itm_onr_coarse_kosode_b,itm_onr_coarse_kosode_c,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["vaegir_footman","Ashikaga Yari Ashigaru","Ashikaga Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_2,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_a,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_9|agi_7|int_4|cha_4|level(9),wp(65),knows_common|knows_ironflesh_1|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["vaegir_skirmisher","Ashikaga Yumi Ashigaru","Ashikaga Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_2,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_b,itm_gk_jingasa_2,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(75),knows_common|knows_power_draw_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["vaegir_veteran","Jinbo Kokujin Samurai","Jinbo Kokujin Samurai",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate],
+   str_12|agi_10|int_4|cha_4|level(15),wp(95),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_archer","Ashikaga Huntsman Bowman","Ashikaga Huntsman Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_2,
+   [itm_gk_yumi_3,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_e,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   str_10|agi_11|int_4|cha_4|level(14),wp(80)|wp_archery(95),knows_common|knows_power_draw_2|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_infantry","Etchu Naginata Sohei","Etchu Naginata Sohei",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_naginata_1,itm_gk_naginata_2,itm_gk_tachi_1,itm_gk_kimono_2_monk,itm_onr_haramaki_dou_d,itm_onr_happuri_eboshi,itm_onr_shino_suneate_b],
+   str_13|agi_10|int_4|cha_4|level(16),wp_polearm(105)|wp_melee(95),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_guard","Etchu Master Naginata Sohei","Etchu Master Naginata Sohei",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_naginata_3,itm_gk_naginata_4,itm_gk_tachi_2,itm_onr_haramaki_dout_a,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_16|agi_12|int_5|cha_5|level(22),wp_polearm(130)|wp_melee(115),knows_common|knows_ironflesh_5|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_marksman","Hojozu Master Archer","Hojozu Master Archers",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_yumi_2,itm_gk_arrows_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   str_13|agi_14|int_5|cha_5|level(21),wp(100)|wp_archery(130),knows_common|knows_power_draw_3|knows_ironflesh_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_horseman","Hojozu Retainer","Hojozu Retainers",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_douo,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   str_13|agi_12|int_5|cha_5|level(19),wp(105),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_knight","Hojozu Gokoshu Cavalry","Hojozu Gokoshu Cavalry",tf_mounted|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_tachi_4,itm_gk_fukuro_yari_2,itm_onr_o_yoroi_c,itm_onr_kasa_jikoro_kabuto_3,itm_onr_shino_suneate_c,itm_onr_kegutsu,itm_onr_samurai_horse],
+   str_17|agi_15|int_6|cha_6|level(25),wp(135),knows_common|knows_riding_4|knows_ironflesh_4|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["vaegir_messenger","Ashikaga Messenger","Ashikaga Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
+   [itm_gk_tachi_1,itm_onr_kosode_b,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["vaegir_deserter","Ashikaga Deserter","Ashikaga Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_b,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["vaegir_prison_guard","Ashikaga Prison Guard","Ashikaga Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["vaegir_castle_guard","Ashikaga Castle Guard","Ashikaga Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  # ============================================================================
+  # S4: Kingdom 3 - Hatakeyama Clan (河内纪伊畠山氏)
+  # Tactics: High Morale, Zealous Sohei, Saika Hunters, Pure Infantry (Zero Cav)
+  # Unique: Negoroji Tetsubo Sohei (Iron mace / Spiked club blunt weapons)
+  # ============================================================================
+  ["khergit_tribesman","Hatakeyama Ashigaru Recruit","Hatakeyama Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_3,
+   [itm_gk_yari_bamboo_1,itm_club,itm_onr_coarse_kosode_a,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["khergit_skirmisher","Hatakeyama Yumi Ashigaru","Hatakeyama Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_3,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_d,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(75),knows_common|knows_power_draw_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["khergit_horseman","Yusa Assault Samurai","Yusa Assault Samurai",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_a,itm_onr_happuri_eboshi,itm_onr_shino_suneate],
+   str_13|agi_11|int_4|cha_4|level(15),wp(100),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["khergit_horse_archer","Negoroji Tetsubo Sohei","Negoroji Tetsubo Sohei",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_spiked_club,itm_mace_3,itm_gk_tachi_1,itm_gk_kimono_2_monk,itm_onr_haramaki_dou_d,itm_onr_samurai_eboshi,itm_onr_shino_suneate_b],
+   str_15|agi_9|int_4|cha_4|level(16),wp_melee(105),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["khergit_veteran_horse_archer","Saika Elite Bowman","Saika Elite Bowmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_gk_yumi_2,itm_gk_arrows_2,itm_gk_tachi_2,itm_onr_haramaki_dout_b,itm_gk_jingasa_3,itm_onr_shino_suneate_c],
+   str_14|agi_15|int_5|cha_5|level(22),wp(100)|wp_archery(135),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["khergit_lancer","Hatakeyama Vanguard Master","Hatakeyama Vanguard Masters",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_onr_o_yoroi_b,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_16|agi_13|int_5|cha_5|level(22),wp_melee(125),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["khergit_messenger","Hatakeyama Messenger","Hatakeyama Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_3,
+   [itm_gk_tachi_1,itm_onr_kosode_d,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["khergit_deserter","Hatakeyama Deserter","Hatakeyama Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_a,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["khergit_prison_guard","Hatakeyama Prison Guard","Hatakeyama Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["khergit_castle_guard","Hatakeyama Castle Guard","Hatakeyama Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_a,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  # ============================================================================
+  # S4: Kingdom 4 - Asakura Clan (越前朝仓氏)
+  # Tactics: Heavy slow infantry, Tachi units, Piercing Bowmen, 1 Vanguard Cav
+  # Unique: Nodachi elite swordsman & Ichijodani Master Bowman (Heavy Yumi)
+  # ============================================================================
+  ["nord_recruit","Asakura Ashigaru Recruit","Asakura Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_4,
+   [itm_gk_yari_bamboo_1,itm_club,itm_onr_coarse_kosode_b,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["nord_footman","Asakura Yari Ashigaru","Asakura Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_4,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_a,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_10|agi_7|int_4|cha_4|level(9),wp(65),knows_common|knows_ironflesh_2|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["nord_trained_footman","Asakura Jizamurai","Asakura Jizamurais",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_onr_samurai_eboshi,itm_onr_shino_suneate],
+   str_12|agi_9|int_4|cha_4|level(14),wp(85),knows_common|knows_ironflesh_3|knows_power_strike_2|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_warrior","Asakura Tachi Group","Asakura Tachi Groups",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_tachi_2,itm_gk_tachi_3,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   str_14|agi_10|int_4|cha_4|level(16),wp_melee(105),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_veteran","Ichijodani Hoko-shu","Ichijodani Hoko-shu",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_gk_nodachi_1,itm_onr_o_yoroi_d,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_16|agi_10|int_5|cha_5|level(21),wp_melee(125),knows_common|knows_ironflesh_5|knows_power_strike_4|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_champion","Asakura Soteki Vanguard","Asakura Soteki Vanguard",tf_mounted|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_tachi_4,itm_gk_fukuro_yari_2,itm_onr_o_yoroi_f,itm_onr_kasa_jikoro_kabuto_5,itm_onr_shino_suneate_d,itm_onr_kegutsu,itm_onr_samurai_horse],
+   str_18|agi_14|int_6|cha_6|level(25),wp(140),knows_common|knows_riding_4|knows_ironflesh_5|knows_power_strike_5|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_huntsman","Asakura Yumi Ashigaru","Asakura Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_4,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_c,itm_gk_jingasa_2,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(75),knows_common|knows_power_draw_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["nord_archer","Asakura Yumi Samurai","Asakura Yumi Samurai",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_yumi_3,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_haramaki_dou_d,itm_onr_samurai_eboshi,itm_onr_shino_suneate],
+   str_11|agi_11|int_4|cha_4|level(15),wp(85)|wp_archery(95),knows_common|knows_power_draw_2|knows_ironflesh_2|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_veteran_archer","Ichijodani Master Bowman","Ichijodani Master Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_yumi_2,itm_gk_arrows_2,itm_gk_tachi_3,itm_onr_haramaki_dout_a,itm_onr_kasa_jikoro_kabuto_4,itm_onr_shino_suneate_c],
+   str_15|agi_13|int_5|cha_5|level(22),wp(105)|wp_archery(135),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["nord_messenger","Asakura Messenger","Asakura Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
+   [itm_gk_tachi_1,itm_onr_kosode_a,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["nord_deserter","Asakura Deserter","Asakura Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_b,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["nord_prison_guard","Asakura Prison Guard","Asakura Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["nord_castle_guard","Asakura Castle Guard","Asakura Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  # ============================================================================
+  # S4: Kingdom 5 - Ouchi Clan (周防大内氏)
+  # Tactics: Strong archery, Pirate marines, Sue vanguard cavalry on Deer horse
+  # Unique: Ouchi Keigo-shu Marine (Axe + Javelin + Round Shield)
+  # ============================================================================
+  ["rhodok_tribesman","Ouchi Ashigaru Recruit","Ouchi Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_5,
+   [itm_gk_yari_bamboo_1,itm_hatchet,itm_onr_coarse_kosode_c,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["rhodok_spearman","Ouchi Yari Ashigaru","Ouchi Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_5,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_b,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_9|agi_7|int_4|cha_4|level(9),wp(65),knows_common|knows_ironflesh_1|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["rhodok_trained_spearman","Ouchi Keigo-shu Marine","Ouchi Keigo-shu Marines",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_5,
+   [itm_hatchet,itm_javelin,itm_gk_tachi_1,itm_tab_shield_round_a,itm_onr_haramaki_dou_c,itm_gk_jingasa_2,itm_onr_kyahan,itm_onr_waraji_b],
+   str_12|agi_12|int_4|cha_4|level(15),wp(90)|wp_throwing(110),knows_common|knows_power_throw_3|knows_ironflesh_2|knows_power_strike_2|knows_shield_2|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_veteran_spearman","Ouchi Samurai","Ouchi Samurai",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate],
+   str_13|agi_10|int_4|cha_4|level(16),wp(95),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_sergeant","Ouchi Kango Elite Guard","Ouchi Kango Elite Guards",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_onr_o_yoroi_g,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_15|agi_12|int_5|cha_5|level(21),wp_melee(120),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_crossbowman","Ouchi Yumi Ashigaru","Ouchi Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_5,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_d,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(80),knows_common|knows_power_draw_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["rhodok_trained_crossbowman","Ouchi Yumi Samurai","Ouchi Yumi Samurai",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_yumi_3,itm_gk_arrows_1,itm_gk_tachi_2,itm_onr_haramaki_dou_d,itm_onr_samurai_eboshi,itm_onr_shino_suneate],
+   str_11|agi_12|int_4|cha_4|level(15),wp(85)|wp_archery(105),knows_common|knows_power_draw_2|knows_ironflesh_2|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_veteran_crossbowman","Ouchi Master Bowman","Ouchi Master Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_yumi_2,itm_gk_arrows_2,itm_gk_tachi_3,itm_onr_haramaki_dout_a,itm_onr_kasa_jikoro_kabuto_3,itm_onr_shino_suneate_c],
+   str_13|agi_15|int_5|cha_5|level(21),wp(100)|wp_archery(135),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_sharpshooter","Sue Vanguard Cavalry","Sue Vanguard Cavalry",tf_mounted|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_tachi_4,itm_gk_fukuro_yari_2,itm_onr_o_yoroi_h,itm_onr_kasa_jikoro_kabuto_5,itm_onr_shino_suneate_d,itm_onr_kegutsu,itm_onr_deer_warhorse],
+   str_18|agi_16|int_6|cha_6|level(25),wp(140),knows_common|knows_riding_5|knows_ironflesh_5|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["rhodok_messenger","Ouchi Messenger","Ouchi Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_5,
+   [itm_gk_tachi_1,itm_onr_kosode_b,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["rhodok_deserter","Ouchi Deserter","Ouchi Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_c,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["rhodok_prison_guard","Ouchi Prison Guard","Ouchi Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["rhodok_castle_guard","Ouchi Castle Guard","Ouchi Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  # ============================================================================
+  # S4: Kingdom 6 - Yamana Clan (但马山名氏)
+  # Tactics: High Defense, Board Shieldmen, Inaba Huntsmen, Pure Infantry (Zero Cav)
+  # Unique: Tajima Iron Shieldman (Board Shield + Spiked Mace / Pick)
+  # ============================================================================
+  ["sarranid_recruit","Yamana Ashigaru Recruit","Yamana Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_6,
+   [itm_gk_yari_bamboo_1,itm_club,itm_onr_coarse_kosode_a,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["sarranid_footman","Yamana Yari Ashigaru","Yamana Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_6,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_c,itm_gk_jingasa_1,itm_onr_kyahan,itm_onr_waraji_b],
+   str_10|agi_7|int_4|cha_4|level(9),wp(65),knows_common|knows_ironflesh_2|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["sarranid_veteran_footman","Tajima Jizamurai","Tajima Jizamurais",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_onr_samurai_eboshi,itm_onr_shino_suneate],
+   str_12|agi_9|int_4|cha_4|level(14),wp(85),knows_common|knows_ironflesh_3|knows_power_strike_2|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_infantry","Tajima Iron Shieldman","Tajima Iron Shieldmen",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_spiked_mace,itm_fighting_pick,itm_gk_tachi_1,itm_tab_shield_pavise_a,itm_onr_haramaki_dou_a,itm_gk_jingasa_3,itm_onr_shino_suneate_b],
+   str_14|agi_9|int_4|cha_4|level(16),wp_melee(95),knows_common|knows_ironflesh_4|knows_power_strike_3|knows_shield_3|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_guard","Takeda Mountain Samurai","Takeda Mountain Samurai",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_3,itm_onr_haramaki_dout_b,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_16|agi_10|int_5|cha_5|level(21),wp_melee(120),knows_common|knows_ironflesh_5|knows_power_strike_4|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_skirmisher","Inaba Huntsman Bowman","Inaba Huntsman Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_6,
+   [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_e,itm_gk_jingasa_2,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_9|int_4|cha_4|level(9),wp(60)|wp_archery(75),knows_common|knows_power_draw_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+
+  ["sarranid_archer","Inaba Trained Bowman","Inaba Trained Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_yumi_3,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_haramaki_dou_d,itm_onr_samurai_eboshi,itm_onr_shino_suneate],
+   str_11|agi_11|int_4|cha_4|level(15),wp(80)|wp_archery(100),knows_common|knows_power_draw_2|knows_ironflesh_2|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_master_archer","Inaba Master Bowman","Inaba Master Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_yumi_2,itm_gk_arrows_2,itm_gk_tachi_2,itm_onr_haramaki_douo,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_c],
+   str_13|agi_14|int_5|cha_5|level(21),wp(95)|wp_archery(130),knows_common|knows_power_draw_3|knows_ironflesh_3|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_horseman","Yamana Veteran Defender","Yamana Veteran Defenders",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_tachi_3,itm_gk_fukuro_yari_2,itm_tab_shield_pavise_a,itm_onr_haramaki_dout_b,itm_onr_kasa_jikoro_kabuto_2,itm_onr_shino_suneate_c],
+   str_15|agi_11|int_5|cha_5|level(20),wp_melee(115),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_shield_3|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_mamluke","Yamana Master Defender","Yamana Master Defenders",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_tachi_4,itm_gk_fukuro_yari_2,itm_tab_shield_pavise_b,itm_onr_o_yoroi_f,itm_onr_kasa_jikoro_kabuto_3,itm_onr_shino_suneate_c],
+   str_17|agi_11|int_5|cha_5|level(25),wp_melee(130),knows_common|knows_ironflesh_5|knows_power_strike_5|knows_shield_4|knows_athletics_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+  ["sarranid_messenger","Yamana Messenger","Yamana Messengers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
+   [itm_gk_tachi_1,itm_onr_kosode_c,itm_onr_kyahan,itm_onr_waraji_b],
+   str_8|agi_15|int_4|cha_4|level(15),wp(80),knows_common|knows_athletics_5,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["sarranid_deserter","Yamana Deserter","Yamana Deserters",tf_guarantee_armor,0,0,fac_deserters,
+   [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_coarse_kosode_a,itm_gk_sugegasa_1,itm_onr_waraji_a],
+   def_attrib|level(9),wp(65),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
+  ["sarranid_prison_guard","Yamana Prison Guard","Yamana Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_c,itm_gk_jingasa_3,itm_onr_shino_suneate],
+   def_attrib|level(19),wp(105),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+  ["sarranid_castle_guard","Yamana Castle Guard","Yamana Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
+   [itm_gk_fukuro_yari_2,itm_gk_tachi_2,itm_onr_haramaki_dou_b,itm_onr_kasa_jikoro_kabuto,itm_onr_shino_suneate_b],
+   def_attrib|level(21),wp(115),knows_common|knows_shield_3|knows_ironflesh_4|knows_power_strike_4,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
+
+        # S4: Hosokawa Clan Troop Tree (6 Tiers, 9 Troops)
   ["hosokawa_ashigaru_recruit","Hosokawa Ashigaru Recruit","Hosokawa Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_7,
    [itm_gk_yari_bamboo_1,itm_onr_coarse_kosode_a,itm_onr_coarse_kosode_b,itm_onr_coarse_kosode_c,itm_gk_sugegasa_1,itm_gk_jingasa_1,itm_onr_waraji_a,itm_onr_waraji_b],
    def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
@@ -715,7 +750,7 @@ troops = [
    str_16|agi_16|int_6|cha_6|level(24),wp(120)|wp_archery(140),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
   ["hosokawa_hatamoto_cavalry","Hosokawa Hatamoto Cavalry","Hosokawa Hatamoto Cavalry",tf_mounted|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
-   [itm_gk_tachi_5,itm_gk_nodachi_2,itm_gk_naginata_4,itm_onr_o_yoroi_g,itm_onr_o_yoroi_h,itm_onr_o_yoroi_i,itm_onr_o_yoroi_j,itm_onr_kasa_jikoro_kabuto_5,itm_onr_kegutsu,itm_hunter,itm_warhorse],
+   [itm_gk_tachi_5,itm_gk_nodachi_2,itm_gk_naginata_4,itm_onr_o_yoroi_g,itm_onr_o_yoroi_h,itm_onr_o_yoroi_i,itm_onr_o_yoroi_j,itm_onr_kasa_jikoro_kabuto_5,itm_onr_kegutsu,itm_onr_dragon_warhorse],
    str_20|agi_18|int_7|cha_7|level(28),wp(145),knows_common|knows_riding_5|knows_ironflesh_5|knows_power_strike_5|knows_athletics_3|knows_shield_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
 
@@ -2715,34 +2750,42 @@ upgrade2(troops,"caravan_guard","mercenary_swordsman","mercenary_horseman")
 upgrade(troops,"mercenary_swordsman","hired_blade")
 upgrade(troops,"mercenary_horseman","mercenary_cavalry")
 
-upgrade(troops,"swadian_recruit","swadian_militia")
-
-upgrade2(troops,"swadian_militia","swadian_footman","swadian_skirmisher")
-upgrade2(troops,"swadian_footman","swadian_man_at_arms","swadian_infantry")
-upgrade(troops,"swadian_infantry","swadian_sergeant")
+# ==============================================================================
+# S4: Kingdom 1 ~ 6 Japanese Troop Tree Upgrades
+# ==============================================================================
+# Kingdom 1: Rokkaku Clan
+# ==============================================================================
+# S4: Kingdom 1 ~ 6 Japanese Troop Tree Upgrades
+# ==============================================================================
+# Kingdom 1: Rokkaku Clan
+# ==============================================================================
+# S4: Kingdom 1 ~ 6 Japanese Troop Tree Upgrades
+# ==============================================================================
+# Kingdom 1: Rokkaku Clan
+upgrade2(troops,"swadian_recruit","swadian_militia","swadian_skirmisher")
+upgrade2(troops,"swadian_militia","swadian_footman","swadian_infantry")
 upgrade(troops,"swadian_skirmisher","swadian_crossbowman")
-
+upgrade(troops,"swadian_footman","swadian_man_at_arms")
+upgrade(troops,"swadian_infantry","swadian_sergeant")
 upgrade(troops,"swadian_crossbowman","swadian_sharpshooter")
-
 upgrade(troops,"swadian_man_at_arms","swadian_knight")
 
-upgrade(troops,"vaegir_recruit","vaegir_footman")
-upgrade2(troops,"vaegir_footman","vaegir_veteran","vaegir_skirmisher")
-
+# Kingdom 2: Ashikaga Shogunate Exile
+upgrade2(troops,"vaegir_recruit","vaegir_footman","vaegir_skirmisher")
+upgrade2(troops,"vaegir_footman","vaegir_veteran","vaegir_infantry")
 upgrade(troops,"vaegir_skirmisher","vaegir_archer")
-
-upgrade(troops,"vaegir_archer","vaegir_marksman")
-
-upgrade2(troops,"vaegir_veteran","vaegir_horseman","vaegir_infantry")
-
+upgrade(troops,"vaegir_veteran","vaegir_horseman")
 upgrade(troops,"vaegir_infantry","vaegir_guard")
+upgrade(troops,"vaegir_archer","vaegir_marksman")
 upgrade(troops,"vaegir_horseman","vaegir_knight")
 
+# Kingdom 3: Hatakeyama Clan
 upgrade(troops,"khergit_tribesman","khergit_skirmisher")
-upgrade2(troops,"khergit_skirmisher","khergit_horseman","khergit_horse_archer") #dckplmc
-upgrade(troops,"khergit_horseman","khergit_lancer",) #dckplmc
+upgrade2(troops,"khergit_skirmisher","khergit_horseman","khergit_horse_archer")
+upgrade(troops,"khergit_horseman","khergit_lancer")
 upgrade(troops,"khergit_horse_archer","khergit_veteran_horse_archer")
 
+# Kingdom 4: Asakura Clan
 upgrade2(troops,"nord_recruit","nord_footman","nord_huntsman")
 upgrade(troops,"nord_footman","nord_trained_footman")
 upgrade(troops,"nord_trained_footman","nord_warrior")
@@ -2751,27 +2794,22 @@ upgrade(troops,"nord_veteran","nord_champion")
 upgrade(troops,"nord_huntsman","nord_archer")
 upgrade(troops,"nord_archer","nord_veteran_archer")
 
+# Kingdom 5: Ouchi Clan
 upgrade2(troops,"rhodok_tribesman","rhodok_spearman","rhodok_crossbowman")
 upgrade(troops,"rhodok_spearman","rhodok_trained_spearman")
 upgrade(troops,"rhodok_trained_spearman","rhodok_veteran_spearman")
-upgrade(troops,"rhodok_veteran_spearman","rhodok_sergeant")
-
+upgrade2(troops,"rhodok_veteran_spearman","rhodok_sergeant","rhodok_sharpshooter")
 upgrade(troops,"rhodok_crossbowman","rhodok_trained_crossbowman")
-upgrade(troops,"rhodok_trained_crossbowman","rhodok_veteran_crossbowman") #new 1.126
-upgrade(troops,"rhodok_veteran_crossbowman","rhodok_sharpshooter")
+upgrade(troops,"rhodok_trained_crossbowman","rhodok_veteran_crossbowman")
 
-
-upgrade(troops,"sarranid_recruit","sarranid_footman")
-
-upgrade2(troops,"sarranid_footman","sarranid_veteran_footman","sarranid_skirmisher")
-upgrade2(troops,"sarranid_veteran_footman","sarranid_horseman","sarranid_infantry")
-upgrade(troops,"sarranid_infantry","sarranid_guard")
+# Kingdom 6: Yamana Clan
+upgrade2(troops,"sarranid_recruit","sarranid_footman","sarranid_skirmisher")
+upgrade2(troops,"sarranid_footman","sarranid_veteran_footman","sarranid_infantry")
 upgrade(troops,"sarranid_skirmisher","sarranid_archer")
-
+upgrade(troops,"sarranid_veteran_footman","sarranid_guard")
+upgrade(troops,"sarranid_infantry","sarranid_horseman")
 upgrade(troops,"sarranid_archer","sarranid_master_archer")
-
 upgrade(troops,"sarranid_horseman","sarranid_mamluke")
-
 
 upgrade(troops,"looter","bandit") #dckplmc
 

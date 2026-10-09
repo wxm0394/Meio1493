@@ -247,6 +247,11 @@ items = [
  ["tournament_warhorse","Tournament War Horse", [("warhorse_chain",0)], itp_type_horse, 0, 1224,abundance(1)|hit_points(165)|body_armor(40)|difficulty(1)|horse_speed(40)|horse_maneuver(41)|horse_charge(28)|horse_scale(110),imodbits_horse_basic|imodbit_champion],
  ["charger","Charger", [("charger_new",0),("charger_plate_1",imodbit_lordly)], itp_merchandise|itp_type_horse, 0, 1811,abundance(40)|hit_points(165)|body_armor(58)|difficulty(4)|horse_speed(40)|horse_maneuver(44)|horse_charge(32)|horse_scale(112),imodbits_horse_basic|imodbit_champion, [], [fac_kingdom_1, fac_kingdom_5]],
 
+  # S4: Japanese Warhorses (Onin no Ran)
+ ["onr_samurai_horse", "Samurai Horse", [("samurai_horse",0)], itp_merchandise|itp_type_horse, 0, 880, abundance(60)|hit_points(155)|body_armor(22)|difficulty(3)|horse_speed(42)|horse_maneuver(45)|horse_charge(22)|horse_scale(102), imodbits_horse_basic|imodbit_champion],
+ ["onr_dragon_warhorse", "Dragon War Horse", [("dragon_horse",0)], itp_merchandise|itp_type_horse, 0, 1350, abundance(30)|hit_points(170)|body_armor(46)|difficulty(4)|horse_speed(39)|horse_maneuver(42)|horse_charge(27)|horse_scale(104), imodbits_horse_basic|imodbit_champion],
+ ["onr_deer_warhorse", "Deer Horn War Horse", [("deer_horse",0)], itp_merchandise|itp_type_horse, 0, 1500, abundance(20)|hit_points(175)|body_armor(48)|difficulty(4)|horse_speed(40)|horse_maneuver(43)|horse_charge(28)|horse_scale(105), imodbits_horse_basic|imodbit_champion],
+
 
 
 #whalebone crossbow, yew bow, war bow, arming sword
