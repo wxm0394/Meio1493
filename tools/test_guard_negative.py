@@ -112,18 +112,37 @@ def main():
         })
     finally:
         with open(p_sk, 'w') as f: f.write(orig_sk)
+    # CASE 5: 改坏 skins[3] (woman_nude) 的头模网格名
+    try:
+        tampered_sk = orig_sk.replace('"woman_nude", skf_use_morph_key_10, "woman_body_nude", "woman_calf_l", "f_handL",\n#    "female_head_diaochan"',
+                                      '"woman_nude", skf_use_morph_key_10, "woman_body_nude", "woman_calf_l", "f_handL",\n#    "female_head_tampered"')
+        if tampered_sk == orig_sk:
+            # try direct replacement in skins[3]
+            tampered_sk = orig_sk.replace('"female_head_diaochan", woman_face_keys', '"female_head_tampered", woman_face_keys', 1)
+        with open(p_sk, 'w') as f: f.write(tampered_sk)
+        ret, out, err = run_guard()
+        print("[CASE 5] 篡改 skins[1][3][5] 头模一致性: ret=%d (期望 1)" % ret)
+        assert ret != 0, "CASE 5 守卫漏报！"
+        results.append({
+            "case": "Case 5: 篡改 module_skins.py 中 skins[1][3][5] 女性头模一致性",
+            "tamper": "将女性皮肤头网格篡改为 `female_head_tampered` 制造不一致",
+            "ret": ret,
+            "error_msg": [l for l in out.splitlines() if "RED-LINE" in l or "违规" in l]
+        })
+    finally:
+        with open(p_sk, 'w') as f: f.write(orig_sk)
     ret, _, _ = run_guard()
     assert ret == 0
 
-    print("=== 全部 4 组反向验证 100% 触发红线告警并被成功拦截！===")
+    print("=== 全部 5 组反向验证 100% 触发红线告警并被成功拦截！===")
 
     # 生成 docs/guard_negative_test.md
     with open(REPORT_PATH, 'w') as f:
         f.write("# 成人系统守卫反向验证测试报告 (guard_negative_test.md)\n\n")
-        f.write("> **测试时间**：2026-10-08  \n")
+        f.write("> **测试时间**：2026-10-09  \n")
         f.write("> **测试脚本**：`tools/test_guard_negative.py`  \n")
         f.write("> **受试靶标**：`tools/guard_adult_system.py`  \n")
-        f.write("> **测试结论**：**全部 4 组破坏性篡改均 100% 触发拦截并报 Exit Code 1，恢复后 100% PASS**。\n\n")
+        f.write("> **测试结论**：**全部 5 组破坏性篡改均 100% 触发拦截并报 Exit Code 1，恢复后 100% PASS**。\n\n")
         f.write("---\n\n")
         f.write("## 反向测试用例与拦截结果矩阵\n\n")
         f.write("| 测试编号 | 篡改场景描述 | 注入破坏动作 | 守卫返回码 | 拦截有效性 | 捕获明确报错信息 |\n")

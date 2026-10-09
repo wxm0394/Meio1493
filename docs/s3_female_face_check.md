@@ -46,7 +46,7 @@
 | **`female_head` vs `FCO_corprus_female_head`** | **不可比** | 基础顶点数与 UV 展开点数不同 (234 vs 829)，拓扑不匹配，无法按同序号逐点做差。 |
 | **`corprus_female_head` vs `FCO_corprus_female_head`** | **可比** | 展开点数 829 完全一致。<br>**UV 最大差值：0.00000000**<br>**UV 平均差值：0.00000000** |
 
-> **关键物理结论**：底座的 `corprus_female_head` 与上洛的 `FCO_corprus_female_head` 在基础几何网格与 UV 展开图上**100% 绝对一致，UV 差值为零**。两者的唯一区别是形变键数量（4 帧 vs 20 帧）。这从数学与几何上证明：**专为上洛头模制作的贴图，在底座当前头模上贴图映射 100% 完美吻合，绝无几何拉伸与错位**。
+> **关键物理结论**：同序号 UV 差值为 0 **严格仅限定于当时比对的具体两款头模**：即底座 `Meio1493/Resource/misc.brf :: corprus_female_head` 与上洛 `Gekokujo - Jouraku/Resource/new_faces_n_things.brf :: FCO_corprus_female_head`。此结论不可扩大到其他头模（如原版 `female_head` 或 East1135 的 `female_head_diaochan`）。两者的唯一区别是形变键数量（4 帧 vs 20 帧）。这从数学与几何上证明：专为上洛头模制作的贴图在这两款头模之间拓扑一致，但不适用于其他拓扑不同的脸模。
 
 ### 3. 文件物理偏移确认说明 (解析原理)
 根据 OpenBRF 源码规范：

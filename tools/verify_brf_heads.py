@@ -140,6 +140,10 @@ class BRFStreamReader(object):
                     num_verts_offset = self.tell()
                     num_verts = self.read_uint()
                     pos_bytes = self.read_bytes(num_verts * 12)
+                    positions = []
+                    for vi in range(num_verts):
+                        x, z, y = struct.unpack('<3f', pos_bytes[vi*12:(vi+1)*12])
+                        positions.append((x, y, z))
 
                     # tmpRig
                     rig_cnt = self.read_uint()
@@ -190,7 +194,11 @@ class BRFStreamReader(object):
                     # faces
                     face_cnt_offset = self.tell()
                     face_cnt = self.read_uint()
-                    self.offset += face_cnt * 12
+                    face_bytes = self.read_bytes(face_cnt * 12)
+                    faces = []
+                    for fi in range(face_cnt):
+                        fa, fb, fc = struct.unpack('<3i', face_bytes[fi*12:(fi+1)*12])
+                        faces.append((fa, fb, fc))
 
                     if mname == target_name:
                         return {
@@ -199,12 +207,14 @@ class BRFStreamReader(object):
                             'mesh_start_offset': mesh_start,
                             'num_verts_offset': num_verts_offset,
                             'num_verts': num_verts,
+                            'positions': positions,
                             'morph_cnt': morph_cnt,
                             'vert_cnt_offset': vert_cnt_offset,
                             'vert_cnt': vert_cnt,
                             'face_cnt_offset': face_cnt_offset,
                             'face_cnt': face_cnt,
                             'verts': verts,
+                            'faces': faces,
                             'flags': flags,
                             'material': mat,
                         }

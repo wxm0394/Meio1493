@@ -66,6 +66,13 @@ pair_checks = [
 ]
 for desc, a, b in pair_checks:
     sa, sb = skins[a], skins[b]
+    if a in (1, 3, 5) and b in (1, 3, 5):
+        if sa[5] != sb[5]:
+            print 'FAIL_DIFF head_mesh ' + desc
+            sys.exit(0)
+        if sa[6] != sb[6]:
+            print 'FAIL_DIFF face_keys ' + desc
+            sys.exit(0)
     if sa[7] != sb[7]:
         print 'FAIL_DIFF hair_meshes ' + desc
         sys.exit(0)

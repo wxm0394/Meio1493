@@ -61,77 +61,50 @@ man_face_keys = [
 ]
 # Face width-Jaw width Temple width
 woman_face_keys = [
-(230,0,1.0,-1.6, "Chin Size"),
-(220,0,-1.4,1.0, "Chin Shape"),
-(10,0,-1.4,1.4, "Chin Forward"),
-(20,0,-1.4,1.4, "Jaw Width"),
-(40,0,-2.0,1.0, "Jaw Position"),
-(90,0,-1.4,1.4, "Jaw Neck"),
-(50,0,-1.4,1.4, "Cheeks"),
-(100,0,-1.4,1.4, "Cheek Bones"),
-(270,0,1.0,-0.6, "Mouth-Nose Distance"),
-(30,0,-1.4,1.0, "Mouth Width"),
-(160,0,1.4,-1.0, "Lips Position"),
-
-(60,0,1.0,-1.0, "Nose Height"),
-(70,0,-1.0,1.4, "Nose Width"),
-(80,0,2.0,-2.0, "Nose Size"),
-(240,0,0.8,-0.8, "Nose Shape"),
-
-(150,0,-1.0,1.0, "Eye Width"),
-(110,0,1.0,-1.0, "Eye to Eye Dist"),
-(120,0,1.8,-1.8, "Eye Shape"),
-(130,0,-1.4,1.4, "Eye Position"),
-(140,0,-2.0,3.0, "Eyelids"),
-
-(170,0,-1.8,1.4, "Eyebrow Height"),
-(180,0,-1.0,2.0, "Eyebrow Shape"),
-(260,0,1.0,-1.0, "Temple Width"),
-
-(200,0,1.4,-1.4, "Face tall-short"),
-(210,0,-1.4,1.4, "Face Depth"),
-(250,0,-0.8,0.8, "Face Ratio"),
-(190,0,-1.8,1.4, "Face Width"),
-
-(280,0,0.0,1.0, "Post-Edit"),
+    (10, 0, -1.0, 1.0, "Chin_Forward"),
+    (20, 0, -0.6, 0.6, "Jaw_Width"),
+    (30, 0, -0.5, 0.5, "Mouth_Width"),
+    (40, 0, -0.7, 0.7, "Jaw_Position"),
+    (50, 0, -0.5, 0.5, "Cheeks"),
+    (60, 0, -1.5, 1.5, "Nose_Height"),
+    (70, 0, -0.5, 0.5, "Nose_Width"),
+    (80, 0, 1.5, -1.5, "Nose_Size"),
+    (90, 0, -0.5, 0.5, "Nose_Bridge"),
+    (100, 0, -0.5, 0.5, "Cheek_Bones"),
+    (110, 0, 1.0, -1.0, "Eye_to_Eye_Dist"),
+    (120, 0, -1.3, 1.3, "Eye_Shape"),
+    (130, 0, -1.5, 1.5, "Eye_Depth"),
+    (140, 0, -1.2, 1.2, "Eyelids"),
+    (150, 0, -1.4, 1.4, "Eye_Width"),
+    (160, 0, -1.2, 1.2, "Eyebrow_Position"),
+    (170, 0, -1.2, 1.2, "Eyebrow_Height"),
+    (180, 0, -1.5, 1.5, "Eyebrow_Shape"),
+    (190, 0, -0.4, 0.4, "Face_Width"),
+    (200, 0, -0.5, 0.5, "Face_Depth"),
+    (210, 0, -0.5, 0.8, "Face_Ratio"),
+    (220, 0, -1.0, 1.0, "Chin_Shape"),
+    (230, 0, 0.8, -0.8, "Chin_Size"),
+    (240, 0, -1.0, 1.0, "Nose_Shape"),
+    (250, 0, -1.4, 1.4, "Eyebrow_Depth"),
+    (260, 0, 0.5, -0.5, "Temple_Width"),
+    (270, 0, 0.9, -0.9, "Mouth-Nose_Distance"),
+    (280, 0, -1.0, 1.0, "Post-Edit"),
 ]
 
 # S3: Jouraku 21 face keys for FCO_corprus_female_head with East Asian aesthetic constraints
-jouraku_woman_face_keys = [
-    (200, 0, -0.80,  0.00, "Jaw Size"),
-    (190, 0, -0.20,  0.20, "Chin Forward"),
-    (180, 0,  0.20,  0.00, "Chin Size"),
-    (170, 0,  0.30, -0.15, "Upper Lip Size"),
-    (160, 0,  0.35, -0.15, "Lower Lip Size"),
-    (150, 0,  0.25, -0.25, "Mouth Width"),
-    (140, 0,  0.40, -0.10, "Nose Height"),
-    (130, 0, -0.40,  0.30, "Nose Size"),
-    (120, 0,  0.25, -0.10, "Nose Width"),
-    (110, 0, -0.40,  0.40, "Cheeks"),
-    (100, 0,  0.40, -0.20, "Eye-To-Eye Distance"),
-    (90,  0,  0.90,  0.35, "Eye Size"),
-    (80,  0, -0.50,  0.60, "Eye Shape"),
-    (70,  0,  0.50,  0.00, "Eyebrow Height"),
-    (60,  0, -0.30,  0.40, "Eyebrow Shape"),
-    (50,  0, -0.40,  0.25, "Eyebrow Depth"),
-    (40,  0, -0.10,  0.30, "Temple Width"),
-    (30,  0,  0.25, -0.05, "Forehead Forward"),
-    (20,  0,  0.00,  0.30, "Forehead"),
-    (10,  0, -0.50,  0.25, "Face Width"),
-    (280, 0,  0.00,  1.00, "Post-Edit"),
-]
+
 
 # S3: Jouraku 9 pure Japanese female face textures
-jouraku_female_face_textures = [
-    ("womanfacenewmixed",  0xffe3e8ef, ["hair_blonde"], [0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
-    ("womanfacenewasian1", 0xffdfdfdf, ["hair_blonde"], [0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
-    ("womanfacenewasian2", 0xffe8dfe5, ["hair_blonde"], [0xff502a19, 0xff19100c, 0xff0c0d19]),
-    ("womanfacenewbrown",  0xffaf9f7e, ["hair_blonde"], [0xff19100c, 0xff0c0d19, 0xff007080c]),
-    ("manfacenewasian1",   0xff808080, ["hair_blonde"], [0xff120808, 0xff007080c]),
-    ("womanfacenewasian3", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-    ("womanfacenewasian4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-    ("womanfacenewasian5", 0xffdfdfdf, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
-    ("womanfacenewmixed2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
+diverse_female_face_textures = [
+    ("face_01",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+    ("face_02",0xffdfdfdf,["hair_blonde"],[0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_03",0xffe8dfe5,["hair_blonde"],[0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_04",0xffaf9f7e,["hair_blonde"],[0xff19100c, 0xff0c0d19, 0xff007080c]),
+    ("face_05",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+    ("face_06",0xffdfdfdf,["hair_blonde"],[0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_07",0xffe8dfe5,["hair_blonde"],[0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_08",0xffaf9f7e,["hair_blonde"],[0xff19100c, 0xff0c0d19, 0xff007080c]),
+    ("face_09",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
 ]
 
 undead_face_keys = []
@@ -166,6 +139,18 @@ face_width = 26
 
 comp_less_than = -1;
 comp_greater_than = 1;
+
+diverse_female_face_textures = [
+    ("face_01",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+    ("face_02",0xffdfdfdf,["hair_blonde"],[0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_03",0xffe8dfe5,["hair_blonde"],[0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_04",0xffaf9f7e,["hair_blonde"],[0xff19100c, 0xff0c0d19, 0xff007080c]),
+    ("face_05",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+    ("face_06",0xffdfdfdf,["hair_blonde"],[0xffa5481f, 0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_07",0xffe8dfe5,["hair_blonde"],[0xff502a19, 0xff19100c, 0xff0c0d19]),
+    ("face_08",0xffaf9f7e,["hair_blonde"],[0xff19100c, 0xff0c0d19, 0xff007080c]),
+    ("face_09",0xffe3e8ef,["hair_blonde"],[0xffffffff, 0xffb04717, 0xff502a19, 0xff19100c]),
+]
 
 skins = [
   (
@@ -225,7 +210,7 @@ skins = [
   #(
 #    "woman", skf_use_morph_key_10,
 #    "femalebody_u",  "femalefoot_l", "f_handL",
-#    "female_head", woman_face_keys,
+#    "female_head_diaochan", woman_face_keys,
 #    ["woman_hair_01","woman_hair_02","woman_hair_03","woman_hair_04","woman_hair_05","woman_hair_06","woman_hair_07","woman_hair_08","woman_hair_09",
 #    "woman_hair_10","woman_hair_11","woman_hair_12","woman_hair_13","woman_hair_14","woman_hair_15","woman_hair_16","woman_hair_17","woman_hair_18",
 #    "woman_hair_19","woman_hair_20","woman_hair_21","woman_hair_22","woman_hair_23","woman_hair_24","woman_hair_25","woman_hair_26","woman_hair_27",
@@ -266,10 +251,11 @@ skins = [
 #    "skel_human_female", 1.0,
 #    psys_game_blood,psys_game_blood_2,
 #  ),
+
 #GAOLU faces
  (
-     "woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "FCO_corprus_female_head",
-     jouraku_woman_face_keys,
+     "woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_diaochan",
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
      "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
@@ -281,7 +267,7 @@ skins = [
      [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
      [],
-     jouraku_female_face_textures,
+     diverse_female_face_textures,
      [(voice_die,"snd_woman_die"),(voice_hit,"snd_woman_hit"),(voice_grunt,"snd_woman_grunt"),(voice_grunt_long,"snd_woman_grunt_long"),(voice_yell,"snd_woman_yell"),(voice_stun,"snd_woman_stun"),(voice_victory,"snd_woman_victory")],
      "skel_human", 1.0, psys_game_blood, psys_game_blood_2,
 
@@ -345,7 +331,7 @@ skins = [
   #(
   #  "woman_nude", skf_use_morph_key_10,
   #  "femalebody",  "femalefoot_l", "f_handL",
-  #  "female_head", woman_face_keys,
+  #  "female_head_diaochan", woman_face_keys,
   #  ["woman_hair_01","woman_hair_02","woman_hair_03","woman_hair_04","woman_hair_05","woman_hair_06","woman_hair_07","woman_hair_08","woman_hair_09",
   #  "woman_hair_10","woman_hair_11","woman_hair_12","woman_hair_13","woman_hair_14","woman_hair_15","woman_hair_16","woman_hair_17","woman_hair_18",
   #  "woman_hair_19","woman_hair_20","woman_hair_21","woman_hair_22","woman_hair_23","woman_hair_24","woman_hair_25","woman_hair_26","woman_hair_27",
@@ -385,10 +371,11 @@ skins = [
  #   "skel_human_female", 1.0,
  #   psys_game_blood,psys_game_blood_2,
  # ),
+
 #GAOLU faces
  (
-     "woman_nude", skf_use_morph_key_10, "femalebody",  "femalefoot_l", "f_handL", "FCO_corprus_female_head",
-     jouraku_woman_face_keys,
+     "woman_nude", skf_use_morph_key_10, "femalebody",  "femalefoot_l", "f_handL", "female_head_diaochan",
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
@@ -400,7 +387,7 @@ skins = [
      [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
      [],
-     jouraku_female_face_textures,
+     diverse_female_face_textures,
      [(voice_die,"snd_woman_die"),(voice_hit,"snd_woman_hit"),(voice_grunt,"snd_woman_grunt"),(voice_grunt_long,"snd_woman_grunt_long"),(voice_yell,"snd_woman_yell"),(voice_stun,"snd_woman_stun"),(voice_victory,"snd_woman_victory")],
      "skel_human", 1.0, psys_game_blood, psys_game_blood_2,
 
@@ -462,8 +449,8 @@ skins = [
 
  (
 	 #"calfwoman", skf_use_morph_key_10, "calfwoman",  "calfwoman_calf_l", "f_handL", "corprus_female_head", Break two meshes instead of all BUT two.
-     "calfwoman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "FCO_corprus_female_head",
-     jouraku_woman_face_keys,
+     "calfwoman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_diaochan",
+     woman_face_keys,
 
      ["woman_hair_p", "woman_hair_n", "woman_hair_o", "woman_hair_q", "woman_hair_r", "woman_hair_t", "woman_hair_s", "woman_hair_gaolu_0", "woman_hair_gaolu_1", "woman_hair_gaolu_2",
         "woman_hair_n_new", "woman_hair_o_new", "woman_hair_p_new", "woman_hair_q_new", "woman_hair_r_new", "woman_hair_t_new",
@@ -475,7 +462,7 @@ skins = [
      [],
      ["hair_blonde", "hair_red", "hair_brunette", "hair_black", "hair_white"],
      [],
-     jouraku_female_face_textures,
+     diverse_female_face_textures,
      [(voice_die,"snd_woman_die"),(voice_hit,"snd_woman_hit"),(voice_grunt,"snd_woman_grunt"),(voice_grunt_long,"snd_woman_grunt_long"),(voice_yell,"snd_woman_yell"),(voice_stun,"snd_woman_stun"),(voice_victory,"snd_woman_victory")],
      "skel_human", 1.0, psys_game_blood, psys_game_blood_2,
 
