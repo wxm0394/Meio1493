@@ -235,8 +235,16 @@ undead_face1  = 0x00000000002000000000000000000000
 undead_face2  = 0x000000000020010000001fffffffffff
 
 # S4: Neutral 28-key face codes for Japanese male troops (all keys strictly in [2, 5])
-japanese_man_face_1 = 0x000000010000000136db6db6db6db6db00000000000db6db0000000000000000
-japanese_man_face_2 = 0x00000007bf000001492492492492492400000000001249240000000000000000
+# Ashigaru variant: younger (age 8..18), clean shaven (beard 0), hair 21..28, skin 20..21 (Asian 1..2), black hair
+japanese_man_face_ashigaru_1 = 0x000000020001401536db6db6db6db6db00000000000db6db0000000000000000
+japanese_man_face_ashigaru_2 = 0x000000048101501c492492492492492400000000001249240000000000000000
+
+# Samurai variant: mature (age 22..36), beard 0..2, hair 28..35, skin 21..22 (Asian 2..3), black hair
+japanese_man_face_samurai_1  = 0x000000058001501c36db6db6db6db6db00000000000db6db0000000000000000
+japanese_man_face_samurai_2  = 0x00000009010160a3492492492492492400000000001249240000000000000000
+
+japanese_man_face_1 = japanese_man_face_ashigaru_1
+japanese_man_face_2 = japanese_man_face_samurai_2
 
 #NAMES:
 #
@@ -676,39 +684,39 @@ troops = [
   # S4: Hosokawa Clan Troop Tree (6 Tiers, 9 Troops)
   ["hosokawa_ashigaru_recruit","Hosokawa Ashigaru Recruit","Hosokawa Ashigaru Recruits",tf_guarantee_armor,0,0,fac_kingdom_7,
    [itm_gk_yari_bamboo_1,itm_onr_coarse_kosode_a,itm_onr_coarse_kosode_b,itm_onr_coarse_kosode_c,itm_gk_sugegasa_1,itm_gk_jingasa_1,itm_onr_waraji_a,itm_onr_waraji_b],
-   def_attrib|level(4),wp(40),knows_common,japanese_man_face_1,japanese_man_face_2],
+   def_attrib|level(4),wp(40),knows_common,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
   ["hosokawa_ashigaru","Hosokawa Ashigaru","Hosokawa Ashigaru",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_7,
    [itm_gk_fukuro_yari_1,itm_gk_tachi_1,itm_onr_kosode_a,itm_onr_kosode_b,itm_onr_kosode_c,itm_gk_jingasa_1,itm_gk_jingasa_2,itm_gk_jingasa_3,itm_onr_waraji_b,itm_onr_kyahan],
-   str_8|agi_7|int_4|cha_4|level(9),wp(60),knows_common|knows_ironflesh_1|knows_power_strike_1,japanese_man_face_1,japanese_man_face_2],
+   str_8|agi_7|int_4|cha_4|level(9),wp(60),knows_common|knows_ironflesh_1|knows_power_strike_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
   ["hosokawa_yari_ashigaru","Hosokawa Yari Ashigaru","Hosokawa Yari Ashigaru",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_fukuro_yari_2,itm_gk_naginata_1,itm_gk_tachi_1,itm_onr_haramaki_dou_a,itm_onr_haramaki_dou_b,itm_gk_jingasa_2,itm_gk_jingasa_3,itm_onr_happuri_eboshi,itm_onr_kyahan,itm_onr_shino_suneate],
-   str_11|agi_9|int_4|cha_4|level(14),wp(80),knows_common|knows_ironflesh_2|knows_power_strike_2|knows_athletics_1,japanese_man_face_1,japanese_man_face_2],
+   str_11|agi_9|int_4|cha_4|level(14),wp(80),knows_common|knows_ironflesh_2|knows_power_strike_2|knows_athletics_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
   ["hosokawa_yumi_ashigaru","Hosokawa Yumi Ashigaru","Hosokawa Yumi Ashigaru",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_kingdom_7,
    [itm_gk_yumi_1,itm_gk_arrows_1,itm_gk_tachi_1,itm_onr_kosode_d,itm_onr_kosode_e,itm_gk_jingasa_2,itm_gk_jingasa_3,itm_onr_kyahan,itm_onr_waraji_b],
-   str_10|agi_10|int_4|cha_4|level(14),wp(80)|wp_archery(90),knows_common|knows_power_draw_2|knows_athletics_1,japanese_man_face_1,japanese_man_face_2],
+   str_10|agi_10|int_4|cha_4|level(14),wp(80)|wp_archery(90),knows_common|knows_power_draw_2|knows_athletics_1,japanese_man_face_ashigaru_1,japanese_man_face_ashigaru_2],
 
   ["hosokawa_samurai_retainer","Hosokawa Samurai Retainer","Hosokawa Samurai Retainers",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_tachi_2,itm_gk_naginata_2,itm_gk_fukuro_yari_2,itm_onr_haramaki_dou_c,itm_onr_haramaki_dou_d,itm_onr_haramaki_dout_a,itm_onr_kasa_jikoro_kabuto,itm_onr_kasa_jikoro_kabuto_2,itm_onr_samurai_eboshi,itm_onr_shino_suneate_b,itm_onr_shino_suneate_c],
-   str_14|agi_12|int_5|cha_5|level(19),wp(105),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2|knows_shield_1,japanese_man_face_1,japanese_man_face_2],
+   str_14|agi_12|int_5|cha_5|level(19),wp(105),knows_common|knows_ironflesh_3|knows_power_strike_3|knows_athletics_2|knows_shield_1,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
   ["hosokawa_yumi_samurai","Hosokawa Yumi Samurai","Hosokawa Yumi Samurai",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_yumi_2,itm_gk_arrows_1,itm_gk_arrows_2,itm_gk_tachi_2,itm_onr_hitatare,itm_onr_haramaki_douo,itm_onr_tachi_eboshi,itm_onr_tateage_eboshi,itm_onr_shino_suneate,itm_onr_shino_suneate_b],
-   str_13|agi_13|int_5|cha_5|level(19),wp(100)|wp_archery(115),knows_common|knows_power_draw_3|knows_ironflesh_2|knows_athletics_2,japanese_man_face_1,japanese_man_face_2],
+   str_13|agi_13|int_5|cha_5|level(19),wp(100)|wp_archery(115),knows_common|knows_power_draw_3|knows_ironflesh_2|knows_athletics_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
   ["hosokawa_samurai","Hosokawa Samurai","Hosokawa Samurai",tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_tachi_3,itm_gk_tachi_4,itm_gk_nodachi_1,itm_gk_naginata_3,itm_onr_o_yoroi_a,itm_onr_o_yoroi_b,itm_onr_o_yoroi_c,itm_onr_o_yoroi_d,itm_onr_kasa_jikoro_kabuto_3,itm_onr_kasa_jikoro_kabuto_4,itm_onr_shino_suneate_c,itm_onr_shino_suneate_d],
-   str_17|agi_15|int_6|cha_6|level(24),wp(130),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_3|knows_shield_2,japanese_man_face_1,japanese_man_face_2],
+   str_17|agi_15|int_6|cha_6|level(24),wp(130),knows_common|knows_ironflesh_4|knows_power_strike_4|knows_athletics_3|knows_shield_2,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
   ["hosokawa_master_bowman","Hosokawa Master Bowman","Hosokawa Master Bowmen",tf_guarantee_ranged|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_yumi_3,itm_gk_yumi_4,itm_gk_arrows_2,itm_gk_arrows_2,itm_gk_tachi_3,itm_onr_o_yoroi_e,itm_onr_o_yoroi_f,itm_onr_kasa_jikoro_kabuto_4,itm_onr_kasa_jikoro_kabuto_5,itm_onr_shino_suneate_d,itm_onr_kegutsu],
-   str_16|agi_16|int_6|cha_6|level(24),wp(120)|wp_archery(140),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_3,japanese_man_face_1,japanese_man_face_2],
+   str_16|agi_16|int_6|cha_6|level(24),wp(120)|wp_archery(140),knows_common|knows_power_draw_4|knows_ironflesh_3|knows_athletics_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
   ["hosokawa_hatamoto_cavalry","Hosokawa Hatamoto Cavalry","Hosokawa Hatamoto Cavalry",tf_mounted|tf_guarantee_horse|tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet,0,0,fac_kingdom_7,
    [itm_gk_tachi_5,itm_gk_nodachi_2,itm_gk_naginata_4,itm_onr_o_yoroi_g,itm_onr_o_yoroi_h,itm_onr_o_yoroi_i,itm_onr_o_yoroi_j,itm_onr_kasa_jikoro_kabuto_5,itm_onr_kegutsu,itm_hunter,itm_warhorse],
-   str_20|agi_18|int_7|cha_7|level(28),wp(145),knows_common|knows_riding_5|knows_ironflesh_5|knows_power_strike_5|knows_athletics_3|knows_shield_3,japanese_man_face_1,japanese_man_face_2],
+   str_20|agi_18|int_7|cha_7|level(28),wp(145),knows_common|knows_riding_5|knows_ironflesh_5|knows_power_strike_5|knows_athletics_3|knows_shield_3,japanese_man_face_samurai_1,japanese_man_face_samurai_2],
 
 
   ["looter","Looter","Looters",0,0,0,fac_outlaws,

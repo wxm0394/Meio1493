@@ -3436,8 +3436,7 @@ TOTAL:  {reg5}"),
        ),
 
       ("camp_recruit_hosokawa",
-       [(ge, "$cheat_mode", 1)
-        ], "CHEAT: Recruit 5 Hosokawa Ashigaru Recruits.",
+       [], "CHEAT: Recruit 5 Hosokawa Ashigaru Recruits.",
        [
          (party_add_members, "p_main_party", "trp_hosokawa_ashigaru_recruit", 5),
          (display_message, "@5 Hosokawa Ashigaru Recruits joined your party."),
