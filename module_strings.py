@@ -2261,6 +2261,8 @@ strings = [
   ("kingdom_4_adjective",                     "Nord"),
   ("kingdom_5_adjective",                     "Rhodok"),
   ("kingdom_6_adjective",                     "Sarranid"),
+  ("kingdom_7_adjective",                     "Hosokawa"),
+
 
 
   ("credits_1", "Mount&Blade: Warband Copyright 2008-2015 Taleworlds Entertainment"),

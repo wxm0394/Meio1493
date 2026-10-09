@@ -316,6 +316,10 @@ scripts = [
       (faction_set_slot, "fac_kingdom_6",  slot_faction_leader, "trp_kingdom_6_lord"),
       (troop_set_slot, "trp_kingdom_6_lord", slot_troop_renown, 1200),
 
+      # S4: Hosokawa Clan
+      (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_1"),
+
+
       (assign, ":player_faction_culture", "fac_culture_1"),
       (faction_set_slot, "fac_player_supporters_faction",  slot_faction_culture, ":player_faction_culture"),
       (faction_set_slot, "fac_player_faction",  slot_faction_culture, ":player_faction_culture"),
@@ -559,13 +563,17 @@ scripts = [
       (faction_set_slot, "fac_kingdom_4", slot_faction_banner, "mesh_banner_kingdom_a"),
       (faction_set_slot, "fac_kingdom_5", slot_faction_banner, "mesh_banner_kingdom_d"),
       (faction_set_slot, "fac_kingdom_6", slot_faction_banner, "mesh_banner_kingdom_e"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_banner, "mesh_banner_kingdom_f"),
 
       (try_for_range, ":cur_faction", npc_kingdoms_begin, npc_kingdoms_end),
         (faction_get_slot, ":cur_faction_king", ":cur_faction", slot_faction_leader),
-        (faction_get_slot, ":cur_faction_banner", ":cur_faction", slot_faction_banner),
-        (val_sub, ":cur_faction_banner", banner_meshes_begin),
-        (val_add, ":cur_faction_banner", banner_scene_props_begin),
-        (troop_set_slot, ":cur_faction_king", slot_troop_banner_scene_prop, ":cur_faction_banner"),
+        (try_begin),
+          (gt, ":cur_faction_king", 0),
+          (faction_get_slot, ":cur_faction_banner", ":cur_faction", slot_faction_banner),
+          (val_sub, ":cur_faction_banner", banner_meshes_begin),
+          (val_add, ":cur_faction_banner", banner_scene_props_begin),
+          (troop_set_slot, ":cur_faction_king", slot_troop_banner_scene_prop, ":cur_faction_banner"),
+        (try_end),
       (try_end),
       (assign, ":num_khergit_lords_assigned", 0),
       (assign, ":num_sarranid_lords_assigned", 0),
@@ -1214,6 +1222,8 @@ scripts = [
 	  (faction_set_slot, "fac_kingdom_4", slot_faction_adjective, "str_kingdom_4_adjective"),
 	  (faction_set_slot, "fac_kingdom_5", slot_faction_adjective, "str_kingdom_5_adjective"),
 	  (faction_set_slot, "fac_kingdom_6", slot_faction_adjective, "str_kingdom_6_adjective"),
+	  (faction_set_slot, "fac_kingdom_7", slot_faction_adjective, "str_kingdom_7_adjective"),
+
 
 ##      (assign, "$players_kingdom", "fac_kingdom_1"),
 ##      (call_script, "script_give_center_to_lord", "p_town_7", "trp_player", 0),
@@ -1427,6 +1437,15 @@ scripts = [
       (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_1_cavalry, "trp_sarranid_horseman"),
       (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_2_cavalry, "trp_sarranid_mamluke"),
 
+      # S4: Hosokawa Clan
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_1_infantry, "trp_hosokawa_yari_ashigaru"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_2_infantry, "trp_hosokawa_samurai"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_1_archer, "trp_hosokawa_yumi_ashigaru"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_2_archer, "trp_hosokawa_master_bowman"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_1_cavalry, "trp_hosokawa_hatamoto_cavalry"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_quick_battle_tier_2_cavalry, "trp_hosokawa_hatamoto_cavalry"),
+
+
       #for multiplayer mode
       (assign, "$g_multiplayer_selected_map", multiplayer_scenes_begin),
       (assign, "$g_multiplayer_respawn_period", 5),
@@ -1474,6 +1493,8 @@ scripts = [
       (faction_set_slot, "fac_kingdom_4", slot_faction_banner, "mesh_banner_kingdom_a"),
       (faction_set_slot, "fac_kingdom_5", slot_faction_banner, "mesh_banner_kingdom_d"),
       (faction_set_slot, "fac_kingdom_6", slot_faction_banner, "mesh_banner_kingdom_e"),
+      (faction_set_slot, "fac_kingdom_7", slot_faction_banner, "mesh_banner_kingdom_f"),
+
 
       (call_script, "script_initialize_banner_info"),
 
@@ -7590,6 +7611,24 @@ scripts = [
           (faction_set_slot, ":faction_no",  slot_faction_reinforcements_a, "pt_kingdom_6_reinforcements_a"),
           (faction_set_slot, ":faction_no",  slot_faction_reinforcements_b, "pt_kingdom_6_reinforcements_b"),
           (faction_set_slot, ":faction_no",  slot_faction_reinforcements_c, "pt_kingdom_6_reinforcements_c"),
+        (try_end),
+
+        # S4: Hosokawa Clan
+        (try_begin),
+          (eq, ":faction_no", "fac_kingdom_7"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_1_troop, "trp_hosokawa_ashigaru_recruit"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_2_troop, "trp_hosokawa_ashigaru"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_3_troop, "trp_hosokawa_yari_ashigaru"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_4_troop, "trp_hosokawa_samurai_retainer"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_5_troop, "trp_hosokawa_samurai"),
+          (faction_set_slot, ":faction_no", slot_faction_deserter_troop, "trp_hosokawa_ashigaru"),
+          (faction_set_slot, ":faction_no", slot_faction_guard_troop, "trp_hosokawa_samurai"),
+          (faction_set_slot, ":faction_no", slot_faction_messenger_troop, "trp_hosokawa_ashigaru"),
+          (faction_set_slot, ":faction_no", slot_faction_prison_guard_troop, "trp_hosokawa_samurai"),
+          (faction_set_slot, ":faction_no", slot_faction_castle_guard_troop, "trp_hosokawa_samurai"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_a, "pt_kingdom_7_reinforcements_a"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_b, "pt_kingdom_7_reinforcements_b"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_c, "pt_kingdom_7_reinforcements_c"),
         (try_end),
       (try_end),
 	]),
