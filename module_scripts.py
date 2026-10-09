@@ -316,8 +316,12 @@ scripts = [
       (faction_set_slot, "fac_kingdom_6",  slot_faction_leader, "trp_kingdom_6_lord"),
       (troop_set_slot, "trp_kingdom_6_lord", slot_troop_renown, 1200),
 
+
       # S4: Hosokawa Clan
       (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_1"),
+      (faction_set_slot, "fac_kingdom_7",  slot_faction_leader, "trp_kingdom_7_lord"),
+      (troop_set_slot, "trp_kingdom_7_lord", slot_troop_renown, 1200),
+
 
 
       (assign, ":player_faction_culture", "fac_culture_1"),
@@ -658,9 +662,9 @@ scripts = [
 	  (call_script, "script_give_center_to_faction_aux", "p_town_1", "fac_kingdom_4"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_2", "fac_kingdom_4"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_3", "fac_kingdom_5"),
-	  (call_script, "script_give_center_to_faction_aux", "p_town_4", "fac_kingdom_1"),
+	  (call_script, "script_give_center_to_faction_aux", "p_town_4", "fac_kingdom_7"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_5", "fac_kingdom_5"),
-	  (call_script, "script_give_center_to_faction_aux", "p_town_6", "fac_kingdom_1"),
+	  (call_script, "script_give_center_to_faction_aux", "p_town_6", "fac_kingdom_7"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_7", "fac_kingdom_1"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_8", "fac_kingdom_2"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_9", "fac_kingdom_2"),
@@ -698,7 +702,7 @@ scripts = [
       (call_script, "script_give_center_to_faction_aux", "p_castle_17", "fac_kingdom_3"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_18", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_19", "fac_kingdom_2"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_20", "fac_kingdom_1"),
+      (call_script, "script_give_center_to_faction_aux", "p_castle_20", "fac_kingdom_7"),
 
       (call_script, "script_give_center_to_faction_aux", "p_castle_21", "fac_kingdom_5"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_22", "fac_kingdom_3"),
@@ -706,8 +710,8 @@ scripts = [
       (call_script, "script_give_center_to_faction_aux", "p_castle_24", "fac_kingdom_1"),
 
       (call_script, "script_give_center_to_faction_aux", "p_castle_25", "fac_kingdom_1"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_26", "fac_kingdom_1"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_27", "fac_kingdom_1"),
+      (call_script, "script_give_center_to_faction_aux", "p_castle_26", "fac_kingdom_7"),
+      (call_script, "script_give_center_to_faction_aux", "p_castle_27", "fac_kingdom_7"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_28", "fac_kingdom_5"),
 
       (call_script, "script_give_center_to_faction_aux", "p_castle_29", "fac_kingdom_2"),
@@ -717,7 +721,7 @@ scripts = [
       (call_script, "script_give_center_to_faction_aux", "p_castle_32", "fac_kingdom_4"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_33", "fac_kingdom_5"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_34", "fac_kingdom_4"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_35", "fac_kingdom_1"),
+      (call_script, "script_give_center_to_faction_aux", "p_castle_35", "fac_kingdom_7"),
 
       (call_script, "script_give_center_to_faction_aux", "p_castle_36", "fac_kingdom_4"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_37", "fac_kingdom_2"),
@@ -742,8 +746,9 @@ scripts = [
       (call_script, "script_give_center_to_lord", "p_town_3",  "trp_knight_5_1", 0),#Veluca - Count Matheas
       (call_script, "script_give_center_to_lord", "p_town_4",  "trp_knight_1_1", 0),#Suno - Count Klargus
       (call_script, "script_give_center_to_lord", "p_town_5",  "trp_kingdom_5_lord", 0),# Jelkala - King Graveth
-      (call_script, "script_give_center_to_lord", "p_town_6",  "trp_kingdom_1_lord", 0),# Praven - King Harlaus
-      (call_script, "script_give_center_to_lord", "p_town_7",  "trp_knight_1_2", 0),#Uxkhal - Count Delinard
+      (call_script, "script_give_center_to_lord", "p_town_6",  "trp_kingdom_7_lord", 0),# Kyoto - Hosokawa Masamoto
+      (call_script, "script_give_center_to_lord", "p_town_7",  "trp_kingdom_1_lord", 0),# Kannonji - Rokkaku Takayori
+      #(call_script, "script_give_center_to_lord", "p_town_7",  "trp_knight_1_2", 0),
 
       (call_script, "script_give_center_to_lord", "p_town_8",  "trp_kingdom_2_lord", 0),# Reyvadin - King Yaroglek
       (call_script, "script_give_center_to_lord", "p_town_9",  "trp_knight_2_1", 0),#Khudan -Boyar Vuldrat
