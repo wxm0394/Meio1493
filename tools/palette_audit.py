@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 tools/palette_audit.py
-读取全部日式服饰、头盔、甲胄的漫反射贴图 (DDS)，计算主色 RGB 与色相 (Hue)，
+【注意：仅整图集均值，不可作配色依据】
+读取全部日式服饰、头盔、甲胄的漫反射贴图 (DDS)，计算整图平均 RGB 与色相 (Hue)。
 输出 [物品 id | 物品名 | 类型 | 主色 Hex | 色相 (度) | 色系分类]。
-作为各势力专属配色与辨识度定制的底层依据。
 """
 
 import os
@@ -114,17 +114,17 @@ def analyze_texture(tex_name):
             else:
                 cat = "灰色/鼠色"
         elif 230 <= hue_deg <= 340:
-            cat = "紫色/紫紺/紫威 (细川专属)"
+            cat = "紫色/紫紺/紫威"
         elif (340 < hue_deg <= 360) or (0 <= hue_deg < 22):
-            cat = "红色/朱赤 (山名)"
+            cat = "红色/朱赤/绯红"
         elif 22 <= hue_deg < 50:
-            cat = "橙色/柿色/茶褐 (六角)"
+            cat = "橙色/柿色/茶褐"
         elif 50 <= hue_deg < 75:
-            cat = "黄色/金黄 (朝仓)"
+            cat = "黄色/金黄"
         elif 75 <= hue_deg < 170:
-            cat = "绿色/若草 (大内)"
+            cat = "绿色/若草"
         elif 170 <= hue_deg < 230:
-            cat = "蓝色/浅葱/绀青 (越中神保)"
+            cat = "蓝色/浅葱/绀青"
         else:
             cat = "杂色/中立"
 
@@ -186,29 +186,29 @@ def audit_palette():
     report_path = os.path.join(BASE_DIR, "docs", "s4_palette_audit.md")
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("# S4 服饰甲胄色彩空间与色相审计表 (Palette Audit)\n\n")
-        f.write("> **规范依据**：D12 真实脚本测算原则；通过 PIL 读取贴图像素平均 RGB 与 HSV 色相度数计算得出。\n\n")
+        f.write("> **特别提示**：仅整图集均值，不可作配色依据。本表仅反映 DDS 整图宏观均值与 ONR 原始网格命名归属。\n\n")
         f.write("## 1. 颜色分类统计分布\n\n")
         cat_counts = {}
         for r in results:
             c = r["color_cat"]
             cat_counts[c] = cat_counts.get(c, 0) + 1
-        f.write("| 色系分类 | 包含装备数 | 推荐对应势力定位 |\n")
-        f.write("| :--- | :---: | :--- |\n")
+        f.write("| 色系分类 | 包含装备数 |\n")
+        f.write("| :--- | :---: |\n")
         for c, cnt in sorted(cat_counts.items(), key=lambda x: -x[1]):
-            f.write(f"| **{c}** | {cnt} | 参见势力特色配色规划 |\n")
+            f.write(f"| **{c}** | {cnt} |\n")
 
-        f.write("\n## 2. 细川高雅紫色装备清单 (Hosokawa Purple)\n\n")
-        f.write("| 物品 ID | 显示名 | 类别 | 网格名 | 贴图文件 | 主色 Hex | 色相 (Hue) |\n")
+        f.write("\n## 2. ONR 原始 hoso 系列网格装备清单\n\n")
+        f.write("| 物品 ID | 显示名 | 类别 | 网格名 (Mesh) | 贴图文件 | 整图均值 Hex | 色相 (Hue) |\n")
         f.write("| :--- | :--- | :--- | :--- | :--- | :--- | :---: |\n")
-        purple_items = [r for r in results if "紫色" in r["color_cat"] or "samuraiTrig4" in r["tex"] or "hoso" in r["mesh"] or "kosode_a" in r["id"]]
-        for r in purple_items:
+        hoso_items = [r for r in results if "hoso" in r["mesh"] or "hoso" in r["id"]]
+        for r in hoso_items:
             f.write(f"| `{r['id']}` | {r['name']} | {r['type']} | `{r['mesh']}` | `{r['tex']}.dds` | `{r['hex']}` | {r['hue']}° |\n")
 
         f.write("\n## 3. 全量服饰/头盔色彩审计明细\n\n")
-        f.write("| 物品 ID | 显示名 | 类别 | 主色 Hex | 色相 | 色系判定 |\n")
-        f.write("| :--- | :--- | :--- | :--- | :---: | :--- |\n")
+        f.write("| 物品 ID | 显示名 | 类别 | 网格名 | 主色 Hex | 色相 | 色系判定 |\n")
+        f.write("| :--- | :--- | :--- | :--- | :--- | :---: | :--- |\n")
         for r in results:
-            f.write(f"| `{r['id']}` | {r['name']} | {r['type']} | `{r['hex']}` | {r['hue']}° | {r['color_cat']} |\n")
+            f.write(f"| `{r['id']}` | {r['name']} | {r['type']} | `{r['mesh']}` | `{r['hex']}` | {r['hue']}° | {r['color_cat']} |\n")
 
     print(f"[PASS] 色彩审计完成，共统计 {len(results)} 件服饰甲胄，报告已保存至 {report_path}")
 
