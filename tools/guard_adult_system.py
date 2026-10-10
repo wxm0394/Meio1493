@@ -193,6 +193,22 @@ def main():
     check_mission_templates()
     check_git_diff_baseline()
 
+    # 集成 guard_actions 503~514 成人动作槽哈希守卫
+    try:
+        from guard_actions import check_module_animations_py, check_actions_txt
+        ok_a, msg_a = check_module_animations_py()
+        if not ok_a:
+            error(msg_a)
+        else:
+            info(msg_a)
+        ok_b, msg_b = check_actions_txt()
+        if not ok_b:
+            error(msg_b)
+        else:
+            info(msg_b)
+    except Exception as e:
+        error("执行 guard_actions 动作槽校验失败: %s" % e)
+
     if PASS:
         print("\033[92m=== [Guard Adult System] 所有红线校验 100% 通过！ ===\033[0m")
         sys.exit(0)

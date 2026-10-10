@@ -5,21 +5,15 @@
 
 ## 当前状态
 - **S4 第四轮稳步推进完成状态（稳健演进、随时可进游戏测试、零卡拉迪亚推进）**：
-  - **D1~D12 硬性规则零违反**：D9作废（取消仓促交付阿尔法）；新增 D11（零卡拉迪亚：文本、CSV、图片、音乐、大地图、场景零残留）、D12（真实脚本计算与静态/实机测试分开单列汇报）。
-  - **阶段 A（语言文件最优先）**：提交点 `1eaef9c`。识别并解决 Warband 引擎优先读取 `languages/cns/*.csv` 覆盖底座英文名的机制；更新 7 势力、63 兵种、253 位君主领主贵妇觊觎者、23 城 48 堡 110 村、称号与援军；核心实体文件卡拉迪亚残留**严格为 0**（产出 `docs/s4_calradia_scan.md`）。
-  - **阶段 B（日本战马修复）**：提交点 `877f50c`。查明 `samurai_horse` 原为材质名而非网格，通过二进制补丁在 `Resource/onr_items1.brf` 原地补齐网格 `samurai_horse` 并独立绑定 `samurai_horse.dds`，彻底消灭 `Unable to find mesh samurai_horse`，三款战马物理完全闭环。
-  - **阶段 C（细川高雅紫色外观恢复与色彩审计）**：提交点 `54823ac`。重构 `tools/palette_audit.py` 并产出 `docs/s4_palette_audit.md`；细川 9 个兵种全面剔除红色/橙色杂色装备，严格锁定为纯正素白小袖、细川紫紺腹卷（`haramaki_hoso`）、紫威大铠（`oyoroi_hoso_a/b`）与细川紫漆筋兜（`kabuto_hoso_a/b`），重现全紫高雅风貌。
-  - **阶段 D（全势力兵种特色设计稿 v2）**：提交点 `d3e5f16`。产出 `docs/s4_troop_design_v2.md`（每势力一节、明确历史身份构成、非刀非枪主力兵种 >= 2、双手野太刀仅限少数精英、主色调绑定；严禁 1493 出现铁炮与赤备等时代错位产物；纯文档零改动代码）。
-  - **阶段 E（全模组卡拉迪亚痕迹、动作与地图调查）**：提交点 `f0c4252`。
-    - 产出卡拉迪亚痕迹盘点 `docs/s4_calradia_traces.md`（致命级/严重级/中度级场景、图标、音乐、野怪分类盘点）。
-    - 产出和风动作方案 `docs/s4_anim_plan.md`（锁定 Psiphoon 挥刀与 Shcherbyna 和弓动作，确立 503~514 成人动作槽位逐字节原位覆写保护方案）。
-    - 产出大地图调研 `docs/s4_map_options.md`（横向对比 ONR、下克上、人间五十年大地图数据与据点重算方案）。
-    - 归档授权凭证至 `docs/licenses/`（记录石锤部落与世纪风云/人间五十年正式授权凭证）。
+  - **D1~D13 硬性规则零违反**：D9作废（取消仓促交付阿尔法）；锁定 D2'（九家势力定稿，原文存 `docs/nine_factions.md`，kingdom_8、9 获批）、D11（零卡拉迪亚原则）、D12（真实脚本计算与静态/实机测试分开单列汇报）、D13（授权文件只记录用户提供事实与原文，禁止 agent 代写）。
+  - **R0 修复与规范对齐**：提交点 `87f39eb`, `29e865c`, `978d986`。恢复 DECISIONS 原文引用；实现 `tools/gen_cns_names.py` 依据真实装备生成 63 兵种名与 `troops.csv`；查明称号君主与领主分级机制；逐行比对 CSV 确认 BOM 与有效行零丢失；流式解析 `onr_items1.brf` 确认网格与材质映射；贴行号证明细川刷六角新兵机理；查重确认港口零重复；修正色彩审计剥离主观结论。
+  - **R1 九家势力可行性调研完成**：产出 [`docs/s5_nine_factions_feasibility.md`](file:///home/wxm/GOG%20Games/Mount%20Blade%20Warband/game/Modules/Meio1493/Meio1493_source/docs/s5_nine_factions_feasibility.md)。涵盖 11 个子专题；在 `temp_kingdom89_test` 分支完成空壳编译与引擎 frame 387 干净加载推演；数学证明 10 王国为 Dickplomacy 槽位步长绝对上限；定位开局与每日外交触发脚本；确立 1493 年份 Engine Hook；逐行比对 78 件日本装备缺口并在已授权 mod 定位金碎棒、印地投石、焙烙火矢模型/BRF/贴图；解析 4 款候选地图顶点并在 `docs/map_renders/` 输出俯视高程 PNG；完成 22 座现用据点 1493 年史实考证；完成 Jouraku 挥刀/拉弓动作对比与攻击判定帧机理分析；编写 [`tools/guard_actions.py`](file:///home/wxm/GOG%20Games/Mount%20Blade%20Warband/game/Modules/Meio1493/Meio1493_source/tools/guard_actions.py) 实现 503~514 成人动作槽逐条哈希守卫并集成至全局 guard。
+  - **R2 补漏完成**：补充修订 [`docs/s4_calradia_traces.md`](file:///home/wxm/GOG%20Games/Mount%20Blade%20Warband/game/Modules/Meio1493/Meio1493_source/docs/s4_calradia_traces.md)，补齐兵种树界面英文标题与欧式底图、主菜单/加载图、旗帜、语音、`dialogs.csv` 36 处卡拉迪亚对话精确行号清单，以及 `music.txt` 36 首、`map_icons.txt` 155 项、`scene_props.txt` 178 项欧式命中清单。
 - **当前生效女性脸模体系**：East1135 28 键 `female_head_diaochan` 东方女性脸模体系（形变键 28、女脸贴图 9 款 `face_01`~`face_09`、发型 25 款、睫毛 0 款；男性使用 `male_head`，28 键、36 款男脸、23 款发型、5 款胡须）。
 - **着色器降级与资产隔离**：全局 6 个 BRF 文件的 84 处 `faceshader_high_specular` 安全降级为 `faceshader`；12 世纪男性资源等长重命名隔离；补全黑发法线贴图组。
 - **S2 验收状态**：S2 阶段（78 件日式装备移植与游戏内验收）已获用户确认验收通过（Git 标签 `s2_done`）。
-- **编译与运行状态**：WRECK 1.0.0 编译通过（0 错误，0 语法警告）；静态校验 `tools/verify_s4_slice.py` 100% 通过。
-- **红线自动化守卫**：100% 通过（`python3 tools/guard_adult_system.py` PASS，5 组负向反向测试 100% 拦截）。
+- **编译与运行状态**：WRECK 1.0.0 编译通过（0 错误，0 语法警告）。
+- **红线自动化守卫**：100% 通过（`python3 tools/guard_adult_system.py` PASS，集成成人动作槽 503~514 逐条 SHA256 哈希防御）。
 
 ## 曾尝试但未采用的方案
 - **按 Token 额度仓促交付阿尔法（D9）**：因过于功利导致兵种搭配杂牌、文案脱节、破坏沉浸感，已按用户指令正式作废。
