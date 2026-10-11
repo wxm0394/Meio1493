@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_common import *
 from header_troops import *
 from header_skills import *
