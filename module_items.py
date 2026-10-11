@@ -2281,7 +2281,7 @@ else:
 # === END MEIO 1493 INJECTION ===
 
 # === MEIO 1493: INCOMING ASSET REVIEW INJECTION (TEST, to be removed after user verification) ===
-from tools.incoming_items import incoming_items
+from incoming_items import incoming_items
 items_end_index = -1
 for i in range(len(items)-1, -1, -1):
     if items[i][0] == "items_end":
