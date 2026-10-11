@@ -1401,11 +1401,11 @@ scenes = [
     [],[]),
 
   # === MEIO 1493 TEST TOWNS (asset review, to be removed after user verification) ===
-  ("town_23_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000003002498000035cd50000104100005e940000147b",
+  ("town_26_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000003002498000035cd50000104100005e940000147b",
     [],["bonus_chest_3"],"outer_terrain_town_thir_1"),
-  ("town_24_center",sf_generate,"none", "none",(0,0),(100,100),-100,"0x00000000300214100003ecfb00002b930000051900002c29",
+  ("town_27_center",sf_generate,"none", "none",(0,0),(100,100),-100,"0x00000000300214100003ecfb00002b930000051900002c29",
     [],[],"outer_terrain_plain"),
-  ("town_25_center",sf_generate,"none", "none",(0,0),(100,100),-100,"0x00000000200016da000364d9000060f500007591000064e7",
+  ("town_28_center",sf_generate,"none", "none",(0,0),(100,100),-100,"0x00000000200016da000364d9000060f500007591000064e7",
     [],[],"outer_terrain_steppe"),
   # === END TEST TOWNS ===
     
