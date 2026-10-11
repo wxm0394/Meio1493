@@ -1,0 +1,31 @@
+itm_brown_samurai Brown_Samurai_Armor Brown_Samurai_Armor 1  brown_samurai 0  16777229 0 1259 704643236 18.000000 100 0 38 19 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samurai_boot Brown_Samurai_Boots Brown_Samurai_Boots 1  brown_samurai_boot 0  3854 0 465 123731968 1.000000 100 0 0 21 0 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraihongjiankui Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraihongjiankui 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraiheiyuankuia Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraiheiyuankuia 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraiheikui Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraiheikui 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraivkui Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraivkui 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraishanzikui Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraishanzikui 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
+
+itm_brown_samuraiyuankui Brown_Samurai_Helmet Brown_Samurai_Helmet 1  brown_samuraiyuankui 0  65548 0 174 704643238 1.250000 100 31 0 0 7 0 0 0 0 0 0 0
+0
+0
