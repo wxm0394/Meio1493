@@ -308,8 +308,7 @@ incoming_items = [
 # 这些物品引用的 mesh 在 Resource/*.brf 中不存在，会导致游戏 "Unable to find mesh" 刷屏
 # 甚至 std::bad_alloc 崩溃。mesh 修复后把 _FILTER_BROKEN_MESHES 设为 False 即可恢复。
 _FILTER_BROKEN_MESHES = True
-_BROKEN_MESH_PREFIXES = ('xxxl', 'xxxhw', 'xxxb', 'Qcopy_', 'sbjiankui', 'sbheiyuankui',
-    'sbmiankui', 'sbshoumiankui', 'sbsamurai_armorgg', 'xxwakizashi', 'xxkatana')
+_BROKEN_MESH_PREFIXES = ('sb', 'xxx', 'xx', 'Qcopy_')
 
 if _FILTER_BROKEN_MESHES:
     _filtered = []
