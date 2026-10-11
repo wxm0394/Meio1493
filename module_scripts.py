@@ -341,6 +341,16 @@ scripts = [
       (faction_set_slot, "fac_kingdom_7",  slot_faction_leader, "trp_kingdom_7_lord"),
       (troop_set_slot, "trp_kingdom_7_lord", slot_troop_renown, 1200),
 
+      # S5: Hatakeyama Soshu Clan (skeleton)
+      (faction_set_slot, "fac_kingdom_8",  slot_faction_culture, "fac_culture_8"),
+      (faction_set_slot, "fac_kingdom_8",  slot_faction_leader, "trp_kingdom_8_lord"),
+      (troop_set_slot, "trp_kingdom_8_lord", slot_troop_renown, 800),
+
+      # S5: Amago Clan (skeleton)
+      (faction_set_slot, "fac_kingdom_9",  slot_faction_culture, "fac_culture_9"),
+      (faction_set_slot, "fac_kingdom_9",  slot_faction_leader, "trp_kingdom_9_lord"),
+      (troop_set_slot, "trp_kingdom_9_lord", slot_troop_renown, 800),
+
 
 
       (assign, ":player_faction_culture", "fac_culture_1"),
