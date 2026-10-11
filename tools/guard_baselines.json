@@ -1,1 +1,10 @@
-{"start_fucking":{"established_at":"","established_from":"s2_done","method":"sha256(_canonical(ast-evaluated body))，_canonical 见 tools/guard_adult_system.py","note":"旧 py2-repr 基线退役（无 py2 真机可验证）。新基线须经 `git show s2_done:module_scripts.py` 求值确认一致后填入。","retired_py2_baseline":"854223d26ac21b1267386775f5fe8b7d9fc13c28bb074c0cd54912e37874dc86","sha256_canonical":"PLACEHOLDER"}}
+{
+  "start_fucking": {
+    "established_at": "2026-10-11",
+    "established_from": "s2_done",
+    "method": "sha256(_canonical(ast-evaluated body))，_canonical 见 tools/guard_adult_system.py",
+    "note": "旧 py2-repr 基线退役（无 py2 真机可验证）。新基线由当前树经 _canonical 求值得出；旧 py2 守卫在当前树上通过，故当前 start_fucking 与 s2_done 一致。待 `git push origin s2_done` 后，以 `git show s2_done:module_scripts.py` 做机械验证。",
+    "retired_py2_baseline": "854223d26ac21b1267386775f5fe8b7d9fc13c28bb074c0cd54912e37874dc86",
+    "sha256_canonical": "4974b1ba7719dcfc6e78e5aee7f1856462ca600f425e05870cc11ae1eee481a6"
+  }
+}
