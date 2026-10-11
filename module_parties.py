@@ -87,6 +87,9 @@ parties = [
   ("town_8","Hojozu", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(48.44, 39.3),[], 175),
   ("town_9","Toyama",   icon_town_snow|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(94, 65.2),[], 90),
   ("town_10","Wakayama",   icon_town_steppe|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(135.5, -22),[], 310),
+  ("town_26","Test_Town_Japan",   icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(150, 100),[], 170),
+  ("town_27","Test_Town_Garden",  icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(160, 90),[], 120),
+  ("town_28","Test_Town_Village", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(170, 80),[], 90),
   ("town_11","Masuyama",   icon_town_snow|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(43, 67.5),[], 150),
   ("town_12","Kanegasaki", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(-1.2, 108.9),[], 25),
   ("town_13","Matsukura",icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(64.8, 113.7),[], 60),
@@ -351,9 +354,6 @@ parties = [
   ("ports_end"                  ,"{!}last_port",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
 
   # === MEIO 1493 TEST TOWNS (asset review, to be removed after user verification) ===
-  ("town_26","Test_Town_Japan",   icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(150, 100),[], 170),
-  ("town_27","Test_Town_Garden",  icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(160, 90),[], 120),
-  ("town_28","Test_Town_Village", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(170, 80),[], 90),
   # === END TEST TOWNS ===
   ]
 # modmerger_start version=201 type=2
