@@ -129,6 +129,12 @@ party_templates = [
   ("kingdom_7_reinforcements_a", "{!}kingdom_7_reinforcements_a", 0, 0, fac_commoners, 0, [("trp_hosokawa_ashigaru_recruit",5,10),("trp_hosokawa_ashigaru",2,4)]),
   ("kingdom_7_reinforcements_b", "{!}kingdom_7_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_hosokawa_yari_ashigaru",3,6),("trp_hosokawa_yumi_ashigaru",2,4)]),
   ("kingdom_7_reinforcements_c", "{!}kingdom_7_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_hosokawa_samurai_retainer",2,4),("trp_hosokawa_samurai",1,3)]),
+  ("kingdom_8_reinforcements_a", "{!}kingdom_8_reinforcements_a", 0, 0, fac_commoners, 0, [("trp_knight_8_1",5,10),("trp_knight_8_2",2,4)]),
+  ("kingdom_8_reinforcements_b", "{!}kingdom_8_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_knight_8_2",3,6),("trp_knight_8_3",2,4)]),
+  ("kingdom_8_reinforcements_c", "{!}kingdom_8_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_knight_8_1",2,4),("trp_kingdom_8_lord",1,3)]),
+  ("kingdom_9_reinforcements_a", "{!}kingdom_9_reinforcements_a", 0, 0, fac_commoners, 0, [("trp_knight_9_1",5,10),("trp_knight_9_2",2,4)]),
+  ("kingdom_9_reinforcements_b", "{!}kingdom_9_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_knight_9_2",3,6),("trp_knight_9_3",2,4)]),
+  ("kingdom_9_reinforcements_c", "{!}kingdom_9_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_knight_9_1",2,4),("trp_kingdom_9_lord",1,3)]),
 
 
 ##  ("kingdom_1_reinforcements_a", "kingdom_1_reinforcements_a", 0, 0, fac_commoners, 0, [(trp_swadian_footman,3,7),(trp_swadian_skirmisher,5,10),(trp_swadian_militia,11,26)]),

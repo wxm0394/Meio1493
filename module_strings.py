@@ -2262,6 +2262,8 @@ strings = [
   ("kingdom_5_adjective",                     "Ouchi"),
   ("kingdom_6_adjective",                     "Yamana"),
   ("kingdom_7_adjective",                     "Hosokawa"),
+  ("kingdom_8_adjective",                     "Hatakeyama_Soshu"),
+  ("kingdom_9_adjective",                     "Amago"),
 
 
 
@@ -3944,6 +3946,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("faction_title_male_5", "Lord {s0}"),
   ("faction_title_male_6", "Lord {s0}"),
   ("faction_title_male_7", "Lord {s0}"),
+  ("faction_title_male_8", "Lord {s0}"),
+  ("faction_title_male_9", "Lord {s0}"),
 
   ("faction_title_female_player", "Lady {s0}"),
   ("faction_title_female_1", "Lady {s0}"),
@@ -3953,6 +3957,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("faction_title_female_5", "Lady {s0}"),
   ("faction_title_female_6", "Lady {s0}"),
   ("faction_title_female_7", "Lady {s0}"),
+  ("faction_title_female_8", "Lady {s0}"),
+  ("faction_title_female_9", "Lady {s0}"),
 
   ("faction_leader_title_male_player", "King {s0}"),
   ("faction_leader_title_male_1", "Daimyo {s0}"),
@@ -3962,6 +3968,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("faction_leader_title_male_5", "Daimyo {s0}"),
   ("faction_leader_title_male_6", "Daimyo {s0}"),
   ("faction_leader_title_male_7", "Kanrei {s0}"),
+  ("faction_leader_title_male_8", "Daimyo {s0}"),
+  ("faction_leader_title_male_9", "Daimyo {s0}"),
 
   ("faction_leader_title_female_player", "Queen {s0}"),
   ("faction_leader_title_female_1", "Lady {s0}"),
@@ -3971,6 +3979,8 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("faction_leader_title_female_5", "Lady {s0}"),
   ("faction_leader_title_female_6", "Lady {s0}"),
   ("faction_leader_title_female_7", "Lady {s0}"),
+  ("faction_leader_title_female_8", "Lady {s0}"),
+  ("faction_leader_title_female_9", "Lady {s0}"),
 
   ("name_kingdom_text", "What will be the name of your kingdom?"),
   ("default_kingdom_name", "{s0}'s Kingdom"),

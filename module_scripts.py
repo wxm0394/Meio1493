@@ -318,7 +318,7 @@ scripts = [
 
 
       # S4: Hosokawa Clan
-      (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_1"),
+      (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_7"),
       (faction_set_slot, "fac_kingdom_7",  slot_faction_leader, "trp_kingdom_7_lord"),
       (troop_set_slot, "trp_kingdom_7_lord", slot_troop_renown, 1200),
 
