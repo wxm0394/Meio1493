@@ -303,3 +303,29 @@ incoming_items = [
  ["foot_man_helmet_b_2","Foot Man Helmet B",[("foot_man_helmet_B",0)],itp_type_head_armor,0,800,weight(2)|head_armor(45),imodbits_none],
  ["foot_man_helmet_b_1","Foot Man Helmet B.1",[("foot_man_helmet_B.1",0)],itp_type_head_armor,0,800,weight(2)|head_armor(45),imodbits_none],
 ]
+
+# === S5: 过滤缺失 mesh 的问题物品（2026-10-12）===
+# 这些物品引用的 mesh 在 Resource/*.brf 中不存在，会导致游戏 "Unable to find mesh" 刷屏
+# 甚至 std::bad_alloc 崩溃。mesh 修复后把 _FILTER_BROKEN_MESHES 设为 False 即可恢复。
+_FILTER_BROKEN_MESHES = True
+_BROKEN_MESH_PREFIXES = ('xxxl', 'xxxhw', 'xxxb', 'Qcopy_', 'sbjiankui', 'sbheiyuankui',
+    'sbmiankui', 'sbshoumiankui', 'sbsamurai_armorgg', 'xxwakizashi', 'xxkatana')
+
+if _FILTER_BROKEN_MESHES:
+    _filtered = []
+    for _item in incoming_items:
+        _item_id = _item[0] if len(_item) > 0 else ""
+        # 检查 mesh 名（index 2 是 mesh 列表）
+        _meshes = _item[2] if len(_item) > 2 else []
+        _bad = False
+        for _m in _meshes:
+            _mesh_name = _m[0] if isinstance(_m, (list, tuple)) and len(_m) > 0 else ""
+            if isinstance(_mesh_name, str) and _mesh_name.startswith(_BROKEN_MESH_PREFIXES):
+                _bad = True
+                break
+        if not _bad and isinstance(_item_id, str) and _item_id.startswith(_BROKEN_MESH_PREFIXES):
+            _bad = True
+        if not _bad:
+            _filtered.append(_item)
+    incoming_items = _filtered
+    del _filtered, _item, _item_id, _meshes, _bad, _m, _mesh_name
