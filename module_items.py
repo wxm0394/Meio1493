@@ -2280,6 +2280,19 @@ else:
     items.extend(onr_items)
 # === END MEIO 1493 INJECTION ===
 
+# === MEIO 1493: INCOMING ASSET REVIEW INJECTION (TEST, to be removed after user verification) ===
+from tools.incoming_items import incoming_items
+items_end_index = -1
+for i in range(len(items)-1, -1, -1):
+    if items[i][0] == "items_end":
+        items_end_index = i
+        break
+if items_end_index >= 0:
+    items[items_end_index:items_end_index] = incoming_items
+else:
+    items.extend(incoming_items)
+# === END INCOMING INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "items"

@@ -349,6 +349,12 @@ parties = [
   ("port_19"                  ,"Konosumiyama",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(6.7, -108),[(trp_looter,15,0)]),
   
   ("ports_end"                  ,"{!}last_port",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
+
+  # === MEIO 1493 TEST TOWNS (asset review, to be removed after user verification) ===
+  ("town_23","Test_Town_Japan",   icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(150, 100),[], 170),
+  ("town_24","Test_Town_Garden",  icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(160, 90),[], 120),
+  ("town_25","Test_Town_Village", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(170, 80),[], 90),
+  # === END TEST TOWNS ===
   ]
 # modmerger_start version=201 type=2
 try:
