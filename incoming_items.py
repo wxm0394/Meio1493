@@ -1,6 +1,16 @@
 # -*- coding: utf-8 -*-
 # incoming 装备物品定义（批量生成，需人工复核数值）
 # 535+ meshes -> 288 items
+from header_items import *
+from header_common import *
+
+imodbits_none = 0
+imodbits_cloth = imodbit_tattered | imodbit_ragged | imodbit_sturdy | imodbit_thick | imodbit_hardened
+imodbits_armor = imodbit_rusty | imodbit_battered | imodbit_crude | imodbit_thick | imodbit_reinforced | imodbit_lordly
+imodbits_plate = imodbit_cracked | imodbit_rusty | imodbit_battered | imodbit_crude | imodbit_thick | imodbit_reinforced | imodbit_lordly
+imodbits_polearm = imodbit_cracked | imodbit_bent | imodbit_balanced
+imodbits_sword = imodbit_rusty | imodbit_chipped | imodbit_balanced | imodbit_tempered
+imodbits_horse_basic = imodbit_swaybacked|imodbit_lame|imodbit_spirited|imodbit_heavy|imodbit_stubborn
 
 incoming_items = [
  ["brown_samurai","Brown Samurai Armor",[("brown_samurai",0)],itp_type_body_armor|itp_covers_legs,0,1259,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
