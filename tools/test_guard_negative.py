@@ -157,13 +157,16 @@ def main():
     do_case(4, "skins 定义内插入第 7 种族", "在 `skins` 列表头部插入第 7 个种族 `orc`",
             p_sk, tamper4, 1)
 
-    # CASE 5: 改坏 skins[1][3][5] 头模一致性
+    # CASE 5: 改坏 woman 皮肤的头模网格名（真实代码，非注释）
+    # 注意：'"female_head_diaochan", woman_face_keys' 只出现在注释里，篡改注释是无操作，
+    # 必须直接改 woman 皮肤元组第 5 项（头模）的真实定义。
     def tamper5(s):
-        t = s.replace('"female_head_diaochan", woman_face_keys',
-                      '"female_head_tampered", woman_face_keys', 1)
+        old = '"woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_diaochan",'
+        new = '"woman", skf_use_morph_key_10, "woman_body_nude",  "woman_calf_l", "f_handL", "female_head_tampered",'
+        t = s.replace(old, new, 1)
         assert t != s, "CASE 5 篡改点未命中"
         return t
-    do_case(5, "篡改女性头模一致性", "将女性皮肤头网格篡改为 `female_head_tampered` 制造不一致",
+    do_case(5, "篡改女性头模一致性", "将 woman 皮肤的头模由 `female_head_diaochan` 篡改为 `female_head_tampered`",
             p_sk, tamper5, 1)
 
     # CASE 6: skins.append 追加（定义后修改 → mutation 检查命中）
