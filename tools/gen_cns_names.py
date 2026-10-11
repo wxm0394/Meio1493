@@ -14,6 +14,26 @@ TROOPS_PY = os.path.join(BASE_DIR, "module_troops.py")
 CSV_CNS_LOCAL = os.path.join(BASE_DIR, "languages", "cns", "troops.csv")
 CSV_CNS_ROOT = os.path.abspath(os.path.join(BASE_DIR, "..", "languages", "cns", "troops.csv"))
 
+def is_cjk(ch):
+    """判断字符是否为中文字符 (CJK Unified Ideographs)。"""
+    return "\u4e00" <= ch <= "\u9fff"
+
+def spaced(text):
+    """
+    依 D16 规范，在中文显示字符串中相邻汉字之间插入单个空格。
+    不处理英文/数字 ID、标点符号及 {s0}、{reg0} 等动态占位符。
+    """
+    if not text:
+        return text
+    res = []
+    for i, ch in enumerate(text):
+        res.append(ch)
+        if i < len(text) - 1:
+            next_ch = text[i + 1]
+            if is_cjk(ch) and is_cjk(next_ch):
+                res.append(" ")
+    return "".join(res)
+
 # 63 个兵种的精确规格表 [id, en_single, en_plural, cns_name, equip_summary]
 TROOP_SPECS = [
     # 1. 六角家 (Swadian 树，10个兵种)
@@ -115,8 +135,8 @@ def update_module_troops():
     print(f"[module_troops.py] 更新完成，共修正 {changes} 处兵种英文名。")
 
 def update_csv_files():
-    spec_dict = {f"trp_{tid}": cname for tid, sname, pname, cname, equip in TROOP_SPECS}
-    spec_plural = {f"trp_{tid}_pl": f"{cname}们" for tid, sname, pname, cname, equip in TROOP_SPECS}
+    spec_dict = {f"trp_{tid}": spaced(cname) for tid, sname, pname, cname, equip in TROOP_SPECS}
+    spec_plural = {f"trp_{tid}_pl": spaced(f"{cname}们") for tid, sname, pname, cname, equip in TROOP_SPECS}
 
     for path in [CSV_CNS_LOCAL, CSV_CNS_ROOT]:
         if not os.path.exists(path):
@@ -137,7 +157,7 @@ def update_csv_files():
                     new_lines.append(f"{key}|{spec_plural[key]}\n")
                     found_keys.add(key)
                 else:
-                    new_lines.append(line)
+                    new_lines.append(f"{key}|{spaced(parts[1])}\n")
             else:
                 new_lines.append(line)
 
@@ -151,16 +171,28 @@ def update_csv_files():
 
         with open(path, "w", encoding="utf-8-sig") as f:
             f.writelines(new_lines)
-        print(f"[{os.path.basename(path)}] 中文名称同步完成: {path}")
+        print(f"[{os.path.basename(path)}] 兵种中文名称同步完成 (汉字空格化): {path}")
+
+def regenerate_all_cns():
+    """
+    依照 D16 规则，重新生成所有已修改的 CSV 行：
+    势力、兵种、领主、贵妇、据点、称号、援军。
+    """
+    print("[gen_cns_names] 正在重新生成所有日本化 CSV 行 (汉字间空格 D16)...")
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from apply_cns_japan import update_cns_csv
+    update_cns_csv()
+    update_csv_files()
 
 def main():
     print(f"=== [gen_cns_names] 启动 63 兵种规格对齐与真实装备命名自动化 ===")
     update_module_troops()
-    update_csv_files()
+    regenerate_all_cns()
     print("\n【4大典型错配兵种对照检查】:")
     for tid, sname, pname, cname, equip in TROOP_SPECS:
         if tid in ["swadian_crossbowman", "khergit_horse_archer", "sarranid_mamluke", "rhodok_sharpshooter"]:
-            print(f"  * {tid:24} -> 英文: {sname:30} 中文: {cname:18} 实际装备: {equip}")
+            print(f"  * {tid:24} -> 英文: {sname:30} 中文: {spaced(cname):20} 实际装备: {equip}")
 
 if __name__ == "__main__":
     main()

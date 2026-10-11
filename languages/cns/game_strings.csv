@@ -2540,20 +2540,20 @@ str_we_shall_cut_a_fiery_trail_through_their_richest_lands_to_draw_them_out_to_b
 str_strategy_criticism_rash|我 认 为 这 个 策 略 太 草 率 ， 没 必 要 让 我 们 的 军 队 暴 露 在 危 险 之 下 。 
 str_strategy_criticism_cautious|我 认 为 这 个 策 略 过 于 谨 慎 了 ， 会 让 我 们 因 为 没 有 任 何 胜 绩 而 导 致 军 心 涣 散 。 
 str_tavernkeeper_invalid_quest|有 些 事 情 在 做 ， 但 是 我 想 不 起 来 详 细 的 内 容 了 。 
-str_faction_title_male_player|领主 {s0}
-str_faction_title_male_1|领主 {s0}
-str_faction_title_male_2|领主 {s0}
-str_faction_title_male_3|领主 {s0}
-str_faction_title_male_4|领主 {s0}
-str_faction_title_male_5|领主 {s0}
-str_faction_title_male_6|领主 {s0}
-str_faction_title_female_player|{s0}夫人
-str_faction_title_female_1|{s0}夫人
-str_faction_title_female_2|{s0}夫人
-str_faction_title_female_3|{s0}夫人
-str_faction_title_female_4|{s0}夫人
-str_faction_title_female_5|{s0}夫人
-str_faction_title_female_6|{s0}夫人
+str_faction_title_male_player|领 主 {s0}
+str_faction_title_male_1|领 主 {s0}
+str_faction_title_male_2|领 主 {s0}
+str_faction_title_male_3|领 主 {s0}
+str_faction_title_male_4|领 主 {s0}
+str_faction_title_male_5|领 主 {s0}
+str_faction_title_male_6|领 主 {s0}
+str_faction_title_female_player|{s0}夫 人
+str_faction_title_female_1|{s0}夫 人
+str_faction_title_female_2|{s0}夫 人
+str_faction_title_female_3|{s0}夫 人
+str_faction_title_female_4|{s0}夫 人
+str_faction_title_female_5|{s0}夫 人
+str_faction_title_female_6|{s0}夫 人
 str_name_kingdom_text|你 的 王 国 的 名 字 ？ 
 str_default_kingdom_name|{s0}王 国 
 str_lord_defects_ordinary|领 主 背 叛 ^^{s1}已 经 放 弃 了 {reg4?她 :他 }对 {s3}的 效 忠 ， 加 入 了 {s2}。 
@@ -2814,5 +2814,5 @@ str_disallow_ranged_weapons|禁 止 远 程 武 器
 str_ranged_weapons_are_disallowed|远 程 武 器 被 禁 止 。 
 str_ranged_weapons_are_allowed|远 程 武 器 被 允 许 。 
 str_duel_starts_in_reg0_seconds|决 斗 {reg0}秒 钟 后 开 始 … … 
-str_faction_title_male_7|领主 {s0}
-str_faction_title_female_7|{s0}夫人
+str_faction_title_male_7|领 主 {s0}
+str_faction_title_female_7|{s0}夫 人

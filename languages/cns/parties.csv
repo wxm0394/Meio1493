@@ -1,185 +1,185 @@
 ﻿
 p_zendar|禅 达　
-p_town_1|一乘谷城
-p_town_2|敦贺港
-p_town_3|门司城
-p_town_4|芥川山城
-p_town_5|山口城
-p_town_6|京都·室町第
-p_town_7|观音寺城
-p_town_8|放生津城
-p_town_9|富山城
-p_town_10|和歌山城
-p_town_11|增山城
-p_town_12|金崎城
-p_town_13|松仓城
-p_town_14|高屋城
-p_town_15|下关港
-p_town_16|水口城
-p_town_17|饭盛山城
-p_town_18|根来寺
-p_town_19|此隅山城
-p_town_20|出石城
-p_town_21|鸟取城
-p_town_22|米子城
-p_castle_1|车折城
-p_castle_2|根来山砦
-p_castle_3|鱼津城
-p_castle_4|宫崎城
-p_castle_5|敦贺砦
-p_castle_6|永原城
-p_castle_7|岸和田城
-p_castle_8|砺波城
-p_castle_9|大分砦
-p_castle_10|三隈野城
-p_castle_11|越前府中城
-p_castle_12|杣山城
-p_castle_13|浅井城
-p_castle_14|指月城
-p_castle_15|小仓城
-p_castle_16|益田城
-p_castle_17|杂贺砦
-p_castle_18|黑部砦
-p_castle_19|亲不知关
-p_castle_20|淀城
-p_castle_21|萩城
-p_castle_22|汤川城
-p_castle_23|濑田城
-p_castle_24|八幡山城
-p_castle_25|佐佐木城
-p_castle_26|越水城
-p_castle_27|茨木城
-p_castle_28|赤间关砦
-p_castle_29|犬山城
-p_castle_30|田边城
-p_castle_31|守山城
-p_castle_32|国吉城
-p_castle_33|川棚砦
-p_castle_34|熊川城
-p_castle_35|伊丹城
-p_castle_36|犬山砦
-p_castle_37|森山砦
-p_castle_38|新宫城
-p_castle_39|冰见砦
-p_castle_40|熊野砦
-p_castle_41|竹田城
-p_castle_42|八木城
-p_castle_43|岩井城
-p_castle_44|鹿野城
-p_castle_45|若樱城
-p_castle_46|养父砦
-p_castle_47|香住砦
-p_castle_48|大山砦
-p_village_1|嵯峨庄
-p_village_2|宇治庄
-p_village_3|伏见庄
-p_village_4|淀村
-p_village_5|西冈庄
-p_village_6|尼崎庄
-p_village_7|堺港庄
-p_village_8|胜龙寺庄
-p_village_9|茨木庄
-p_village_10|伊丹庄
-p_village_11|坂本庄
-p_village_12|大津庄
-p_village_13|草津庄
-p_village_14|坚田庄
-p_village_15|守山庄
-p_village_16|八幡庄
-p_village_17|日野庄
-p_village_18|甲贺庄
-p_village_19|信乐庄
-p_village_20|膳所庄
-p_village_21|三国港庄
-p_village_22|芦原庄
-p_village_23|金津庄
-p_village_24|丸冈庄
-p_village_25|府中庄
-p_village_26|武生庄
-p_village_27|今立庄
-p_village_28|池田庄
-p_village_29|大野庄
-p_village_30|胜山庄
-p_village_31|敦贺村
-p_village_32|美滨庄
-p_village_33|若狭庄
-p_village_34|小浜庄
-p_village_35|高滨庄
-p_village_36|大饭庄
-p_village_37|放生津村
-p_village_38|小杉庄
-p_village_39|大门庄
-p_village_40|新凑庄
-p_village_41|高冈庄
-p_village_42|伏木庄
-p_village_43|冰见村
-p_village_44|砺波村
-p_village_45|福光庄
-p_village_46|城端庄
-p_village_47|井波庄
-p_village_48|小矢部庄
-p_village_49|富山村
-p_village_50|水桥庄
-p_village_51|滑川庄
-p_village_52|鱼津村
-p_village_53|黑部村
-p_village_54|入善庄
-p_village_55|朝日庄
-p_village_56|立山庄
-p_village_57|和歌浦庄
-p_village_58|杂贺庄
-p_village_59|纪三井寺庄
-p_village_60|海南庄
-p_village_61|下津庄
-p_village_62|有田庄
-p_village_63|汤浅庄
-p_village_64|广川庄
-p_village_65|由良庄
-p_village_66|日高庄
-p_village_67|御坊庄
-p_village_68|印南庄
-p_village_69|南部庄
-p_village_70|田边村
-p_village_71|白滨庄
-p_village_72|上富田庄
-p_village_73|周参见庄
-p_village_74|串本庄
-p_village_75|古座庄
-p_village_76|太地庄
-p_village_77|那智胜浦庄
-p_village_78|新宫村
-p_village_79|古座川庄
-p_village_80|龙神庄
-p_village_81|山口村
-p_village_82|汤田庄
-p_village_83|小郡庄
-p_village_84|阿知须庄
-p_village_85|防府庄
-p_village_86|三田尻庄
-p_village_87|德地庄
-p_village_88|秋穗庄
-p_village_89|下关村
-p_village_90|长府庄
-p_village_91|小月庄
-p_village_92|丰浦庄
-p_village_93|川棚庄
-p_village_94|长门庄
-p_village_95|仙崎庄
-p_village_96|萩村
-p_village_97|门司村
-p_village_98|小仓村
-p_village_99|户畑庄
-p_village_100|八幡村
-p_village_101|若松庄
-p_village_102|折尾庄
-p_village_103|苅田庄
-p_village_104|行桥庄
-p_village_105|此隅村
-p_village_106|丰冈庄
-p_village_107|城崎庄
-p_village_108|香住村
-p_village_109|滨坂庄
-p_village_110|新温泉庄
+p_town_1|一 乘 谷 城
+p_town_2|敦 贺 港
+p_town_3|门 司 城
+p_town_4|芥 川 山 城
+p_town_5|山 口 城
+p_town_6|京 都·室 町 第
+p_town_7|观 音 寺 城
+p_town_8|放 生 津 城
+p_town_9|富 山 城
+p_town_10|和 歌 山 城
+p_town_11|增 山 城
+p_town_12|金 崎 城
+p_town_13|松 仓 城
+p_town_14|高 屋 城
+p_town_15|下 关 港
+p_town_16|水 口 城
+p_town_17|饭 盛 山 城
+p_town_18|根 来 寺
+p_town_19|此 隅 山 城
+p_town_20|出 石 城
+p_town_21|鸟 取 城
+p_town_22|米 子 城
+p_castle_1|车 折 城
+p_castle_2|根 来 山 砦
+p_castle_3|鱼 津 城
+p_castle_4|宫 崎 城
+p_castle_5|敦 贺 砦
+p_castle_6|永 原 城
+p_castle_7|岸 和 田 城
+p_castle_8|砺 波 城
+p_castle_9|大 分 砦
+p_castle_10|三 隈 野 城
+p_castle_11|越 前 府 中 城
+p_castle_12|杣 山 城
+p_castle_13|浅 井 城
+p_castle_14|指 月 城
+p_castle_15|小 仓 城
+p_castle_16|益 田 城
+p_castle_17|杂 贺 砦
+p_castle_18|黑 部 砦
+p_castle_19|亲 不 知 关
+p_castle_20|淀 城
+p_castle_21|萩 城
+p_castle_22|汤 川 城
+p_castle_23|濑 田 城
+p_castle_24|八 幡 山 城
+p_castle_25|佐 佐 木 城
+p_castle_26|越 水 城
+p_castle_27|茨 木 城
+p_castle_28|赤 间 关 砦
+p_castle_29|犬 山 城
+p_castle_30|田 边 城
+p_castle_31|守 山 城
+p_castle_32|国 吉 城
+p_castle_33|川 棚 砦
+p_castle_34|熊 川 城
+p_castle_35|伊 丹 城
+p_castle_36|犬 山 砦
+p_castle_37|森 山 砦
+p_castle_38|新 宫 城
+p_castle_39|冰 见 砦
+p_castle_40|熊 野 砦
+p_castle_41|竹 田 城
+p_castle_42|八 木 城
+p_castle_43|岩 井 城
+p_castle_44|鹿 野 城
+p_castle_45|若 樱 城
+p_castle_46|养 父 砦
+p_castle_47|香 住 砦
+p_castle_48|大 山 砦
+p_village_1|嵯 峨 庄
+p_village_2|宇 治 庄
+p_village_3|伏 见 庄
+p_village_4|淀 村
+p_village_5|西 冈 庄
+p_village_6|尼 崎 庄
+p_village_7|堺 港 庄
+p_village_8|胜 龙 寺 庄
+p_village_9|茨 木 庄
+p_village_10|伊 丹 庄
+p_village_11|坂 本 庄
+p_village_12|大 津 庄
+p_village_13|草 津 庄
+p_village_14|坚 田 庄
+p_village_15|守 山 庄
+p_village_16|八 幡 庄
+p_village_17|日 野 庄
+p_village_18|甲 贺 庄
+p_village_19|信 乐 庄
+p_village_20|膳 所 庄
+p_village_21|三 国 港 庄
+p_village_22|芦 原 庄
+p_village_23|金 津 庄
+p_village_24|丸 冈 庄
+p_village_25|府 中 庄
+p_village_26|武 生 庄
+p_village_27|今 立 庄
+p_village_28|池 田 庄
+p_village_29|大 野 庄
+p_village_30|胜 山 庄
+p_village_31|敦 贺 村
+p_village_32|美 滨 庄
+p_village_33|若 狭 庄
+p_village_34|小 浜 庄
+p_village_35|高 滨 庄
+p_village_36|大 饭 庄
+p_village_37|放 生 津 村
+p_village_38|小 杉 庄
+p_village_39|大 门 庄
+p_village_40|新 凑 庄
+p_village_41|高 冈 庄
+p_village_42|伏 木 庄
+p_village_43|冰 见 村
+p_village_44|砺 波 村
+p_village_45|福 光 庄
+p_village_46|城 端 庄
+p_village_47|井 波 庄
+p_village_48|小 矢 部 庄
+p_village_49|富 山 村
+p_village_50|水 桥 庄
+p_village_51|滑 川 庄
+p_village_52|鱼 津 村
+p_village_53|黑 部 村
+p_village_54|入 善 庄
+p_village_55|朝 日 庄
+p_village_56|立 山 庄
+p_village_57|和 歌 浦 庄
+p_village_58|杂 贺 庄
+p_village_59|纪 三 井 寺 庄
+p_village_60|海 南 庄
+p_village_61|下 津 庄
+p_village_62|有 田 庄
+p_village_63|汤 浅 庄
+p_village_64|广 川 庄
+p_village_65|由 良 庄
+p_village_66|日 高 庄
+p_village_67|御 坊 庄
+p_village_68|印 南 庄
+p_village_69|南 部 庄
+p_village_70|田 边 村
+p_village_71|白 滨 庄
+p_village_72|上 富 田 庄
+p_village_73|周 参 见 庄
+p_village_74|串 本 庄
+p_village_75|古 座 庄
+p_village_76|太 地 庄
+p_village_77|那 智 胜 浦 庄
+p_village_78|新 宫 村
+p_village_79|古 座 川 庄
+p_village_80|龙 神 庄
+p_village_81|山 口 村
+p_village_82|汤 田 庄
+p_village_83|小 郡 庄
+p_village_84|阿 知 须 庄
+p_village_85|防 府 庄
+p_village_86|三 田 尻 庄
+p_village_87|德 地 庄
+p_village_88|秋 穗 庄
+p_village_89|下 关 村
+p_village_90|长 府 庄
+p_village_91|小 月 庄
+p_village_92|丰 浦 庄
+p_village_93|川 棚 庄
+p_village_94|长 门 庄
+p_village_95|仙 崎 庄
+p_village_96|萩 村
+p_village_97|门 司 村
+p_village_98|小 仓 村
+p_village_99|户 畑 庄
+p_village_100|八 幡 村
+p_village_101|若 松 庄
+p_village_102|折 尾 庄
+p_village_103|苅 田 庄
+p_village_104|行 桥 庄
+p_village_105|此 隅 村
+p_village_106|丰 冈 庄
+p_village_107|城 崎 庄
+p_village_108|香 住 村
+p_village_109|滨 坂 庄
+p_village_110|新 温 泉 庄
 p_salt_mine|盐 矿　
 p_four_ways_inn|四 方 客 栈　
 p_test_scene|测 试 场 景　

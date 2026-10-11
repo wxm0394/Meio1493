@@ -209,6 +209,17 @@ def main():
     except Exception as e:
         error("执行 guard_actions 动作槽校验失败: %s" % e)
 
+    # 集成 check_cns_spacing 汉字间距 D16 校验
+    try:
+        from check_cns_spacing import check_all_cns
+        ok_cns, msg_cns = check_all_cns()
+        if not ok_cns:
+            error(msg_cns)
+        else:
+            info(msg_cns)
+    except Exception as e:
+        error("执行 check_cns_spacing 校验失败: %s" % e)
+
     if PASS:
         print("\033[92m=== [Guard Adult System] 所有红线校验 100% 通过！ ===\033[0m")
         sys.exit(0)

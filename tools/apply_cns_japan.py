@@ -15,6 +15,8 @@ CNS_DIR = os.path.join(BASE_DIR, "languages", "cns")
 PARENT_CNS_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "languages", "cns"))
 
 # 1. 势力映射
+from gen_cns_names import spaced
+
 FACTION_MAP = {
     "fac_kingdom_1": "六角家",
     "fac_kingdom_2": "越中公方",
@@ -358,7 +360,7 @@ def update_cns_csv():
             f_dict[k] = v
 
     for k, v in FACTION_MAP.items():
-        f_dict[k] = v
+        f_dict[k] = spaced(v)
 
     out_f = ["\ufeff"]
     for k, v in f_dict.items():
@@ -379,11 +381,11 @@ def update_cns_csv():
             p_dict[k] = v
 
     for k, v in TOWN_MAP.items():
-        p_dict[k] = v
+        p_dict[k] = spaced(v)
     for k, v in CASTLE_MAP.items():
-        p_dict[k] = v
+        p_dict[k] = spaced(v)
     for k, v in VILLAGE_MAP.items():
-        p_dict[k] = v
+        p_dict[k] = spaced(v)
 
     out_p = ["\ufeff"]
     for k, v in p_dict.items():
@@ -401,28 +403,28 @@ def update_cns_csv():
     for l in t_lines:
         if "|" in l:
             k, v = l.split("|", 1)
-            t_dict[k] = v
+            t_dict[k] = spaced(v)
 
     # 兵种
     for k, v in TROOP_MAP.items():
-        t_dict[k] = v
-        t_dict[k + "_pl"] = v
+        t_dict[k] = spaced(v)
+        t_dict[k + "_pl"] = spaced(f"{v}们")
 
     # 君主 & 觊觎者
     for k, v in RULER_MAP.items():
-        t_dict[k] = v
-        t_dict[k + "_pl"] = v
+        t_dict[k] = spaced(v)
+        t_dict[k + "_pl"] = spaced(v)
 
     # 领主
     for k, v in LORD_MAP.items():
-        t_dict[k] = v
-        t_dict[k + "_pl"] = v
+        t_dict[k] = spaced(v)
+        t_dict[k + "_pl"] = spaced(v)
 
     # 贵妇
     lady_idx = 0
     for k in list(t_dict.keys()):
         if re.match(r'^trp_(knight_\d+_\d+_wife|kingdom_\d+_lady_\d+|knight_\d+_lady_\d+)$', k):
-            name = LADY_NAMES_CN[lady_idx % len(LADY_NAMES_CN)]
+            name = spaced(LADY_NAMES_CN[lady_idx % len(LADY_NAMES_CN)])
             lady_idx += 1
             t_dict[k] = name
             if k + "_pl" in t_dict:
@@ -447,11 +449,11 @@ def update_cns_csv():
             s_dict[k] = v
 
     # 称号
-    s_dict["str_faction_title_male_player"] = "领主 {s0}"
-    s_dict["str_faction_title_female_player"] = "{s0}夫人"
+    s_dict["str_faction_title_male_player"] = spaced("领主 {s0}")
+    s_dict["str_faction_title_female_player"] = spaced("{s0}夫人")
     for i in range(1, 8):
-        s_dict[f"str_faction_title_male_{i}"] = "领主 {s0}"
-        s_dict[f"str_faction_title_female_{i}"] = "{s0}夫人"
+        s_dict[f"str_faction_title_male_{i}"] = spaced("领主 {s0}")
+        s_dict[f"str_faction_title_female_{i}"] = spaced("{s0}夫人")
 
     out_s = ["\ufeff"]
     for k, v in s_dict.items():
@@ -498,7 +500,7 @@ def update_cns_csv():
         "pt_forest_bandits": "山林强盗",
     }
     for k, v in reinforce_names.items():
-        pt_dict[k] = v
+        pt_dict[k] = spaced(v)
 
     out_pt = ["\ufeff"]
     for k, v in pt_dict.items():
