@@ -1,0 +1,1 @@
+{"start_fucking":{"established_at":"","established_from":"s2_done","method":"sha256(_canonical(ast-evaluated body))，_canonical 见 tools/guard_adult_system.py","note":"旧 py2-repr 基线退役（无 py2 真机可验证）。新基线须经 `git show s2_done:module_scripts.py` 求值确认一致后填入。","retired_py2_baseline":"854223d26ac21b1267386775f5fe8b7d9fc13c28bb074c0cd54912e37874dc86","sha256_canonical":"PLACEHOLDER"}}
