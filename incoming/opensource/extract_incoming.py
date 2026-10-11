@@ -28,8 +28,9 @@ except ImportError:
     print("警告: 未安装 py7zr，7z 包将跳过 (pip install py7zr)")
 
 BASE = Path(__file__).parent
-OUT_R = BASE / "../../Resource"
-OUT_T = BASE / "../../Textures"
+# 游戏目录的 Resource/Textures（源码在 Meio1493_source/，游戏在上一级的 Meio1493/）
+OUT_R = BASE / "../../../Resource"
+OUT_T = BASE / "../../../Textures"
 OUT_R.mkdir(parents=True, exist_ok=True)
 OUT_T.mkdir(parents=True, exist_ok=True)
 
