@@ -35,11 +35,13 @@ bak = INI.with_suffix(f".ini.bak.{datetime.datetime.now():%Y%m%d_%H%M%S}")
 shutil.copy(INI, bak)
 print(f"已备份到: {bak.name}")
 
-# 追加
+# 追加（注意：load_mod_resource 的值不带 .brf 后缀，游戏会自动加）
 with open(INI, "a", encoding="utf-8") as f:
     f.write("\n# === MEIO1493 INCOMING TEST RESOURCES (auto-generated) ===\n")
     for b in new_brfs:
-        f.write(f"load_mod_resource = {b}\n")
+        # 去掉 .brf 后缀
+        name_without_ext = b[:-4] if b.lower().endswith('.brf') else b
+        f.write(f"load_mod_resource = {name_without_ext}\n")
     f.write("# === END INCOMING TEST ===\n")
 
 print(f"已追加 {len(new_brfs)} 条 load_mod_resource")
