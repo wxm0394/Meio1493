@@ -243,6 +243,25 @@ scripts = [
       (faction_set_slot, "fac_culture_6", slot_faction_tier_4_troop, "trp_sarranid_horseman"),
       (faction_set_slot, "fac_culture_6", slot_faction_tier_5_troop, "trp_sarranid_mamluke"),
 
+      # S5: New cultures (skeleton test)
+      (faction_set_slot, "fac_culture_7", slot_faction_tier_1_troop, "trp_hosokawa_ashigaru_recruit"),
+      (faction_set_slot, "fac_culture_7", slot_faction_tier_2_troop, "trp_hosokawa_ashigaru"),
+      (faction_set_slot, "fac_culture_7", slot_faction_tier_3_troop, "trp_hosokawa_yari_ashigaru"),
+      (faction_set_slot, "fac_culture_7", slot_faction_tier_4_troop, "trp_hosokawa_samurai_retainer"),
+      (faction_set_slot, "fac_culture_7", slot_faction_tier_5_troop, "trp_hosokawa_samurai"),
+
+      (faction_set_slot, "fac_culture_8", slot_faction_tier_1_troop, "trp_knight_8_1"),
+      (faction_set_slot, "fac_culture_8", slot_faction_tier_2_troop, "trp_knight_8_2"),
+      (faction_set_slot, "fac_culture_8", slot_faction_tier_3_troop, "trp_knight_8_3"),
+      (faction_set_slot, "fac_culture_8", slot_faction_tier_4_troop, "trp_knight_8_1"),
+      (faction_set_slot, "fac_culture_8", slot_faction_tier_5_troop, "trp_kingdom_8_lord"),
+
+      (faction_set_slot, "fac_culture_9", slot_faction_tier_1_troop, "trp_knight_9_1"),
+      (faction_set_slot, "fac_culture_9", slot_faction_tier_2_troop, "trp_knight_9_2"),
+      (faction_set_slot, "fac_culture_9", slot_faction_tier_3_troop, "trp_knight_9_3"),
+      (faction_set_slot, "fac_culture_9", slot_faction_tier_4_troop, "trp_knight_9_1"),
+      (faction_set_slot, "fac_culture_9", slot_faction_tier_5_troop, "trp_kingdom_9_lord"),
+
       (faction_set_slot, "fac_culture_1", slot_faction_town_walker_male_troop, "trp_town_walker_1"),
       (faction_set_slot, "fac_culture_1", slot_faction_town_walker_female_troop, "trp_town_walker_2"),
       (faction_set_slot, "fac_culture_1", slot_faction_village_walker_male_troop, "trp_village_walker_1"),
@@ -318,9 +337,19 @@ scripts = [
 
 
       # S4: Hosokawa Clan
-      (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_1"),
+      (faction_set_slot, "fac_kingdom_7",  slot_faction_culture, "fac_culture_7"),
       (faction_set_slot, "fac_kingdom_7",  slot_faction_leader, "trp_kingdom_7_lord"),
       (troop_set_slot, "trp_kingdom_7_lord", slot_troop_renown, 1200),
+
+      # S5: Hatakeyama Soshu Clan (skeleton)
+      (faction_set_slot, "fac_kingdom_8",  slot_faction_culture, "fac_culture_8"),
+      (faction_set_slot, "fac_kingdom_8",  slot_faction_leader, "trp_kingdom_8_lord"),
+      (troop_set_slot, "trp_kingdom_8_lord", slot_troop_renown, 800),
+
+      # S5: Amago Clan (skeleton)
+      (faction_set_slot, "fac_kingdom_9",  slot_faction_culture, "fac_culture_9"),
+      (faction_set_slot, "fac_kingdom_9",  slot_faction_leader, "trp_kingdom_9_lord"),
+      (troop_set_slot, "trp_kingdom_9_lord", slot_troop_renown, 800),
 
 
 
@@ -7634,6 +7663,40 @@ scripts = [
           (faction_set_slot, ":faction_no", slot_faction_reinforcements_a, "pt_kingdom_7_reinforcements_a"),
           (faction_set_slot, ":faction_no", slot_faction_reinforcements_b, "pt_kingdom_7_reinforcements_b"),
           (faction_set_slot, ":faction_no", slot_faction_reinforcements_c, "pt_kingdom_7_reinforcements_c"),
+        (try_end),
+        # S5: Hatakeyama Soshu Clan (placeholder)
+        (try_begin),
+          (eq, ":faction_no", "fac_kingdom_8"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_1_troop, "trp_knight_8_1"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_2_troop, "trp_knight_8_2"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_3_troop, "trp_knight_8_3"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_4_troop, "trp_knight_8_1"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_5_troop, "trp_kingdom_8_lord"),
+          (faction_set_slot, ":faction_no", slot_faction_deserter_troop, "trp_knight_8_1"),
+          (faction_set_slot, ":faction_no", slot_faction_guard_troop, "trp_knight_8_2"),
+          (faction_set_slot, ":faction_no", slot_faction_messenger_troop, "trp_knight_8_1"),
+          (faction_set_slot, ":faction_no", slot_faction_prison_guard_troop, "trp_knight_8_2"),
+          (faction_set_slot, ":faction_no", slot_faction_castle_guard_troop, "trp_knight_8_2"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_a, "pt_kingdom_8_reinforcements_a"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_b, "pt_kingdom_8_reinforcements_b"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_c, "pt_kingdom_8_reinforcements_c"),
+        (try_end),
+        # S5: Amago Clan (placeholder)
+        (try_begin),
+          (eq, ":faction_no", "fac_kingdom_9"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_1_troop, "trp_knight_9_1"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_2_troop, "trp_knight_9_2"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_3_troop, "trp_knight_9_3"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_4_troop, "trp_knight_9_1"),
+          (faction_set_slot, ":faction_no", slot_faction_tier_5_troop, "trp_kingdom_9_lord"),
+          (faction_set_slot, ":faction_no", slot_faction_deserter_troop, "trp_knight_9_1"),
+          (faction_set_slot, ":faction_no", slot_faction_guard_troop, "trp_knight_9_2"),
+          (faction_set_slot, ":faction_no", slot_faction_messenger_troop, "trp_knight_9_1"),
+          (faction_set_slot, ":faction_no", slot_faction_prison_guard_troop, "trp_knight_9_2"),
+          (faction_set_slot, ":faction_no", slot_faction_castle_guard_troop, "trp_knight_9_2"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_a, "pt_kingdom_9_reinforcements_a"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_b, "pt_kingdom_9_reinforcements_b"),
+          (faction_set_slot, ":faction_no", slot_faction_reinforcements_c, "pt_kingdom_9_reinforcements_c"),
         (try_end),
       (try_end),
 	]),

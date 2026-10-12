@@ -36,6 +36,9 @@ factions = [
   ("culture_4",  "Asakura", 0, 0.9, [], []),
   ("culture_5",  "Ouchi", 0, 0.9, [], []),
   ("culture_6",  "Yamana", 0, 0.9, [], []),
+  ("culture_7",  "Hosokawa", 0, 0.9, [], []),
+  ("culture_8",  "Hatakeyama_Soshu", 0, 0.9, [], []),
+  ("culture_9",  "Amago", 0, 0.9, [], []),
 
 #  ("swadian_caravans","Swadian Caravans", 0, 0.5,[("outlaws",-0.8), ("dark_knights",-0.2)], []),
 #  ("vaegir_caravans","Vaegir Caravans", 0, 0.5,[("outlaws",-0.8), ("dark_knights",-0.2)], []),
@@ -56,6 +59,8 @@ factions = [
 ##  ("kingdom_5_rebels",  "Rhodok rebels",  0, 0.9, [("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02),("mountain_bandits", -0.05),("forest_bandits", -0.05)], [], 0xCC2211),
 
   ("kingdom_7",  "Hosokawa Clan",  0, 0.9, [("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02),("mountain_bandits", -0.05),("forest_bandits", -0.05)], [], 0x2A52BE),
+  ("kingdom_8",  "Hatakeyama Soshu Clan",  0, 0.9, [("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02),("mountain_bandits", -0.05),("forest_bandits", -0.05)], [], 0x333333),
+  ("kingdom_9",  "Amago Clan",  0, 0.9, [("outlaws",-0.05),("peasant_rebels", -0.1),("deserters", -0.02),("mountain_bandits", -0.05),("forest_bandits", -0.05)], [], 0x1E3A5F),
 
   ("kingdoms_end","{!}kingdoms_end", 0, 0,[], []),
 
