@@ -693,16 +693,16 @@ troop_equipment_overrides = {
     "trp_vaegir_veteran": ["itm_gk_fukuro_yari_2", "itm_gk_tachi_2", "itm_onr_haramaki_dou_c", "itm_samurai_armor1c", "itm_onr_kasa_jikoro_kabuto", "itm_onr_shino_suneate"],
 
     # === K7 细川·幕府（京兆家）兵种树装备（2026-10-13 锁定）===
-    # T1 细川领民兵 (Lv4)：藤紫额带/素头，粗麻布素袄，竹枪/胁差
-    "trp_hosokawa_ashigaru_recruit": ["itm_toudai", "itm_onr_coarse_kosode_a", "itm_onr_coarse_kosode_b", "itm_onr_waraji_a", "itm_onr_waraji_b", "itm_take_yari1", "itm_xxwakizashi"],
-    # T2 细川阵轻卒 (Lv9)：紫绀阵笠，腹当/小袖，素枪/打刀
-    "trp_hosokawa_ashigaru": ["itm_gk_jingasa_1", "itm_gk_jingasa_2", "itm_onr_kosode_a", "itm_onr_kosode_b", "itm_onr_waraji_b", "itm_onr_kyahan", "itm_su_yari1", "itm_wushidao"],
+    # T1 细川领民兵 (Lv4)：藤紫额带，紫色粗小袖B单件，竹枪/胁差
+    "trp_hosokawa_ashigaru_recruit": ["itm_toudai", "itm_onr_coarse_kosode_b", "itm_onr_waraji_a", "itm_onr_waraji_b", "itm_take_yari1", "itm_xxwakizashi"],
+    # T2 细川阵轻卒 (Lv9)：棕色阵笠单件，紫色小袖E单件，素枪/打刀
+    "trp_hosokawa_ashigaru": ["itm_gk_jingasa_2", "itm_onr_kosode_e", "itm_onr_waraji_b", "itm_onr_kyahan", "itm_su_yari1", "itm_wushidao"],
     # T3 细川足轻枪卒 (Lv14)：锥形阵笠，叠胴/小袖，标准枪3.5m
     "trp_hosokawa_yari_ashigaru": ["itm_gk_jingasa_3", "itm_onr_kosode_c", "itm_onr_kyahan", "itm_onr_shino_suneate", "itm_suqiang", "itm_wushidao"],
     # T3 细川足轻弓手 (Lv14)：草笠/阵笠，轻便腹卷，和弓/竹矢
     "trp_hosokawa_yumi_ashigaru": ["itm_gk_sugegasa_1", "itm_gk_jingasa_2", "itm_onr_kosode_d", "itm_onr_waraji_b", "itm_onr_kyahan", "itm_gk_yumi_1", "itm_gk_arrows_1", "itm_wushidao"],
-    # T3 细川乘马侍 (Lv19)：乌帽子，haramaki腹卷，和式战马，骑枪/太刀
-    "trp_hosokawa_samurai_retainer": ["itm_onr_samurai_eboshi", "itm_onr_haramaki_dou_a", "itm_onr_kyahan", "itm_onr_shino_suneate", "itm_su_yari2", "itm_taidao", "itm_onr_samurai_horse"],
+    # T3 细川乘马侍 (Lv19)：乌帽子，haramaki腹卷，骑枪/太刀（马镂空，待导入）
+    "trp_hosokawa_samurai_retainer": ["itm_onr_samurai_eboshi", "itm_onr_haramaki_dou_a", "itm_onr_kyahan", "itm_onr_shino_suneate", "itm_su_yari2", "itm_taidao"],
     # T4 细川近卫弓手 (Lv19)：半首乌帽子，直垂布衣（弱点线轻装），战和弓/柳叶矢
     "trp_hosokawa_yumi_samurai": ["itm_onr_happuri_eboshi", "itm_onr_hitatare", "itm_onr_shino_suneate", "itm_gk_yumi_2", "itm_gk_arrows_2", "itm_taidao"],
     # T4 细川内众骑兵 (Lv24)：阵笠付兜，大铠，精美战马，骑枪/精制太刀
