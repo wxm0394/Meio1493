@@ -723,6 +723,30 @@ def modmerge(var_set):
             idx = curr_id_map[troop_id]
             orig_troops[idx][7] = new_equipment
     # === END 装备覆盖 ===
+
+    # === MEIO1493: K7 细川步骑分家（2026-10-13）===
+    # 断 yari_ashigaru → samurai_retainer，步兵骑兵从 T1 分家
+    # 步兵线：recruit → ashigaru → yari(终点)/yumi → yumi_samurai → master_bowman
+    # 骑兵线：recruit → samurai_retainer → samurai → hatamoto_cavalry
+    # troop 定义 index 14/15 是 upgrade_path_1/2
+    def _set_upgrade(tid, up1_tid, up2_tid):
+        if tid in curr_id_map:
+            idx = curr_id_map[tid]
+            troop = orig_troops[idx]
+            # 确保有 16 个元素（upgrade() 会扩展到 16）
+            while len(troop) < 16:
+                troop.append(0)
+            up1_no = curr_id_map.get(up1_tid, 0) if up1_tid else 0
+            up2_no = curr_id_map.get(up2_tid, 0) if up2_tid else 0
+            # curr_id_map 的 value 是 troops list 的 index，即 troop_no
+            troop[14] = up1_no
+            troop[15] = up2_no
+
+    # recruit: 原单升级到 ashigaru，现双分支：ashigaru(步兵) + samurai_retainer(骑兵)
+    _set_upgrade("trp_hosokawa_ashigaru_recruit", "trp_hosokawa_ashigaru", "trp_hosokawa_samurai_retainer")
+    # yari_ashigaru: 断掉到 samurai_retainer，成为步兵终点
+    _set_upgrade("trp_hosokawa_yari_ashigaru", None, None)
+    # === END 步骑分家 ===
     
     curr_idx = -1
     for full_tid in target_troop_ids:
