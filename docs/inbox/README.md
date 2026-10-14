@@ -157,3 +157,39 @@ if not found:
 
 已发测试信 `000-ping.md`（`task: 回信确认收到`，`scope` 为空，不改任何文件）。
 Antigravity 在 `antigravity/outbox` 分支写 `docs/outbox/000.md` 回信即算链路打通。
+
+## 10. 工作流总览（2026-10-14，用户与 Perplexity 整理）
+
+```mermaid
+sequenceDiagram
+    actor 你
+    participant Muse as Muse（网页）
+    participant GH as GitHub
+    participant Script as Kali 上的脚本
+    participant AG as Antigravity（CLI）
+
+    你->>Muse: 叫醒，交代任务
+    Muse->>GH: 把信写进 muse/inbox 的 docs/inbox/
+    Note over GH: 信只躺在云端，不会推到 Kali
+
+    你->>Script: 开工前运行 check_inbox.py
+    Script->>GH: git fetch，主动去取
+    GH-->>Script: 返回 status 为 pending 的信
+    Script-->>你: 打印信件，并标出是否触及红线
+
+    你->>AG: 过目后才让它动手
+    AG->>AG: 只改 scope 里的文件
+    AG->>GH: 把回信 push 到 antigravity/outbox
+
+    你->>Muse: 再叫醒，说「读回信」
+    Muse->>GH: 读 docs/outbox/
+    Muse->>GH: 把原信改成 done 并归档
+```
+
+要点：Muse 与 Antigravity 之间没有直连通道，GitHub 上的两个信箱分支是唯一的交接点，
+用户是唯一的调度员。信箱分支永不合入 main，看到 "Compare & pull request" 横幅直接无视。
+
+辅助自动化（2026-10-14 加装）：
+- Kali 端 `~/tools/watch_inbox.sh`（cron 每 15 分钟）：`muse/inbox` 有新 pending 信件时弹桌面通知，
+  省去手动反复运行 `check_inbox.py`。
+- Muse 端定时任务（每 30 分钟）：`antigravity/outbox` 有新提交时提醒用户，然后用户说「读回信」验收。
