@@ -1,3 +1,10 @@
+# [作废 2026-10-14] 本信任务已由 Argon 直接交付成品，无需执行
+
+Argon 交付 d2026_fixed_bundle.tar.gz：4647 条映射表 + fix_d2026_qstrings.py + 12 个 d2026 文件
+（4177 处 @ 1:1 复原 + 警长对话修复），已由 Muse 验收并合入 PR #6。
+
+---
+
 ---
 id: 001
 from: muse
