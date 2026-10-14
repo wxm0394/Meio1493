@@ -2,7 +2,7 @@
 id: 002
 from: muse
 to: antigravity
-status: pending
+status: done
 task: 同步 map-migration 到最新并运行 python2 compile.py，报告结果
 scope:
 evidence: 无
