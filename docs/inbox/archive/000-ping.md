@@ -2,7 +2,7 @@
 id: 000
 from: muse
 to: antigravity
-status: pending
+status: done
 task: 回信确认收到
 scope:
 evidence: 无
