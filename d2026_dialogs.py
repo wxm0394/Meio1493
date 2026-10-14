@@ -17,7 +17,7 @@ dialogs = [
     ]],
   [party_tpl|pt_manhunters, "manhunter_talk_buy_prisoners", [
       (assign, reg1, "$temp"),
-      (str_store_string, 1, "@DEBUG_(GPU):_Label_'{s31}'_stored_in_slot_{reg32},_value_{reg31}."),
+      (str_store_string, 1, "@{reg1}"),
     ], "They're worth {s1} denars. You want them?", "manhunter_talk_buy_prisoners_2", [
     ]],
   [plyr|party_tpl|pt_manhunters, "manhunter_talk_buy_prisoners_2", [
@@ -31,6 +31,9 @@ dialogs = [
     ]],
   [plyr|party_tpl|pt_manhunters, "manhunter_talk_buy_prisoners_2", [
     ], "On second thought, no thanks.", "manhunter_talk_b", [
+    ]],
+  [plyr|anyone, "dplmc_constable_talk", [
+    ], "I have some prisoners -- can you sell them for me?", "dplmc_constable_prisoner_sell_all", [
     ]],
   [plyr|anyone, "dplmc_constable_talk", [
     ], "Sell all prisoners held in this dungeon.", "dplmc_constable_garrison_prisoner_sell_all", [
@@ -96,7 +99,7 @@ dialogs = [
   [plyr|anyone, "dplmc_constable_garrison_prisoner_recruit_all_confirm", [
     ], "Yes, recruit them.", "dplmc_constable_pretalk", [
       (call_script, "script_dplmc_recruit_all_prisoners_to_garrison", "$current_town", 1),
-      (display_message, "@{!}{reg2}"),
+      (display_message, "@{reg0}_prisoners_added_to_the_garrison."),
     ]],
   [plyr|anyone, "dplmc_constable_garrison_prisoner_recruit_all_confirm", [
     ], "No, keep them as prisoners.", "dplmc_constable_pretalk", [
