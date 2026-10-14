@@ -15,7 +15,7 @@ imodbits_horse_basic = imodbit_swaybacked|imodbit_lame|imodbit_spirited|imodbit_
 
 incoming_items = [
  ["brown_samurai","Brown Samurai Armor",[("brown_samurai",0)],itp_type_body_armor|itp_covers_legs,0,1259,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
- ["brown_samurai_boot","Brown Samurai Boots",[("brown_samurai_boot",0)],itp_type_foot_armor,0,465,weight(1.2)|leg_armor(22),imodbits_none],
+ ["brown_samurai_boot","Brown Samurai Boots",[("brown_samurai_boot",0)],itp_type_foot_armor|itp_attach_armature,0,465,weight(1.2)|leg_armor(22),imodbits_none],
  ["brown_samuraihongjiankui","Brown Samurai Helmet",[("brown_samuraihongjiankui",0)],itp_type_head_armor,0,174,weight(2)|head_armor(45),imodbits_none],
  ["brown_samuraiheiyuankuia","Brown Samurai Helmet",[("brown_samuraiheiyuankuia",0)],itp_type_head_armor,0,174,weight(2)|head_armor(45),imodbits_none],
  ["brown_samuraiheikui","Brown Samurai Helmet",[("brown_samuraiheikui",0)],itp_type_head_armor,0,174,weight(2)|head_armor(45),imodbits_none],
@@ -272,11 +272,11 @@ incoming_items = [
  ["1katana_scabbard_2","1Katana Scabbard",[("1katana_scabbard",0)],itp_type_one_handed_wpn|itp_primary,itc_longsword,900,weight(1.8)|spd_rtng(95)|weapon_length(95)|swing_damage(28,cut)|thrust_damage(22,pierce),imodbits_sword],
  ["1wakizashi_scabbard_2","1Wakizashi Scabbard",[("1wakizashi_scabbard",0)],itp_type_one_handed_wpn|itp_primary,itc_longsword,900,weight(1.8)|spd_rtng(95)|weapon_length(95)|swing_damage(28,cut)|thrust_damage(22,pierce),imodbits_sword],
  ["samurai_helmet_red1","Samurai Helmet Red1",[("samurai_helmet_red1",0)],itp_type_head_armor,0,800,weight(2)|head_armor(45),imodbits_none],
- ["samurai_boots_o","Samurai Boots O",[("samurai_boots_o",0)],itp_type_foot_armor,0,400,weight(1.2)|leg_armor(22),imodbits_none],
+ ["samurai_boots_o","Samurai Boots O",[("samurai_boots_o",0)],itp_type_foot_armor|itp_attach_armature,0,400,weight(1.2)|leg_armor(22),imodbits_none],
  ["samurai_armor_o","Samurai Armor O",[("samurai_armor_o",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["ronin_armor1","Ronin Armor1",[("ronin_armor1",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["ronin_armor1_1","Ronin Armor1.1",[("ronin_armor1.1",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
- ["ronin_shoes1","Ronin Shoes1",[("ronin_shoes1",0)],itp_type_foot_armor,0,400,weight(1.2)|leg_armor(22),imodbits_none],
+ ["ronin_shoes1","Ronin Shoes1",[("ronin_shoes1",0)],itp_type_foot_armor|itp_attach_armature,0,400,weight(1.2)|leg_armor(22),imodbits_none],
  ["liuwen_bobyandhand","Liuwen Bobyandhand",[("liuwen_bobyandhand",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["liuwen_boby","Liuwen Boby",[("liuwen_boby",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["zhentian0kui","Zhentian0Kui",[("zhentian0kui",0)],itp_type_head_armor,0,800,weight(2)|head_armor(45),imodbits_none],
