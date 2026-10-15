@@ -1,0 +1,74 @@
+# 坏前缀物品清单（物品ID | 显示名 | mesh列表）
+qcopy_yidazzkuijia | "Qcopy Yidazzkuijia" | Qcopy_yidazzkuijia
+qcopy_yidazzkuijia_1 | "Qcopy Yidazzkuijia.1" | Qcopy_yidazzkuijia.1
+qcopy_yidazzkuijia_2 | "Qcopy Yidazzkuijia.2" | Qcopy_yidazzkuijia.2
+qcopy_yidazzkuijia_3 | "Qcopy Yidazzkuijia" | Qcopy_yidazzkuijia
+sbbaijiakui | "Sbbaijiakui" | sbbaijiakui
+sbbbaijiakui | "Sbbbaijiakui" | sbbbaijiakui
+sbbbaijiakui_1 | "Sbbbaijiakui.1" | sbbbaijiakui.1
+sbbbaijiakui_2 | "Sbbbaijiakui.2" | sbbbaijiakui.2
+sbheimiankui | "Sbheimiankui" | sbheimiankui
+sbheimiankui_1 | "Sbheimiankui.1" | sbheimiankui.1
+sbheimiankui_2 | "Sbheimiankui.2" | sbheimiankui.2
+sbheimiankui_3 | "Sbheimiankui.3" | sbheimiankui.3
+sbheiyuankuiahei | "Sbheiyuankuiahei" | sbheiyuankuiahei
+sbheiyuankuiahei_1 | "Sbheiyuankuiahei.1" | sbheiyuankuiahei.1
+sbheiyuankuiahei_8 | "Sbheiyuankuiahei.8" | sbheiyuankuiahei.8
+sbheiyuankuiahong | "Sbheiyuankuiahong" | sbheiyuankuiahong
+sbheiyuankuiahong_1 | "Sbheiyuankuiahong.1" | sbheiyuankuiahong.1
+sbjiankuihei | "Sbjiankuihei" | sbjiankuihei
+sbjiankuihei_1 | "Sbjiankuihei.1" | sbjiankuihei.1
+sbjiankuihei_2 | "Sbjiankuihei.2" | sbjiankuihei.2
+sbjiankuiheisb | "Sbjiankuiheisb" | sbjiankuiheisb
+sbjiankuiheisb_1 | "Sbjiankuiheisb.1" | sbjiankuiheisb.1
+sbjiankuiheisb_2 | "Sbjiankuiheisb.2" | sbjiankuiheisb.2
+sbjiankuihong | "Sbjiankuihong" | sbjiankuihong
+sbjiankuihong_1 | "Sbjiankuihong.1" | sbjiankuihong.1
+sbjiankuihong_2 | "Sbjiankuihong.2" | sbjiankuihong.2
+sbmiankuihong | "Sbmiankuihong" | sbmiankuihong
+sbmiankuihong_1 | "Sbmiankuihong.1" | sbmiankuihong.1
+sbmiankuihong_8 | "Sbmiankuihong.8" | sbmiankuihong.8
+sbsamurai_armorgg | "Sbsamurai Armorgg" | sbsamurai_armorgg
+sbsamurai_armorgg_1 | "Sbsamurai Armorgg.1" | sbsamurai_armorgg.1
+sbsamurai_armorgg_2 | "Sbsamurai Armorgg.2" | sbsamurai_armorgg.2
+sbshoumiankuihei | "Sbshoumiankuihei" | sbshoumiankuihei
+sbshoumiankuihei_1 | "Sbshoumiankuihei.1" | sbshoumiankuihei.1
+sbshoumiankuihong | "Sbshoumiankuihong" | sbshoumiankuihong
+sbshoumiankuihong_1 | "Sbshoumiankuihong.1" | sbshoumiankuihong.1
+sbshoumiankuihong_2 | "Sbshoumiankuihong.2" | sbshoumiankuihong.2
+xxkatana | "Xxkatana" | xxkatana
+xxkatana_scabbard | "Xxkatana Scabbard" | xxkatana_scabbard
+xxno_dachi | "Xxno Dachi" | xxno_dachi
+xxno_dachi_scabbard | "Xxno Dachi Scabbard" | xxno_dachi_scabbard
+xxwakizashi | "Xxwakizashi" | xxwakizashi
+xxwakizashi_scabbard | "Xxwakizashi Scabbard" | xxwakizashi_scabbard
+xxxbkatana | "Xxxbkatana" | xxxbkatana
+xxxbkatana_scabbard | "Xxxbkatana Scabbard" | xxxbkatana_scabbard
+xxxbno_dachi | "Xxxbno Dachi" | xxxbno_dachi
+xxxbno_dachi_scabbard | "Xxxbno Dachi Scabbard" | xxxbno_dachi_scabbard
+xxxbwakizashi | "Xxxbwakizashi" | xxxbwakizashi
+xxxbwakizashi_scabbard | "Xxxbwakizashi Scabbard" | xxxbwakizashi_scabbard
+xxxhwkatana | "Xxxhwkatana" | xxxhwkatana
+xxxhwkatana_scabbard | "Xxxhwkatana Scabbard" | xxxhwkatana_scabbard
+xxxhwno_dachi | "Xxxhwno Dachi" | xxxhwno_dachi
+xxxhwno_dachi_scabbard | "Xxxhwno Dachi Scabbard" | xxxhwno_dachi_scabbard
+xxxhwwakizashi | "Xxxhwwakizashi" | xxxhwwakizashi
+xxxhwwakizashi_scabbard | "Xxxhwwakizashi Scabbard" | xxxhwwakizashi_scabbard
+xxxkatana | "Xxxkatana" | xxxkatana
+xxxkatana_scabbard | "Xxxkatana Scabbard" | xxxkatana_scabbard
+xxxlakatana | "Xxxlakatana" | xxxlakatana
+xxxlakatana_scabbard | "Xxxlakatana Scabbard" | xxxlakatana_scabbard
+xxxlano_dachi | "Xxxlano Dachi" | xxxlano_dachi
+xxxlano_dachi_scabbard | "Xxxlano Dachi Scabbard" | xxxlano_dachi_scabbard
+xxxlawakizashi | "Xxxlawakizashi" | xxxlawakizashi
+xxxlawakizashi_scabbard | "Xxxlawakizashi Scabbard" | xxxlawakizashi_scabbard
+xxxlkatana | "Xxxlkatana" | xxxlkatana
+xxxlkatana_scabbard | "Xxxlkatana Scabbard" | xxxlkatana_scabbard
+xxxlno_dachi | "Xxxlno Dachi" | xxxlno_dachi
+xxxlno_dachi_scabbard | "Xxxlno Dachi Scabbard" | xxxlno_dachi_scabbard
+xxxlwakizashi | "Xxxlwakizashi" | xxxlwakizashi
+xxxlwakizashi_scabbard | "Xxxlwakizashi Scabbard" | xxxlwakizashi_scabbard
+xxxno_dachi | "Xxxno Dachi" | xxxno_dachi
+xxxno_dachi_scabbard | "Xxxno Dachi Scabbard" | xxxno_dachi_scabbard
+xxxwakizashi | "Xxxwakizashi" | xxxwakizashi
+xxxwakizashi_scabbard | "Xxxwakizashi Scabbard" | xxxwakizashi_scabbard
