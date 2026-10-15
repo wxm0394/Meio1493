@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_common import *
 from header_operations import *
 from module_constants import *
