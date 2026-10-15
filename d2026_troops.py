@@ -589,11 +589,11 @@ new_troops = {
   "trp_kingdom_9_lady_1": ["kingdom_9_lady_1", "待实装", "待实装", tf_hero|tf_female, 0, 0, "fac_kingdom_9", [], def_attrib|level(1), wp(0), 0, 0, 0],
   # === MEIO1493: K8 畠山总州家 / K9 尼子家 基础兵种树（2026-10-15 占位，无配装，后续细化）===
   "trp_hatakeyama_recruit": ["hatakeyama_recruit", "Hatakeyama Recruit", "Hatakeyama Recruits", tf_guarantee_armor, 0, 0, "fac_kingdom_8", [], def_attrib|level(4), wp(40), 0, japanese_man_face_1, japanese_man_face_2],
-  "trp_hatakeyama_ashigaru": ["hatakeyama_ashigaru", "Hatakeyama Ashigaru", "Hatakeyama Ashigaru", tf_guarantee_armor|tf_guarantee_boots, 0, 0, "fac_kingdom_8", [], str_8|agi_7|int_4|cha_4|level(9), wp(60), 0, japanese_man_face_1, japanese_man_face_2],
-  "trp_hatakeyama_samurai": ["hatakeyama_samurai", "Hatakeyama Samurai", "Hatakeyama Samurai", tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, 0, 0, "fac_kingdom_8", [], str_14|agi_12|int_5|cha_5|level(19), wp(105), 0, japanese_man_face_samurai_1, japanese_man_face_samurai_2],
+  "trp_hatakeyama_ashigaru": ["hatakeyama_ashigaru", "Hatakeyama Ashigaru", "Hatakeyama Ashigaru", tf_guarantee_armor|tf_guarantee_boots, 0, 0, "fac_kingdom_8", [], def_attrib|level(9), wp(60), 0, japanese_man_face_1, japanese_man_face_2],
+  "trp_hatakeyama_samurai": ["hatakeyama_samurai", "Hatakeyama Samurai", "Hatakeyama Samurai", tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, 0, 0, "fac_kingdom_8", [], def_attrib|level(19), wp(105), 0, japanese_man_face_samurai_1, japanese_man_face_samurai_2],
   "trp_amago_recruit": ["amago_recruit", "Amago Recruit", "Amago Recruits", tf_guarantee_armor, 0, 0, "fac_kingdom_9", [], def_attrib|level(4), wp(40), 0, japanese_man_face_1, japanese_man_face_2],
-  "trp_amago_ashigaru": ["amago_ashigaru", "Amago Ashigaru", "Amago Ashigaru", tf_guarantee_armor|tf_guarantee_boots, 0, 0, "fac_kingdom_9", [], str_8|agi_7|int_4|cha_4|level(9), wp(60), 0, japanese_man_face_1, japanese_man_face_2],
-  "trp_amago_samurai": ["amago_samurai", "Amago Samurai", "Amago Samurai", tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, 0, 0, "fac_kingdom_9", [], str_14|agi_12|int_5|cha_5|level(19), wp(105), 0, japanese_man_face_samurai_1, japanese_man_face_samurai_2],
+  "trp_amago_ashigaru": ["amago_ashigaru", "Amago Ashigaru", "Amago Ashigaru", tf_guarantee_armor|tf_guarantee_boots, 0, 0, "fac_kingdom_9", [], def_attrib|level(9), wp(60), 0, japanese_man_face_1, japanese_man_face_2],
+  "trp_amago_samurai": ["amago_samurai", "Amago Samurai", "Amago Samurai", tf_guarantee_armor|tf_guarantee_boots|tf_guarantee_helmet, 0, 0, "fac_kingdom_9", [], def_attrib|level(19), wp(105), 0, japanese_man_face_samurai_1, japanese_man_face_samurai_2],
   # === END K8/K9 占位兵种 ===
 }
 
