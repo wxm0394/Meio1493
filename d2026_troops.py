@@ -2,7 +2,7 @@
 from header_common import *
 from header_troops import *
 from header_skills import *
-from module_troops import wp, def_attrib, level, japanese_man_face_1, japanese_man_face_2, japanese_man_face_samurai_1, japanese_man_face_samurai_2
+from module_troops import wp, def_attrib, level, knows_common, japanese_man_face_1, japanese_man_face_2, japanese_man_face_samurai_1, japanese_man_face_samurai_2
 
 new_troops = {
   "trp_town_23_seneschal":   ["town_23_seneschal", "Town_Seneschal", "{!}Town_1_Seneschal", 4112, 0, 0, "fac_neutral", ["itm_coarse_tunic", "itm_leather_boots"], def_attrib|level(2), wp(20), 0, 0, 0],
