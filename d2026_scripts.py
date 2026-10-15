@@ -20560,6 +20560,136 @@ _K89_TIER_OVERRIDE_OPS = [
 ]
 # === END K8/K9 tier 覆盖 ===
 
+# === MEIO1493: K8/K9 城镇与村庄分封、绑定与归属设置（2026-10-15，不碰红线 module_scripts.py）===
+# 绝不调用 script_give_center_to_lord，采用纯槽位直写，避免非法 banner 引发 Invalid Map Icon ID 崩溃
+_K89_FIEF_ASSIGNMENT_OPS = [
+    # 1. 势力旗帜与君主旗帜防御性修复
+    (faction_set_slot, "fac_kingdom_8", slot_faction_banner, "mesh_banner_kingdom_c"),
+    (faction_set_slot, "fac_kingdom_9", slot_faction_banner, "mesh_banner_kingdom_d"),
+    (assign, ":k8_banner", "mesh_banner_kingdom_c"),
+    (val_sub, ":k8_banner", banner_meshes_begin),
+    (val_add, ":k8_banner", banner_scene_props_begin),
+    (troop_set_slot, "trp_kingdom_8_lord", slot_troop_banner_scene_prop, ":k8_banner"),
+    (assign, ":k9_banner", "mesh_banner_kingdom_d"),
+    (val_sub, ":k9_banner", banner_meshes_begin),
+    (val_add, ":k9_banner", banner_scene_props_begin),
+    (troop_set_slot, "trp_kingdom_9_lord", slot_troop_banner_scene_prop, ":k9_banner"),
+
+    # 2. 势力君主确认
+    (faction_set_slot, "fac_kingdom_8", slot_faction_leader, "trp_kingdom_8_lord"),
+    (faction_set_slot, "fac_kingdom_9", slot_faction_leader, "trp_kingdom_9_lord"),
+
+    # 3. 君主与家臣、僭称者归属设置 (slot_troop_home)
+    (troop_set_slot, "trp_kingdom_8_lord", slot_troop_home, "p_town_26"),
+    (troop_set_slot, "trp_kingdom_9_lord", slot_troop_home, "p_town_27"),
+    (troop_set_slot, "trp_kingdom_7_pretender", slot_troop_home, "p_town_6"),
+    (troop_set_slot, "trp_kingdom_8_pretender", slot_troop_home, "p_town_26"),
+    (troop_set_slot, "trp_kingdom_9_pretender", slot_troop_home, "p_town_27"),
+
+    # 4. 城镇槽位直写分封
+    # p_town_26 -> Hatakeyama Hisanobu (K8)
+    (party_set_faction, "p_town_26", "fac_kingdom_8"),
+    (party_set_slot, "p_town_26", slot_town_lord, "trp_kingdom_8_lord"),
+    (party_set_slot, "p_town_26", slot_center_original_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_town_26", slot_center_ex_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_town_26", slot_center_culture, "fac_culture_8"),
+    (party_set_slot, "p_town_26", dplmc_slot_center_ex_lord, "trp_kingdom_8_lord"),
+    (party_set_slot, "p_town_26", dplmc_slot_center_original_lord, "trp_kingdom_8_lord"),
+
+    # p_town_27 -> Amago Tsunehisa (K9)
+    (party_set_faction, "p_town_27", "fac_kingdom_9"),
+    (party_set_slot, "p_town_27", slot_town_lord, "trp_kingdom_9_lord"),
+    (party_set_slot, "p_town_27", slot_center_original_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_town_27", slot_center_ex_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_town_27", slot_center_culture, "fac_culture_9"),
+    (party_set_slot, "p_town_27", dplmc_slot_center_ex_lord, "trp_kingdom_9_lord"),
+    (party_set_slot, "p_town_27", dplmc_slot_center_original_lord, "trp_kingdom_9_lord"),
+
+    # p_town_28 -> Sakai (Neutral)
+    (party_set_faction, "p_town_28", "fac_neutral"),
+    (party_set_slot, "p_town_28", slot_town_lord, stl_unassigned),
+    (party_set_slot, "p_town_28", slot_center_original_faction, "fac_neutral"),
+    (party_set_slot, "p_town_28", slot_center_ex_faction, "fac_neutral"),
+    (party_set_slot, "p_town_28", slot_center_culture, "fac_culture_7"),
+    (party_set_slot, "p_town_28", dplmc_slot_center_ex_lord, stl_unassigned),
+    (party_set_slot, "p_town_28", dplmc_slot_center_original_lord, stl_unassigned),
+
+    # 5. K8 家臣村庄分封与绑定 (bound to p_town_26)
+    # trp_knight_8_1 -> p_village_8
+    (party_set_faction, "p_village_8", "fac_kingdom_8"),
+    (party_set_slot, "p_village_8", slot_town_lord, "trp_knight_8_1"),
+    (party_set_slot, "p_village_8", slot_village_bound_center, "p_town_26"),
+    (party_set_slot, "p_village_8", slot_village_market_town, "p_town_26"),
+    (party_set_slot, "p_village_8", slot_center_original_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_8", slot_center_ex_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_8", slot_center_culture, "fac_culture_8"),
+    (party_set_slot, "p_village_8", dplmc_slot_center_ex_lord, "trp_knight_8_1"),
+    (party_set_slot, "p_village_8", dplmc_slot_center_original_lord, "trp_knight_8_1"),
+    (troop_set_slot, "trp_knight_8_1", slot_troop_home, "p_village_8"),
+
+    # trp_knight_8_2 -> p_village_9
+    (party_set_faction, "p_village_9", "fac_kingdom_8"),
+    (party_set_slot, "p_village_9", slot_town_lord, "trp_knight_8_2"),
+    (party_set_slot, "p_village_9", slot_village_bound_center, "p_town_26"),
+    (party_set_slot, "p_village_9", slot_village_market_town, "p_town_26"),
+    (party_set_slot, "p_village_9", slot_center_original_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_9", slot_center_ex_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_9", slot_center_culture, "fac_culture_8"),
+    (party_set_slot, "p_village_9", dplmc_slot_center_ex_lord, "trp_knight_8_2"),
+    (party_set_slot, "p_village_9", dplmc_slot_center_original_lord, "trp_knight_8_2"),
+    (troop_set_slot, "trp_knight_8_2", slot_troop_home, "p_village_9"),
+
+    # trp_knight_8_3 -> p_village_10
+    (party_set_faction, "p_village_10", "fac_kingdom_8"),
+    (party_set_slot, "p_village_10", slot_town_lord, "trp_knight_8_3"),
+    (party_set_slot, "p_village_10", slot_village_bound_center, "p_town_26"),
+    (party_set_slot, "p_village_10", slot_village_market_town, "p_town_26"),
+    (party_set_slot, "p_village_10", slot_center_original_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_10", slot_center_ex_faction, "fac_kingdom_8"),
+    (party_set_slot, "p_village_10", slot_center_culture, "fac_culture_8"),
+    (party_set_slot, "p_village_10", dplmc_slot_center_ex_lord, "trp_knight_8_3"),
+    (party_set_slot, "p_village_10", dplmc_slot_center_original_lord, "trp_knight_8_3"),
+    (troop_set_slot, "trp_knight_8_3", slot_troop_home, "p_village_10"),
+
+    # 6. K9 家臣村庄分封与绑定 (bound to p_town_27)
+    # trp_knight_9_1 -> p_village_108
+    (party_set_faction, "p_village_108", "fac_kingdom_9"),
+    (party_set_slot, "p_village_108", slot_town_lord, "trp_knight_9_1"),
+    (party_set_slot, "p_village_108", slot_village_bound_center, "p_town_27"),
+    (party_set_slot, "p_village_108", slot_village_market_town, "p_town_27"),
+    (party_set_slot, "p_village_108", slot_center_original_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_108", slot_center_ex_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_108", slot_center_culture, "fac_culture_9"),
+    (party_set_slot, "p_village_108", dplmc_slot_center_ex_lord, "trp_knight_9_1"),
+    (party_set_slot, "p_village_108", dplmc_slot_center_original_lord, "trp_knight_9_1"),
+    (troop_set_slot, "trp_knight_9_1", slot_troop_home, "p_village_108"),
+
+    # trp_knight_9_2 -> p_village_109
+    (party_set_faction, "p_village_109", "fac_kingdom_9"),
+    (party_set_slot, "p_village_109", slot_town_lord, "trp_knight_9_2"),
+    (party_set_slot, "p_village_109", slot_village_bound_center, "p_town_27"),
+    (party_set_slot, "p_village_109", slot_village_market_town, "p_town_27"),
+    (party_set_slot, "p_village_109", slot_center_original_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_109", slot_center_ex_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_109", slot_center_culture, "fac_culture_9"),
+    (party_set_slot, "p_village_109", dplmc_slot_center_ex_lord, "trp_knight_9_2"),
+    (party_set_slot, "p_village_109", dplmc_slot_center_original_lord, "trp_knight_9_2"),
+    (troop_set_slot, "trp_knight_9_2", slot_troop_home, "p_village_109"),
+
+    # trp_knight_9_3 -> p_village_110
+    (party_set_faction, "p_village_110", "fac_kingdom_9"),
+    (party_set_slot, "p_village_110", slot_town_lord, "trp_knight_9_3"),
+    (party_set_slot, "p_village_110", slot_village_bound_center, "p_town_27"),
+    (party_set_slot, "p_village_110", slot_village_market_town, "p_town_27"),
+    (party_set_slot, "p_village_110", slot_center_original_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_110", slot_center_ex_faction, "fac_kingdom_9"),
+    (party_set_slot, "p_village_110", slot_center_culture, "fac_culture_9"),
+    (party_set_slot, "p_village_110", dplmc_slot_center_ex_lord, "trp_knight_9_3"),
+    (party_set_slot, "p_village_110", dplmc_slot_center_original_lord, "trp_knight_9_3"),
+    (troop_set_slot, "trp_knight_9_3", slot_troop_home, "p_village_110"),
+]
+# === END K8/K9 城镇与村庄分封、绑定与归属设置 ===
+
 def modmerge(var_set):
     scripts_list = var_set["scripts"]
     scripts_dict = {s[0]: s for s in scripts_list}
@@ -20574,4 +20704,10 @@ def modmerge(var_set):
                 scripts_dict[_sname][1].extend(_K89_TIER_OVERRIDE_OPS)
             except Exception:
                 pass
+    # K8/K9 分封与绑定覆盖：追加到 game_start 末尾
+    if "game_start" in scripts_dict:
+        try:
+            scripts_dict["game_start"][1].extend(_K89_FIEF_ASSIGNMENT_OPS)
+        except Exception:
+            pass
     var_set["scripts"][:] = [scripts_dict[name] for name in target_scripts_order if name in scripts_dict]
