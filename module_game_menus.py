@@ -12565,8 +12565,20 @@ TOTAL:  {reg5}"),
 
 			#dedal begin
 			(party_get_slot, ":center_faction", "$current_town", slot_center_original_faction), #dckplmc - tavern patrons same culture as town
+			(try_begin),
+				(le, ":center_faction", 0),
+				(store_faction_of_party, ":center_faction", "$current_town"),
+			(try_end),
 			(faction_get_slot, ":center_culture", ":center_faction", slot_faction_culture),
+			(try_begin),
+				(le, ":center_culture", 0),
+				(assign, ":center_culture", "fac_culture_1"),
+			(try_end),
 			(faction_get_slot, ":walker_troop_id", ":center_culture", slot_faction_town_walker_male_troop),
+			(try_begin),
+				(le, ":walker_troop_id", 0),
+				(assign, ":walker_troop_id", "trp_town_walker_1"),
+			(try_end),
 			(try_for_range,":entry",32,41),
 						(store_random_in_range,":rand",0,2), #dckplmc - randomly male or female
 						(store_add, ":town_walker", ":rand", ":walker_troop_id"),
@@ -12902,8 +12914,20 @@ TOTAL:  {reg5}"),
 
         #dedal begin
         (party_get_slot, ":center_faction", "$current_town", slot_center_original_faction), #dckplmc - tavern patrons same culture as town
+        (try_begin),
+            (le, ":center_faction", 0),
+            (store_faction_of_party, ":center_faction", "$current_town"),
+        (try_end),
         (faction_get_slot, ":center_culture", ":center_faction", slot_faction_culture),
+        (try_begin),
+            (le, ":center_culture", 0),
+            (assign, ":center_culture", "fac_culture_1"),
+        (try_end),
         (faction_get_slot, ":walker_troop_id", ":center_culture", slot_faction_town_walker_male_troop),
+        (try_begin),
+            (le, ":walker_troop_id", 0),
+            (assign, ":walker_troop_id", "trp_town_walker_1"),
+        (try_end),
         (try_for_range,":entry",1,11),
             (neq, ":entry", 9),
             (store_random_in_range,":dna",0,1000),
@@ -22822,7 +22846,15 @@ goods, and books will never be sold. ^^You can change some settings here freely.
 		(assign, ":workgirl", "$f_temp_var"),
 
 		(party_get_slot, ":center_faction", "$current_town", slot_center_original_faction),
+		(try_begin),
+			(le, ":center_faction", 0),
+			(store_faction_of_party, ":center_faction", "$current_town"),
+		(try_end),
 		(faction_get_slot, ":center_culture", ":center_faction", slot_faction_culture),
+		(try_begin),
+			(le, ":center_culture", 0),
+			(assign, ":center_culture", "fac_culture_1"),
+		(try_end),
 		(assign, ":customer1", 0),
 		(assign, ":dna1", 0),
 		(assign, ":customer2", 0),
@@ -22830,6 +22862,10 @@ goods, and books will never be sold. ^^You can change some settings here freely.
 
 		(try_for_range,":entry",0,2), #generate 2 townspeople
 			(faction_get_slot, ":town_walker", ":center_culture", slot_faction_town_walker_male_troop),
+			(try_begin),
+				(le, ":town_walker", 0),
+				(assign, ":town_walker", "trp_town_walker_1"),
+			(try_end),
 			(store_random_in_range,":rand",0,9), #dckplmc - randomly male or female
 			(try_begin),
 				(eq, ":rand", 1),

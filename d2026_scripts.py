@@ -20690,6 +20690,48 @@ _K89_FIEF_ASSIGNMENT_OPS = [
 ]
 # === END K8/K9 城镇与村庄分封、绑定与归属设置 ===
 
+# === MEIO1493: 修复无行人与克隆人问题、重刷全图行人槽位、修正内陆港口绑定（2026-10-15）===
+_CULTURE_WALKER_SLOT_OPS = [
+    # 1. 修复 fac_neutral 的文化槽位（设为 Ashikaga 文化 fac_culture_2）
+    (faction_set_slot, "fac_neutral", slot_faction_culture, "fac_culture_2"),
+
+    # 2. 遍历全阵营文化，若未初始化行人/密探槽位（fac_culture_7/8/9等），全部补齐兜底
+    (try_for_range, ":culture", cultures_begin, cultures_end),
+      (faction_get_slot, ":cur_walker", ":culture", slot_faction_town_walker_male_troop),
+      (try_begin),
+        (le, ":cur_walker", 0),
+        (faction_set_slot, ":culture", slot_faction_town_walker_male_troop, "trp_town_walker_1"),
+        (faction_set_slot, ":culture", slot_faction_town_walker_female_troop, "trp_town_walker_2"),
+        (faction_set_slot, ":culture", slot_faction_village_walker_male_troop, "trp_village_walker_1"),
+        (faction_set_slot, ":culture", slot_faction_village_walker_female_troop, "trp_village_walker_2"),
+        (faction_set_slot, ":culture", slot_faction_town_spy_male_troop, "trp_spy_walker_1"),
+        (faction_set_slot, ":culture", slot_faction_town_spy_female_troop, "trp_spy_walker_2"),
+      (try_end),
+    (try_end),
+]
+
+_NPC_WALKER_REFRESH_AND_PORT_OPS = [
+    # 3. 重新刷新全图所有城镇与村庄的行人槽位（解决开局被赋0导致的大街无行人和酒馆克隆人）
+    (try_for_range, ":center_no", centers_begin, centers_end),
+      (this_or_next|party_slot_eq, ":center_no", slot_party_type, spt_town),
+                   (party_slot_eq, ":center_no", slot_party_type, spt_village),
+      (try_for_range, ":walker_no", 0, num_town_walkers),
+        (call_script, "script_center_set_walker_to_type", ":center_no", ":walker_no", walkert_default),
+      (try_end),
+    (try_end),
+
+    # 4. 港口槽位重映射与内陆港剥离
+    # 京都御所 p_town_6 为内陆城镇，解除假港绑定
+    (party_set_slot, "p_town_6", slot_town_port, 0),
+    # 松仓城 p_town_13 为内陆要塞，解除港口绑定
+    (party_set_slot, "p_town_13", slot_town_port, 0),
+    (party_set_slot, "p_port_13", slot_port_town, 0),
+    # 堺港 p_town_28 为真正沿海繁华贸易港，绑定至大阪湾/浪速水面港口 p_port_6
+    (party_set_slot, "p_town_28", slot_town_port, "p_port_6"),
+    (party_set_slot, "p_port_6", slot_port_town, "p_town_28"),
+]
+# === END MEIO1493 行人与港口初始化 ===
+
 def modmerge(var_set):
     scripts_list = var_set["scripts"]
     scripts_dict = {s[0]: s for s in scripts_list}
@@ -20704,10 +20746,23 @@ def modmerge(var_set):
                 scripts_dict[_sname][1].extend(_K89_TIER_OVERRIDE_OPS)
             except Exception:
                 pass
+    # 文化行人槽初始化：挂入 initialize_faction_troop_types 与 game_start
+    for _sname in ("initialize_faction_troop_types", "game_start"):
+        if _sname in scripts_dict:
+            try:
+                scripts_dict[_sname][1].extend(_CULTURE_WALKER_SLOT_OPS)
+            except Exception:
+                pass
     # K8/K9 分封与绑定覆盖：追加到 game_start 末尾
     if "game_start" in scripts_dict:
         try:
             scripts_dict["game_start"][1].extend(_K89_FIEF_ASSIGNMENT_OPS)
+        except Exception:
+            pass
+    # 全图行人槽位刷新与港口重映射：追加到 game_start 末尾（在分封之后执行）
+    if "game_start" in scripts_dict:
+        try:
+            scripts_dict["game_start"][1].extend(_NPC_WALKER_REFRESH_AND_PORT_OPS)
         except Exception:
             pass
     var_set["scripts"][:] = [scripts_dict[name] for name in target_scripts_order if name in scripts_dict]

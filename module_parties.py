@@ -342,14 +342,14 @@ parties = [
   ("reserved_3"                  ,"{!}corsair_sp",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-156, -7.3),[(trp_looter,15,0)]),
   ("reserved_4"                  ,"{!}foreign_merchant_sp",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-177, 7),[(trp_looter,15,0)]),
   ("reserved_5"                  ,"{!}last_spawn_point",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
-  #ports
-  ("port_1"                  ,"Ichijodani",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-15.98, 84.02),[(trp_looter,15,0)]), 
-  ("port_2"                  ,"Tsuruga",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-54.26, 81.83),[(trp_looter,15,0)]), 
-  ("port_6"                  ,"Kyoto_Gosho",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-97.3, 30),[(trp_looter,15,0)]),
-  ("port_12"                  ,"Kanegasaki",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-0.31,105.56),[(trp_looter,15,0)]), 
-  ("port_13"                  ,"Matsukura",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(64.4, 119.4),[(trp_looter,15,0)]),
-  ("port_15"                  ,"Shimonoseki",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-136.91, -50.84),[(trp_looter,15,0)]), 
-  ("port_19"                  ,"Konosumiyama",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(6.7, -108),[(trp_looter,15,0)]),
+  #ports (migrated to true water face positions to prevent dry land sailing)
+  ("port_1"                  ,"Ichijodani",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(8.16, 85.72),[(trp_looter,15,0)]), 
+  ("port_2"                  ,"Tsuruga",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-5.33, 50.55),[(trp_looter,15,0)]), 
+  ("port_6"                  ,"Kyoto_Gosho",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-71.55, -11.08),[(trp_looter,15,0)]),
+  ("port_12"                  ,"Kanegasaki",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(12.90, 99.93),[(trp_looter,15,0)]), 
+  ("port_13"                  ,"Matsukura",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(63.63, 120.13),[(trp_looter,15,0)]),
+  ("port_15"                  ,"Shimonoseki",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-155.03, -67.87),[(trp_looter,15,0)]), 
+  ("port_19"                  ,"Konosumiyama",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(-9.26, -117.11),[(trp_looter,15,0)]),
   
   ("ports_end"                  ,"{!}last_port",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
 
