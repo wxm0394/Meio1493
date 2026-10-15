@@ -1295,116 +1295,116 @@ items = [
   ["chest_b", "Random", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
  #ca1
   #0
-  ["ca1_skin_0", "No cover", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
+  ["ca1_skin_0", "No cover", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
   ["ca1_assassin_skin", "assassin_skin", [("assassin_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#*
   ["ca1_leather_skin", "leather_skin", [("leather_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #1
-  ["ca1_bra_0", "No chest piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
+  ["ca1_bra_0", "No chest piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
   ["ca1_sonja_bra", "sonja_bra", [("sonja_bra",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_loin_top", "loin_top", [("loin_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_chest", "risty_chest", [("risty_chest",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #2
-  ["ca1_panty_0", "No panty", [("invalid_item",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
+  ["ca1_panty_0", "No panty", [("chest_b",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
   ["ca1_morag_thong", "morag_thong", [("morag_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca1_angela_panty", "angela_panty", [("angela_panty",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_chain_thong", "chain_thong", [("chain_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_thong", "risty_thong", [("risty_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #3
-  ["ca1_belt_0", "No belt piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
+  ["ca1_belt_0", "No belt piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
   ["ca1_assassin_belt", "assassin_belt", [("assassin_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca1_sonja_belt", "sonja_belt", [("sonja_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_angela_assguard", "angela_assguard", [("angela_assguard",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_belt", "risty_belt", [("risty_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #4
-  ["ca1_ass_0", "No bottom piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
+  ["ca1_ass_0", "No bottom piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
   ["ca1_assassin_cover", "assassin_cover", [("assassin_cover",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca1_sonja_bottom", "sonja_bottom", [("sonja_bottom",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_loin_skirt", "loin_skirt", [("loin_skirt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #5
-  ["ca1_knee_0", "No knee piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
+  ["ca1_knee_0", "No knee piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
   ["ca1_assassin_bootleg", "assassin_bootleg", [("assassin_bootleg",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_sonja_legstrap", "sonja_legstrap", [("sonja_legstrap",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_scale_armor_knee", "scale_armor_knee", [("scale_armor_knee",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #6
-  ["ca1_pdn_l_0", "No left pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
+  ["ca1_pdn_l_0", "No left pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
   ["ca1_plate_armor_pauldron_l", "plate_armor_pauldron_l", [("plate_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_scale_armor_pauldron_l", "scale_armor_pauldron_l", [("scale_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_assassin_pauldron_l", "assassin_pauldron_l", [("assassin_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_sonja_armband_l", "sonja_armband_l", [("sonja_armband_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_rerebrace_l", "risty_rerebrace_l", [("risty_rerebrace_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #7
-  ["ca1_pdn_r_0", "No right pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#7
+  ["ca1_pdn_r_0", "No right pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#7
   ["ca1_plate_armor_pauldron_r", "plate_armor_pauldron_r", [("plate_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_scale_armor_pauldron_r", "scale_armor_pauldron_r", [("scale_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_assassin_pauldron_r", "assassin_pauldron_r", [("assassin_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_sonja_armband_r", "sonja_armband_r", [("sonja_armband_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_rerebrace_r", "risty_rerebrace_r", [("risty_rerebrace_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #8
-  ["ca1_elb_l_0", "No left elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
+  ["ca1_elb_l_0", "No left elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
   ["ca1_plate_armor_elbow_l", "plate_armor_elbow_l", [("plate_armor_elbow_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_assassin_sleeve_l", "assassin_sleeve_l", [("assassin_sleeve_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #9
-  ["ca1_elb_r_0", "No right elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
+  ["ca1_elb_r_0", "No right elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
   ["ca1_plate_armor_elbow_r", "plate_armor_elbow_r", [("plate_armor_elbow_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_assassin_sleeve_r", "assassin_sleeve_r", [("assassin_sleeve_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #10
-  ["ca1_brc_l_0", "No left bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
+  ["ca1_brc_l_0", "No left bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
   ["ca1_plate_bracer_l", "plate_bracer_l", [("plate_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_sonja_glove_l", "sonja_glove_l", [("sonja_glove_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_bracer_l", "risty_bracer_l", [("risty_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #11
-  ["ca1_brc_r_0", "No right bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["ca1_brc_r_0", "No right bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["ca1_plate_bracer_r", "plate_bracer_r", [("plate_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_sonja_glove_r", "sonja_glove_r", [("sonja_glove_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca1_risty_bracer_r", "risty_bracer_r", [("risty_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #12
-  ["ca1_neck_0", "No neck piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
+  ["ca1_neck_0", "No neck piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
   ["ca1_sonja_jewel", "sonja_jewel", [("sonja_jewel",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #13
-  ["ca1_cape_0", "No cape", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
+  ["ca1_cape_0", "No cape", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
   ["ca1_angela_band", "angela_band", [("angela_band",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
 
  #ca2
   #0
-  ["ca2_skin_0", "No cover", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
+  ["ca2_skin_0", "No cover", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
   ["ca2_assassin_skin", "assassin_skin", [("assassin_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#*
   ["ca2_chainmail_skin", "chainmail_skin", [("chainmail_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_leather_skin", "leather_skin", [("leather_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #1
-  ["ca2_bra_0", "No chest piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
+  ["ca2_bra_0", "No chest piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
   ["ca2_scale_armor_top", "scale_armor_top", [("scale_armor_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_sonja_bra", "sonja_bra", [("sonja_bra",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_chest", "angela_chest", [("angela_chest",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_loin_top", "loin_top", [("loin_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_chest", "risty_chest", [("risty_chest",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #2
-  ["ca2_panty_0", "No panty", [("invalid_item",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
+  ["ca2_panty_0", "No panty", [("chest_b",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
   ["ca2_morag_thong", "morag_thong", [("morag_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca2_angela_panty", "angela_panty", [("angela_panty",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_chain_thong", "chain_thong", [("chain_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_thong", "risty_thong", [("risty_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #3
-  ["ca2_belt_0", "No belt piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
+  ["ca2_belt_0", "No belt piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
   ["ca2_assassin_belt", "assassin_belt", [("assassin_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca2_sonja_belt", "sonja_belt", [("sonja_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_assguard", "angela_assguard", [("angela_assguard",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_belt", "risty_belt", [("risty_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #4
-  ["ca2_ass_0", "No bottom piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
+  ["ca2_ass_0", "No bottom piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
   ["ca2_assassin_cover", "assassin_cover", [("assassin_cover",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca2_angela_cover", "angela_cover", [("angela_cover",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca2_scale_armor_skirt", "scale_armor_skirt", [("scale_armor_skirt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_sonja_bottom", "sonja_bottom", [("sonja_bottom",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_loin_skirt", "loin_skirt", [("loin_skirt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #5
-  ["ca2_knee_0", "No knee piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
+  ["ca2_knee_0", "No knee piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
   ["ca2_angela_knees", "angela_knees", [("angela_knees",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_plated_bootleg", "assassin_plated_bootleg", [("assassin_plated_bootleg",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_bootleg", "assassin_bootleg", [("assassin_bootleg",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_sonja_legstrap", "sonja_legstrap", [("sonja_legstrap",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_scale_armor_knee", "scale_armor_knee", [("scale_armor_knee",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #6
-  ["ca2_pdn_l_0", "No left pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
+  ["ca2_pdn_l_0", "No left pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
   ["ca2_plate_armor_pauldron_l", "plate_armor_pauldron_l", [("plate_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_scale_armor_pauldron_l", "scale_armor_pauldron_l", [("scale_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_shoulder_l", "assassin_shoulder_l", [("assassin_shoulder_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1414,7 +1414,7 @@ items = [
   ["ca2_sonja_armband_l", "sonja_armband_l", [("sonja_armband_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_rerebrace_l", "risty_rerebrace_l", [("risty_rerebrace_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #7
-  ["ca2_pdn_r_0", "No left pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
+  ["ca2_pdn_r_0", "No left pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
   ["ca2_plate_armor_pauldron_r", "plate_armor_pauldron_r", [("plate_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_scale_armor_pauldron_r", "scale_armor_pauldron_r", [("scale_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_shoulder_r", "assassin_shoulder_r", [("assassin_shoulder_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1424,42 +1424,42 @@ items = [
   ["ca2_sonja_armband_r", "sonja_armband_r", [("sonja_armband_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_rerebrace_r", "risty_rerebrace_r", [("risty_rerebrace_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #8
-  ["ca2_elb_l_0", "No left elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
+  ["ca2_elb_l_0", "No left elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
   ["ca2_plate_armor_elbow_l", "plate_armor_elbow_l", [("plate_armor_elbow_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_sleeve_l", "assassin_sleeve_l", [("assassin_sleeve_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_elbow_l", "angela_elbow_l", [("angela_elbow_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #9
-  ["ca2_elb_r_0", "No right elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
+  ["ca2_elb_r_0", "No right elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
   ["ca2_plate_armor_elbow_r", "plate_armor_elbow_r", [("plate_armor_elbow_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_assassin_sleeve_r", "assassin_sleeve_r", [("assassin_sleeve_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_elbow_r", "angela_elbow_r", [("angela_elbow_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #10
-  ["ca2_brc_l_0", "No left bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
+  ["ca2_brc_l_0", "No left bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
   ["ca2_plate_bracer_l", "plate_bracer_l", [("plate_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_sonja_glove_l", "sonja_glove_l", [("sonja_glove_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_bracer_l", "angela_bracer_l", [("angela_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_bracer_l", "risty_bracer_l", [("risty_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #11
-  ["ca2_brc_r_0", "No right bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["ca2_brc_r_0", "No right bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["ca2_plate_bracer_r", "plate_bracer_r", [("plate_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_sonja_glove_r", "sonja_glove_r", [("sonja_glove_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_angela_bracer_r", "angela_bracer_r", [("angela_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca2_risty_bracer_r", "risty_bracer_r", [("risty_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #12
-  ["ca2_neck_0", "No neck piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
+  ["ca2_neck_0", "No neck piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
   ["ca2_sonja_jewel", "sonja_jewel", [("sonja_jewel",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #13
-  ["ca2_cape_0", "No cape", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
+  ["ca2_cape_0", "No cape", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
   ["ca2_angela_band", "angela_band", [("angela_band",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
 
  #ca3
   #0
-  ["ca3_skin_0", "No cover", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
+  ["ca3_skin_0", "No cover", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#0
   ["ca3_assassin_skin", "assassin_skin", [("assassin_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#*
   ["ca3_chainmail_skin", "chainmail_skin", [("chainmail_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_leather_skin", "leather_skin", [("leather_skin",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #1
-  ["ca3_bra_0", "No chest piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
+  ["ca3_bra_0", "No chest piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#1
   ["ca3_plate_armor_top", "plate_armor_top", [("plate_armor_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_scale_armor_top", "scale_armor_top", [("scale_armor_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_chest", "angela_chest", [("angela_chest",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1467,26 +1467,26 @@ items = [
   ["ca3_loin_top", "loin_top", [("loin_top",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_chest", "risty_chest", [("risty_chest",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #2
-  ["ca3_panty_0", "No panty", [("invalid_item",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
+  ["ca3_panty_0", "No panty", [("chest_b",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#2
   ["ca3_morag_thong", "morag_thong", [("morag_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca3_angela_panty", "angela_panty", [("angela_panty",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_chain_thong", "chain_thong", [("chain_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_thong", "risty_thong", [("risty_thong",0)], itp_type_body_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #3
-  ["ca3_belt_0", "No belt piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
+  ["ca3_belt_0", "No belt piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#3
   ["ca3_assassin_belt", "assassin_belt", [("assassin_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca3_angela_assguard", "angela_assguard", [("angela_assguard",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_sonja_belt", "sonja_belt", [("sonja_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_belt", "risty_belt", [("risty_belt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #4
-  ["ca3_ass_0", "No bottom piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
+  ["ca3_ass_0", "No bottom piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#4
   ["ca3_assassin_cover", "assassin_cover", [("assassin_cover",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca3_angela_cover", "angela_cover", [("angela_cover",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none], #*
   ["ca3_scale_armor_skirt", "scale_armor_skirt", [("scale_armor_skirt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_sonja_bottom", "sonja_bottom", [("sonja_bottom",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_loin_skirt", "loin_skirt", [("loin_skirt",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #5
-  ["ca3_knee_0", "No knee piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
+  ["ca3_knee_0", "No knee piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#5
   ["ca3_plate_armor_bootleg", "plate_armor_bootleg", [("plate_armor_bootleg",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_knees", "angela_knees", [("angela_knees",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_assassin_plated_bootleg", "assassin_plated_bootleg", [("assassin_plated_bootleg",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1494,7 +1494,7 @@ items = [
   ["ca3_sonja_legstrap", "sonja_legstrap", [("sonja_legstrap",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_scale_armor_knee", "scale_armor_knee", [("scale_armor_knee",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #6
-  ["ca3_pdn_l_0", "No left pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
+  ["ca3_pdn_l_0", "No left pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
   ["ca3_plate_armor_pauldron_l", "plate_armor_pauldron_l", [("plate_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_scale_armor_pauldron_l", "scale_armor_pauldron_l", [("scale_armor_pauldron_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_assassin_shoulder_l", "assassin_shoulder_l", [("assassin_shoulder_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1504,7 +1504,7 @@ items = [
   ["ca3_sonja_armband_l", "sonja_armband_l", [("sonja_armband_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_rerebrace_l", "risty_rerebrace_l", [("risty_rerebrace_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #7
-  ["ca3_pdn_r_0", "No left pauldron", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
+  ["ca3_pdn_r_0", "No left pauldron", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#6
   ["ca3_plate_armor_pauldron_r", "plate_armor_pauldron_r", [("plate_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_scale_armor_pauldron_r", "scale_armor_pauldron_r", [("scale_armor_pauldron_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_assassin_shoulder_r", "assassin_shoulder_r", [("assassin_shoulder_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
@@ -1514,49 +1514,49 @@ items = [
   ["ca3_sonja_armband_r", "sonja_armband_r", [("sonja_armband_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_rerebrace_r", "risty_rerebrace_r", [("risty_rerebrace_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #8
-  ["ca3_elb_l_0", "No left elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
+  ["ca3_elb_l_0", "No left elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#8
   ["ca3_plate_armor_elbow_l", "plate_armor_elbow_l", [("plate_armor_elbow_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_elbow_l", "angela_elbow_l", [("angela_elbow_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_assassin_sleeve_l", "assassin_sleeve_l", [("assassin_sleeve_l",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #9
-  ["ca3_elb_r_0", "No right elbow piece", [("invalid_item",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
+  ["ca3_elb_r_0", "No right elbow piece", [("chest_b",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],#9
   ["ca3_plate_armor_elbow_r", "plate_armor_elbow_r", [("plate_armor_elbow_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_elbow_r", "angela_elbow_r", [("angela_elbow_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_assassin_sleeve_r", "assassin_sleeve_r", [("assassin_sleeve_r",0)], itp_type_goods, 0, 96,weight(1)|abundance(50),imodbits_none],
   #10
-  ["ca3_brc_l_0", "No left bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
+  ["ca3_brc_l_0", "No left bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#10
   ["ca3_plate_bracer_l", "plate_bracer_l", [("plate_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_sonja_glove_l", "sonja_glove_l", [("sonja_glove_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_bracer_l", "angela_bracer_l", [("angela_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_bracer_l", "risty_bracer_l", [("risty_bracer_l",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #11
-  ["ca3_brc_r_0", "No right bracer", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["ca3_brc_r_0", "No right bracer", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["ca3_plate_bracer_r", "plate_bracer_r", [("plate_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_sonja_glove_r", "sonja_glove_r", [("sonja_glove_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_angela_bracer_r", "angela_bracer_r", [("angela_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["ca3_risty_bracer_r", "risty_bracer_r", [("risty_bracer_r",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #12
-  ["ca3_neck_0", "No neck piece", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
+  ["ca3_neck_0", "No neck piece", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#12
   ["ca3_sonja_jewel", "sonja_jewel", [("sonja_jewel",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #13
-  ["ca3_cape_0", "No cape", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
+  ["ca3_cape_0", "No cape", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#13
   ["ca3_angela_band", "angela_band", [("angela_band",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
 
  #plate helm
   #0
-  ["cph_dec_0", "No decoration", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["cph_dec_0", "No decoration", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["cph_plate_helm_wings", "plate_helm_wings", [("plate_helm_wings",0)], itp_type_head_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   ["cph_angela_helm_wings_up", "angela_helm_wings_up", [("angela_helm_wings_up",0)], itp_type_head_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
 
  #angela helm
   #0
-  ["cah_face_0", "No upward wings", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["cah_face_0", "No upward wings", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["cah_angela_helm_face", "angela_helm_face", [("angela_helm_face",0)], itp_type_head_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #1
-  ["cah_wings_up_0", "No upward wings", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["cah_wings_up_0", "No upward wings", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["cah_angela_helm_wings_up", "angela_helm_wings_up", [("angela_helm_wings_up",0)], itp_type_head_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
   #2
-  ["cah_wings_down_0", "No downward wings", [("invalid_item",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
+  ["cah_wings_down_0", "No downward wings", [("chest_b",0)], itp_type_foot_armor, 0, 96,weight(1)|abundance(50),imodbits_none],#11
   ["cah_angela_helm_wings_down", "angela_helm_wings_down", [("angela_helm_wings_down",0)], itp_type_head_armor, 0, 96,weight(1)|abundance(50),imodbits_none],
 
   #DtheHun GLOVES
@@ -1598,11 +1598,24 @@ items = [
  0 , weight(0)|abundance(0)|head_armor(0)|body_armor(0)|leg_armor(0)|difficulty(0) ,imodbits_none,
   [(ti_on_init_item,
     [
-		#(store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
+		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 	#ARMOR
 		(cur_item_add_mesh, "@custom_skin"), # for inventory skin color
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -1610,6 +1623,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ]
 ],
@@ -1617,6 +1635,15 @@ items = [
  0 , weight(0)|abundance(50)|head_armor(0)|body_armor(0)|leg_armor(0)|difficulty(0) ,imodbits_cloth,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -1635,6 +1662,10 @@ items = [
 			(cur_item_add_mesh, "@loin_panty"),
 		(try_end),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -1642,6 +1673,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ]
 ],
@@ -1649,6 +1685,15 @@ items = [
  0 , weight(0)|abundance(50)|head_armor(0)|body_armor(0)|leg_armor(0)|difficulty(0) ,imodbits_cloth,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -1665,6 +1710,10 @@ items = [
 			(cur_item_add_mesh, "@loin_top"),
 		(try_end),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -1672,6 +1721,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ]
 ],
@@ -1679,6 +1733,15 @@ items = [
  0 , weight(0)|abundance(100)|head_armor(0)|body_armor(0)|leg_armor(0)|difficulty(0) ,imodbits_cloth,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 	    (store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -1703,13 +1766,22 @@ items = [
 			(cur_item_add_mesh, "@loin_panty"),
 		(try_end),
 	#TATTOO
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
-	    (gt, ":color", 0),
+		(gt, ":color", 0),
 		(str_clear, s1),
 		(val_add, ":color", "str_ca_skin"),
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ]
 ],
@@ -1717,6 +1789,15 @@ items = [
 2500 , weight(25)|abundance(100)|head_armor(0)|body_armor(42)|leg_armor(12)|difficulty(6) ,imodbits_armor,
   [(ti_on_init_item,
 	[
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 	  (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
 	  #(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -1743,6 +1824,10 @@ items = [
 		(cur_item_add_mesh, "@scale_armor_pauldron_r"),
 		(cur_item_add_mesh, "@scale_armor_knee"),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -1750,6 +1835,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 ],
@@ -1757,6 +1847,15 @@ items = [
  1700 , weight(12)|abundance(100)|head_armor(0)|body_armor(36)|leg_armor(8)|difficulty(6) ,imodbits_armor,
   [(ti_on_init_item,
 	[
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -1786,6 +1885,10 @@ items = [
 		(cur_item_add_mesh, "@risty_bracer_l"),
 		(cur_item_add_mesh, "@risty_bracer_r"),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -1793,6 +1896,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 ],
@@ -1803,6 +1911,15 @@ items = [
 1000 , weight(14)|abundance(100)|head_armor(0)|body_armor(30)|leg_armor(10)|difficulty(0) ,imodbits_cloth,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 	  (cur_item_add_mesh, "@custom_skin"), # for inventory skin color
       (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
@@ -1845,7 +1962,7 @@ items = [
 	#SKIRT: assassin*, angela**, sonja, loin
 	  (try_begin),
 		(lt, ":hip_hits", 1),
-		(call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 4, 0,5, 1),
+		(call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 4, 0,4, 1),
 	  (try_end),
 	#KNEE: assassin, sonja, -scale
 	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 5, 0,3, 0),
@@ -1870,13 +1987,22 @@ items = [
 	#CAPE: -angela
 	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 13, 0,1, 0),
 	#TATTOO CHANGE
-	  (troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
-	  (gt, ":color", 0),
-      (str_clear, s1),
-      (val_add, ":color", "str_ca_skin"),
-      (str_store_string, s1, ":color"),
-	  #(cur_item_set_material, s1, 0),  #Base mesh
-	  (cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
+		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
+		(gt, ":color", 0),
+		(str_clear, s1),
+		(val_add, ":color", "str_ca_skin"),
+		(str_store_string, s1, ":color"),
+		#(cur_item_set_material, s1, 0),  #Base mesh
+		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
     ])
   ],[fac_undeads]
 ],
@@ -1885,6 +2011,15 @@ items = [
 3000, weight(18)|abundance(100)|head_armor(0)|body_armor(42)|leg_armor(12)|difficulty(6) ,imodbits_plate,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 	  (cur_item_add_mesh, "@custom_skin"), # for inventory skin color
       (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
@@ -1948,21 +2083,39 @@ items = [
 	#CAPE: -angela
 	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 13, 0,1, 0),
 	#TATTOO CHANGE
-	  (troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
-	  (gt, ":color", 0),
-      (str_clear, s1),
-      (val_add, ":color", "str_ca_skin"),
-      (str_store_string, s1, ":color"),
-	  #(cur_item_set_material, s1, 0),  #Base mesh
-	  (cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
+		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
+		(gt, ":color", 0),
+		(str_clear, s1),
+		(val_add, ":color", "str_ca_skin"),
+		(str_store_string, s1, ":color"),
+		#(cur_item_set_material, s1, 0),  #Base mesh
+		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
     ])
   ],[fac_undeads]
 ],
 
-["custom_armor3", "Heavy Custom Armor", [("custom_armor3",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs |itp_force_show_body ,0,
+["custom_armor3", "Heavy Custom Armor", [("custom_armor1",0)], itp_merchandise| itp_type_body_armor  |itp_covers_legs |itp_force_show_body ,0,
  9000 , weight(27)|abundance(100)|head_armor(0)|body_armor(55)|leg_armor(17)|difficulty(8) ,imodbits_plate,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 	  (cur_item_add_mesh, "@custom_skin"), # for inventory skin color
       (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
@@ -2026,13 +2179,22 @@ items = [
 	#CAPE: -angela
 	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 13, 0,1, 0),
 	#TATTOO CHANGE
-	  (troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
-	  (gt, ":color", 0),
-      (str_clear, s1),
-      (val_add, ":color", "str_ca_skin"),
-      (str_store_string, s1, ":color"),
-	  #(cur_item_set_material, s1, 0),  #Base mesh
-	  (cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
+		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
+		(gt, ":color", 0),
+		(str_clear, s1),
+		(val_add, ":color", "str_ca_skin"),
+		(str_store_string, s1, ":color"),
+		#(cur_item_set_material, s1, 0),  #Base mesh
+		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
     ])
   ],[fac_undeads]
 ],
@@ -2040,6 +2202,15 @@ items = [
 6900 , weight(27)|abundance(100)|head_armor(0)|body_armor(55)|leg_armor(17)|difficulty(8) ,imodbits_armor,
   [(ti_on_init_item,
 	[
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -2068,6 +2239,10 @@ items = [
 		(cur_item_add_mesh, "@plate_armor_pauldron_r"),
 		(cur_item_add_mesh, "@plate_armor_bootleg"),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -2075,6 +2250,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 ],
@@ -2082,6 +2262,15 @@ items = [
 3000 , weight(12)|abundance(100)|head_armor(0)|body_armor(40)|leg_armor(12)|difficulty(6) ,imodbits_armor,
   [(ti_on_init_item,
 	[
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -2114,6 +2303,10 @@ items = [
 		(cur_item_add_mesh, "@plate_bracer_l"),
 		(cur_item_add_mesh, "@plate_bracer_r"),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -2121,6 +2314,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 ],
@@ -2128,6 +2326,15 @@ items = [
 696 , weight(14)|abundance(100)|head_armor(0)|body_armor(30)|leg_armor(10)|difficulty(0) ,imodbits_armor,
   [(ti_on_init_item,
 	[
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
 		(store_trigger_param_1, ":agent_no"),
 		(store_trigger_param_2, ":troop_no"),
 		#(call_script, "script_set_calves", ":agent_no", ":troop_no"),
@@ -2156,6 +2363,10 @@ items = [
 		(cur_item_add_mesh, "@sonja_glove_l"),
 		(cur_item_add_mesh, "@sonja_glove_r"),
 	#TATTOO CHANGE
+	  (try_begin),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+		(ge, ":agent_no", 0),
 		(troop_get_slot, ":color", ":troop_no", slot_troop_tattoo),
 		(gt, ":color", 0),
 		(str_clear, s1),
@@ -2163,6 +2374,11 @@ items = [
 		(str_store_string, s1, ":color"),
 		#(cur_item_set_material, s1, 0),  #Base mesh
 		(cur_item_set_material, s1, 1),  #Body - Tatoo? - freez in invetory if no second mesh
+	  (try_end),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 ],
@@ -2186,6 +2402,15 @@ items = [
     [
       (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
 	#SET IT!
 	  (assign, ":item_script_no", "script_init_plate_helm_dthun"),
 	  (assign, reg1, slot_troop_helm_slots_begin),	#->	script_custom_item_prepare_component
@@ -2193,13 +2418,26 @@ items = [
 
 	  (assign, ":use_agent_slots", 0),		#0: use "troop_armor_slot"-s for inventory, first load in scene
 	#WINGS none, plate, angela
-	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 0, 0,3, 0),
+	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 0, 0,3, 0),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
     ])
   ],[fac_undeads]
 ],
 ["angela_helm", "Angelic diadem", [("angela_helm_band",0)], itp_merchandise| itp_type_head_armor| itp_doesnt_cover_hair ,0, 666, weight(1.5)|abundance(100)|head_armor(42)|body_armor(0)|leg_armor(0)|difficulty(0) ,imodbits_plate,
   [(ti_on_init_item,
     [
+      (store_trigger_param_1, ":agent_no"),
+      (store_trigger_param_2, ":troop_no"),
+      (assign, ":saved_reg0", reg0),
+      (assign, ":saved_reg1", reg1),
+      (assign, ":saved_reg2", reg2),
+      (try_begin),
+        (this_or_next|ge, ":agent_no", 0),
+        (ge, ":troop_no", 0),
+        (neq, ":troop_no", "trp_find_item_cheat"),
       (store_trigger_param_1, ":agent_no"),
       (store_trigger_param_2, ":troop_no"),
 	#SET IT!
@@ -2213,7 +2451,11 @@ items = [
 	#WINGS UP
 	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 1, 0,2, 0),
 	#WINGS UP
-	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 2, 0,2, 0),
+	  (call_script, "script_custom_item_prepare_component", ":agent_no", ":troop_no", ":use_agent_slots", ":item_script_no", 2, 0,2, 0),      (try_end),
+      (assign, reg0, ":saved_reg0"),
+      (assign, reg1, ":saved_reg1"),
+      (assign, reg2, ":saved_reg2"),
+
 	])
   ],[fac_undeads]
 	 # (cur_item_add_mesh, "@angela_helm_face"),

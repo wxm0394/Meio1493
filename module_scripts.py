@@ -77547,7 +77547,7 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (store_add, ":value", ":sub_comp", "itm_ca1_belt_0"),
     (else_try), #BUTT none, assassin*, angela?, sonja, loin
       (eq, ":sub_part", 4),
-      (is_between, ":sub_comp", 0, 5), #4 + none
+      (is_between, ":sub_comp", 0, 4), #3 + none
       (store_add, ":value", ":sub_comp", "itm_ca1_ass_0"),
     (else_try), #KNEE none, scale, sonja, assassin
       (eq, ":sub_part", 5),
@@ -77589,7 +77589,8 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (assign, "$g_custom_armor_param_count", 0),
     (try_end),
     (try_begin),
-      (neq, ":value", -1),
+      (gt, ":sub_comp", 0),
+      (gt, ":value", 0),
       (str_store_item_name, s1, ":value"), 	#<- item name (string)
     (try_end),
 	(assign, reg0, ":value"), 				#<- item_no
@@ -77672,7 +77673,8 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (assign, "$g_custom_armor_param_count", 0),
     (try_end),
     (try_begin),
-      (neq, ":value", -1),
+      (gt, ":sub_comp", 0),
+      (gt, ":value", 0),
       (str_store_item_name, s1, ":value"), 	#<- item name (string)
     (try_end),
 	(assign, reg0, ":value"), 				#<- item_no
@@ -77755,7 +77757,8 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (assign, "$g_custom_armor_param_count", 0),
     (try_end),
     (try_begin),
-      (neq, ":value", -1),
+      (gt, ":sub_comp", 0),
+      (gt, ":value", 0),
       (str_store_item_name, s1, ":value"), 	#<- item name (string)
     (try_end),
 	(assign, reg0, ":value"), 				#<- item_no
@@ -77786,7 +77789,8 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (assign, "$g_custom_armor_param_count", 0),
     (try_end),
     (try_begin),
-      (neq, ":value", -1),
+      (gt, ":sub_comp", 0),
+      (gt, ":value", 0),
       (str_store_item_name, s1, ":value"), 	#<- item name (string)
     (try_end),
 	(assign, reg0, ":value"), 				#<- item_no
@@ -77824,7 +77828,8 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
       (assign, "$g_custom_armor_param_count", 0),
     (try_end),
     (try_begin),
-      (neq, ":value", -1),
+      (gt, ":sub_comp", 0),
+      (gt, ":value", 0),
       (str_store_item_name, s1, ":value"), 	#<- item name (string)
     (try_end),
 	(assign, reg0, ":value"), 				#<- item_no
@@ -78015,8 +78020,11 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
 	[
 	   #set slots random for everyone
 		(try_for_range, ":npc", 0, "trp_coop_companion_equipment_ui_0"),
-			(try_for_range, ":slot_no", slot_troop_armor_slots_begin, slot_troop_helm_slots_end),
-				(troop_set_slot, ":npc", ":slot_no", -1), # random = -1
+			(try_begin),
+				(neq, ":npc", "trp_find_item_cheat"),
+				(try_for_range, ":slot_no", slot_troop_armor_slots_begin, slot_troop_helm_slots_end),
+					(troop_set_slot, ":npc", ":slot_no", -1), # random = -1
+				(try_end),
 			(try_end),
 		(try_end),
 
@@ -78110,58 +78118,66 @@ Born at {s43}^Contact in {s44} of the {s45}.^\
 	  (store_script_param, ":random_begin", 6),
 	  (store_script_param, ":random_end", 7),
 	  (store_script_param, ":special_part", 8),	#(has requirements) 0: nothing, 1: assa. cover, 2:symm. with prev, 3: angela cover
-	#GET
-	  (store_add, ":troop_item_slot_no", reg1 , ":mesh_num"),
-	  (store_add, ":agent_item_slot_no", reg2 , ":mesh_num"),	#<- only body
-
 	  (try_begin),
+		(this_or_next|ge, ":agent_no", 0),
+		(ge, ":troop_no", 0),
+		(neq, ":troop_no", "trp_find_item_cheat"),
+	#GET
+		(store_add, ":troop_item_slot_no", reg1 , ":mesh_num"),
+		(store_add, ":agent_item_slot_no", reg2 , ":mesh_num"),	#<- only body
+		(assign, ":value", 0),
+
 		(try_begin),
-			(eq, ":use_agent_slots", 0),
-			(troop_get_slot, ":value", ":troop_no", ":troop_item_slot_no"), # slot_troop_armor_slots_begin + :mesh_num (0-13)
-		(else_try),
-			(agent_get_slot, ":value", ":agent_no", ":agent_item_slot_no"), #
-		(try_end),
-      #RANDOMIZE
-		(eq, ":value", -1),
-		(try_begin),
-			(eq, "$g_dthehun_sync_random", 1),
-			(troop_get_slot, ":value", "trp_temp_array_a", ":troop_item_slot_no"), # get prev random for tableau mask be sync.
-		(else_try),
-			(store_random_in_range, ":value", ":random_begin", ":random_end"),
-			(try_begin), #special_part
-			  #ass cover
-				(eq, ":special_part", 1),
-				(try_begin),
-					(this_or_next|eq, ":value", 1),	# assassin
-								 (eq, ":value", 2),	# Angela
-					(try_begin),
-						(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 0, 1), 	#has assa skin
-						(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 2, 1), 	#has assa panty
-						(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 2, 2), 	#has Angela panty
-						(troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 3, 1), 				#has assa belt
-					(else_try),	#<- there is nothing to hanging on it
-						(store_random_in_range, ":value", 1, ":random_end"), #<- new shuffle
-						(eq, ":value", 1),
-						(assign, ":value", 0),
-					(try_end),
-				(try_end),
+			(try_begin),
+				(eq, ":use_agent_slots", 0),
+				(ge, ":troop_no", 0),
+				(troop_get_slot, ":value", ":troop_no", ":troop_item_slot_no"), # slot_troop_armor_slots_begin + :mesh_num (0-13)
 			(else_try),
-			  # symm. with previous component
-				(eq, ":special_part", 2),
-				(store_random_in_range, ":rand", 0, 6),	#(less than 16.66% could be asymmetric)
-				(ge, ":rand", 1),
-				(store_sub, ":prev_troop_item_slot_no", ":troop_item_slot_no", 1),
-				(troop_get_slot, ":prev_value", "trp_temp_array_a", ":prev_troop_item_slot_no"),
-				(assign, ":value", ":prev_value"),
+				(ge, ":agent_no", 0),
+				(agent_get_slot, ":value", ":agent_no", ":agent_item_slot_no"), #
+			(try_end),
+      #RANDOMIZE
+			(eq, ":value", -1),
+			(try_begin),
+				(eq, "$g_dthehun_sync_random", 1),
+				(troop_get_slot, ":value", "trp_temp_array_a", ":troop_item_slot_no"), # get prev random for tableau mask be sync.
+			(else_try),
+				(store_random_in_range, ":value", ":random_begin", ":random_end"),
+				(try_begin), #special_part
+				  #ass cover
+					(eq, ":special_part", 1),
+					(try_begin),
+						(this_or_next|eq, ":value", 1),	# assassin
+									 (eq, ":value", 2),	# Angela
+						(try_begin),
+							(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 0, 1), 	#has assa skin
+							(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 2, 1), 	#has assa panty
+							(this_or_next|troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 2, 2), 	#has Angela panty
+							(troop_slot_eq, "trp_temp_array_a", slot_troop_armor_slots_begin + 3, 1), 				#has assa belt
+						(else_try),	#<- there is nothing to hanging on it
+							(store_random_in_range, ":value", 1, ":random_end"), #<- new shuffle
+							(eq, ":value", 1),
+							(assign, ":value", 0),
+						(try_end),
+					(try_end),
+				(else_try),
+				  # symm. with previous component
+					(eq, ":special_part", 2),
+					(store_random_in_range, ":rand", 0, 6),	#(less than 16.66% could be asymmetric)
+					(ge, ":rand", 1),
+					(store_sub, ":prev_troop_item_slot_no", ":troop_item_slot_no", 1),
+					(troop_get_slot, ":prev_value", "trp_temp_array_a", ":prev_troop_item_slot_no"),
+					(assign, ":value", ":prev_value"),
+				(try_end),
 			(try_end),
 		(try_end),
-	  (try_end),
-	  (troop_set_slot, "trp_temp_array_a", ":troop_item_slot_no", ":value"), # remember randomization for tableau alpha
-	  (try_begin),
-		(neq, ":value", 0),
-		(call_script, ":item_script_no", ":agent_no", ":troop_no", ":mesh_num", ":value"),#
-		(neg|str_is_empty, s1),
-		(cur_item_add_mesh, s1),
+		(troop_set_slot, "trp_temp_array_a", ":troop_item_slot_no", ":value"), # remember randomization for tableau alpha
+		(try_begin),
+			(gt, ":value", 0),
+			(call_script, ":item_script_no", ":agent_no", ":troop_no", ":mesh_num", ":value"),#
+			(neg|str_is_empty, s1),
+			(cur_item_add_mesh, s1),
+		(try_end),
 	  (try_end),
 	]
   ),
