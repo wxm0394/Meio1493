@@ -4004,16 +4004,13 @@ TOTAL:  {reg5}"),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
-    ] + ([
       ("cheat_find_item_jump_meio",[], "【明应1493】直达新增日式装备范围",
        [
         (assign, "$cheat_find_item_range_begin", "itm_onr_o_yoroi_a"),
-        (val_div, "$cheat_find_item_range_begin", max_inventory_items),
-        (val_mul, "$cheat_find_item_range_begin", max_inventory_items),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
-    ] if ONR_DEBUG_MENUS else []) + [
+    ] + [
 
        ("cheat_find_item_choose_this",[], "{!}Choose from this range.",
        [
