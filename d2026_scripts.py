@@ -20560,6 +20560,20 @@ _K89_TIER_OVERRIDE_OPS = [
 ]
 # === END K8/K9 tier 覆盖 ===
 
+# === MEIO1493: K8/K9 分封占位符（2026-10-15，不碰红线 module_scripts.py）===
+# 当前 3 座测试城（town_26 / town_27 / town_28）slot_town_lord 都是 0
+# 用占位符常量 TOWN_K8 / TOWN_K9 调 script_give_center_to_lord 分给君主，等新地图定下来只要改常量值
+TOWN_K8 = "p_town_26"
+TOWN_K9 = "p_town_27"
+
+_K89_FIEF_ASSIGNMENT_OPS = [
+    (call_script, "script_give_center_to_lord", TOWN_K8, "trp_kingdom_8_lord", 0),
+    (troop_set_slot, "trp_kingdom_8_lord", slot_troop_home, TOWN_K8),
+    (call_script, "script_give_center_to_lord", TOWN_K9, "trp_kingdom_9_lord", 0),
+    (troop_set_slot, "trp_kingdom_9_lord", slot_troop_home, TOWN_K9),
+]
+# === END K8/K9 分封占位符 ===
+
 def modmerge(var_set):
     scripts_list = var_set["scripts"]
     scripts_dict = {s[0]: s for s in scripts_list}
@@ -20574,4 +20588,10 @@ def modmerge(var_set):
                 scripts_dict[_sname][1].extend(_K89_TIER_OVERRIDE_OPS)
             except Exception:
                 pass
+    # K8/K9 分封覆盖：追加到 game_start 末尾
+    if "game_start" in scripts_dict:
+        try:
+            scripts_dict["game_start"][1].extend(_K89_FIEF_ASSIGNMENT_OPS)
+        except Exception:
+            pass
     var_set["scripts"][:] = [scripts_dict[name] for name in target_scripts_order if name in scripts_dict]
