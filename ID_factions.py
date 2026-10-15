@@ -37,3 +37,4 @@ fac_undeads = 35
 fac_slavers = 36
 fac_peasant_rebels = 37
 fac_noble_refugees = 38
+fac_culture_player = 39
