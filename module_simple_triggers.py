@@ -7602,30 +7602,6 @@ simple_triggers = [
    ]),
 #-## TBS - Beer drinking end
 
-  # MEIO 1493: Ship Land Boundary Guard
-  # Checks all active parties carrying pf_is_ship every 0.5 game hours.
-  # If a ship enters non-water terrain (rt_water != 0), snap back to nearest water or valid port.
-  (0.5, [
-    (try_for_parties, ":ship_party"),
-      (party_is_active, ":ship_party"),
-      (neq, ":ship_party", "p_main_party"),
-      (party_has_flag, ":ship_party", pf_is_ship),
-      (party_get_current_terrain, ":cur_terrain", ":ship_party"),
-      (neq, ":cur_terrain", rt_water),
-      (party_get_position, pos1, ":ship_party"),
-      (map_get_water_position_around_position, pos2, pos1, 20),
-      (get_distance_between_positions_in_meters, ":water_dist", pos1, pos2),
-      (try_begin),
-        (lt, ":water_dist", 25),
-        (party_set_position, ":ship_party", pos2),
-      (else_try),
-        (store_random_in_range, ":safe_port", "p_port_1", "p_ports_end"),
-        (party_get_position, pos2, ":safe_port"),
-        (party_set_position, ":ship_party", pos2),
-      (try_end),
-    (try_end),
-  ]),
-
   ##diplomacy end
 ]# modmerger_start version=201 type=2
 try:
