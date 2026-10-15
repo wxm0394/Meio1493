@@ -2,38 +2,54 @@
 # -*- coding: utf-8 -*-
 """
 tools/fix_linux_faces_brf.py
-修复 Linux 原生客户端 (mb_warband_linux) OpenGL 下：
-1. 男性半张脸纯白高光过暴色块：将 Resource/*.brf 中的 faceshader / faceshader_high_specular
-   统一降级为原生无高光溢出的 faceshader_simple（保留肤色顶点染色，剥离切线法线高光溢出）。
-2. 女性半张脸/随年龄变黑块：将 Resource/meshes_face_gen2.brf 中 face_01 ~ face_09 材质的
-   Slot 2 (老年过渡贴图 face_01o) 替换为各自的年轻贴图 (face_01 ~ face_09)。
-
-用法：
-  python3 tools/fix_linux_faces_brf.py          # 执行修复（自动备份 *.brf.bak_linux_face）
-  python3 tools/fix_linux_faces_brf.py --revert # 还原备份
+消除男脸轻微泛光与女脸“歌舞伎式发白光”，同时保留男脸去白斑与女脸中轴线对称修复。
+1. 切换脸部材质为 agent_shader (原生支持 INPUT_TEX_GAMMA 伽马线性化，不走 vs_face 切线空间，不输出泛光 Alpha)
+2. 补齐 meshes_face_gen2.brf、early_load.brf、gk_gekokujo_faces.brf 等中脸部贴图缺失的 0x80 sRGB 伽马标志位 (0x00099080)
+3. 在保持 female_head_diaochan 中轴线法线 nx = 0 对称修复的同时，将头模顶点色由 0xFFFFFFFF 校准为自然暖肤色 0xFFE2DAD4
 """
 import os
 import sys
+import math
 import struct
 import shutil
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SOURCE_DIR = os.path.dirname(SCRIPT_DIR)
-RES_DIR = os.path.abspath(os.path.join(SOURCE_DIR, "..", "Resource"))
+MOD_DIR = os.path.abspath(os.path.join(SOURCE_DIR, ".."))
+RES_DIR = os.path.join(MOD_DIR, "Resource")
 
-TARGET_BRFS = [
-    "meshes_face_gen2.brf",
+PRIORITY_BRFS = [
+    "materials_face_gen.brf",
     "early_load.brf",
+    "meshes_face_gen2.brf",
     "gk_gekokujo_faces.brf",
     "gk_new_faces_n_things.brf",
     "woman.brf",
     "man.brf",
     "armours.brf",
+    "core_materials.brf",
+    "misc.brf",
 ]
+
+FACE_MAT_PREFIXES = (
+    "face_0",
+    "manface_",
+    "womanface_",
+    "gekokujo_manface_",
+    "gekokujo_womanface_",
+    "eastman_",
+    "woeastman_",
+    "womanfacenew",
+    "manfacenew",
+    "player_woman_face_",
+    "woman_face_",
+)
+
+FACE_TEX_PREFIXES = FACE_MAT_PREFIXES + ("female_b",)
 
 
 def _pack_str(s):
-    b = s.encode("ascii")
+    b = s.encode("latin1")
     return struct.pack("<I", len(b)) + b
 
 
@@ -43,137 +59,341 @@ def _read_str(buf, pos):
     slen, = struct.unpack_from("<I", buf, pos)
     if slen > 256 or pos + 4 + slen > len(buf):
         return None, pos
-    try:
-        s = bytes(buf[pos + 4 : pos + 4 + slen]).decode("ascii")
-    except UnicodeDecodeError:
-        return None, pos
-    return s, pos + 4 + slen
+    return bytes(buf[pos + 4 : pos + 4 + slen]).decode("latin1"), pos + 4 + slen
 
 
-def patch_brf_materials(brf_path):
-    with open(brf_path, "rb") as f:
+def _is_face_material(mat_name, shader_name):
+    ml = mat_name.lower()
+    sl = shader_name.lower()
+    return sl.startswith("faceshader") or ml == "female_b" or ml.startswith(FACE_MAT_PREFIXES)
+
+
+def _is_face_diffuse_texture(tex_name):
+    tl = tex_name.lower()
+    if "normal" in tl or "_nm" in tl or "_n." in tl or "_sp" in tl or "spec" in tl:
+        return False
+    return tl.startswith(FACE_TEX_PREFIXES)
+
+
+def _repair_diaochan_mesh(mname, flags, mat, gv, positions, rigs, morphs, verts, faces):
+    if mname == "female_head_diaochan" and any(p[0] < -0.001 for p in positions):
+        faces = [
+            (a, b, c)
+            for a, b, c in faces
+            if (positions[verts[a][0]][0] + positions[verts[b][0]][0] + positions[verts[c][0]][0]) / 3.0 >= -0.0005
+        ]
+
+    def compute_smooth_pos_normals(pos_list):
+        accum = [[0.0, 0.0, 0.0] for _ in range(len(pos_list))]
+        for a, b, c in faces:
+            ia, ib, ic = verts[a][0], verts[b][0], verts[c][0]
+            if ia == ib or ib == ic or ic == ia:
+                continue
+            pa, pb, pc = pos_list[ia], pos_list[ib], pos_list[ic]
+            ux, uz, uy = pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]
+            vx, vz, vy = pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]
+            fnx, fnz, fny = uz * vy - uy * vz, uy * vx - ux * vy, ux * vz - uz * vx
+            for idx in (ia, ib, ic):
+                accum[idx][0] += fnx
+                accum[idx][1] += fnz
+                accum[idx][2] += fny
+        res = []
+        for pidx, (nx, nz, ny) in enumerate(accum):
+            if abs(pos_list[pidx][0]) <= 0.005:
+                nx = 0.0
+            l = math.sqrt(nx * nx + nz * nz + ny * ny)
+            res.append((nx / l, nz / l, ny / l) if l > 1e-8 else (0.0, -0.9487, -0.3162))
+        return res
+
+    positions = [(0.0 if abs(px) <= 0.001 else px, pz, py) for px, pz, py in positions]
+    base_smooth = compute_smooth_pos_normals(positions)
+
+    repair_vis = set()
+    centerline_vis = set()
+    for vi, v in enumerate(verts):
+        pidx = v[0]
+        if abs(positions[pidx][0]) <= 0.005:
+            centerline_vis.add(vi)
+        gn = base_smooth[pidx]
+        dot = max(-1.0, min(1.0, v[2] * gn[0] + v[3] * gn[1] + v[4] * gn[2]))
+        if math.degrees(math.acos(dot)) > 20.0 or pidx == 0:
+            repair_vis.add(vi)
+
+    # 自然暖肤色顶点色 (0xFFE2DAD4: R=226, G=218, B=212)，压制苍白底图过曝
+    warm_col = struct.unpack("<i", struct.pack("<I", 0xFFE2DAD4))[0]
+
+    new_verts = []
+    for vi, v in enumerate(verts):
+        pidx, col, nx, nz, ny = v[0], v[1], v[2], v[3], v[4]
+        u, tv = v[-2], v[-1]
+        if vi in repair_vis:
+            nx, nz, ny = base_smooth[pidx]
+        if vi in centerline_vis:
+            nx = 0.0
+            l = math.sqrt(nz * nz + ny * ny)
+            nz, ny = (nz / l, ny / l) if l > 1e-8 else (0.0, 1.0)
+        new_verts.append((pidx, warm_col, nx, nz, ny, u, tv))
+
+    new_morphs = []
+    for mtime, mpos, mnorm in morphs:
+        mpos_fixed = [
+            (0.0 if (abs(positions[pidx][0]) <= 0.001 or abs(px) <= 0.001) else px, pz, py)
+            for pidx, (px, pz, py) in enumerate(mpos)
+        ]
+        msmooth = compute_smooth_pos_normals(mpos_fixed)
+        mnorm_fixed = []
+        for vi, (nx, nz, ny) in enumerate(mnorm):
+            pidx = new_verts[vi][0]
+            if vi in repair_vis and pidx < len(msmooth):
+                nx, nz, ny = msmooth[pidx]
+            if vi in centerline_vis or (pidx < len(mpos_fixed) and abs(mpos_fixed[pidx][0]) <= 0.005):
+                nx = 0.0
+                l = math.sqrt(nz * nz + ny * ny)
+                nz, ny = (nz / l, ny / l) if l > 1e-8 else (0.0, 1.0)
+            mnorm_fixed.append((nx, nz, ny))
+        new_morphs.append((mtime, mpos_fixed, mnorm_fixed))
+
+    return flags & ~0x00010000, mat, 2, positions, rigs, new_morphs, new_verts, faces
+
+
+def patch_brf_file(brf_path, target_shader="agent_shader"):
+    bak2 = brf_path + ".bak_linux_face2"
+    bak1 = brf_path + ".bak_linux_face"
+    src_path = bak2 if os.path.exists(bak2) else (bak1 if os.path.exists(bak1) else brf_path)
+    with open(src_path, "rb") as f:
         raw = f.read()
 
     out = bytearray()
     pos = 0
     n = len(raw)
-    mat_tag = _pack_str("material")
-    patched_shaders = 0
-    patched_slot2 = 0
+    glob_version = 1
+    patched_tex = 0
+    patched_mats = 0
+    patched_meshes = 0
+
+    is_diaochan_file = brf_path.endswith("meshes_face_gen2.brf")
 
     while pos < n:
-        idx = raw.find(mat_tag, pos)
-        if idx == -1:
+        tok_start = pos
+        tok, pos = _read_str(raw, pos)
+        if tok is None:
+            out.extend(raw[tok_start:])
+            break
+        if tok == "end":
+            out.extend(_pack_str("end"))
             out.extend(raw[pos:])
             break
-
-        # Copy up to 'material' + count (4 bytes)
-        out.extend(raw[pos : idx + len(mat_tag)])
-        cur = idx + len(mat_tag)
-        if cur + 4 > n:
-            out.extend(raw[cur:])
+        if tok == "rfver ":
+            out.extend(_pack_str("rfver "))
+            glob_version, = struct.unpack_from("<I", raw, pos)
+            out.extend(raw[pos : pos + 4])
+            pos += 4
+            continue
+        if pos + 4 > n:
+            out.extend(raw[tok_start:])
             break
 
-        mat_count, = struct.unpack_from("<I", raw, cur)
-        out.extend(raw[cur : cur + 4])
-        cur += 4
+        cnt, = struct.unpack_from("<I", raw, pos)
+        pos += 4
 
-        # Sanity check material count
-        if mat_count == 0 or mat_count > 5000:
-            pos = cur
-            continue
+        if tok == "texture":
+            out.extend(_pack_str("texture"))
+            out.extend(struct.pack("<I", cnt))
+            for _ in range(cnt):
+                tname, pos = _read_str(raw, pos)
+                tflags, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                if _is_face_diffuse_texture(tname) and (tflags & 0x80) == 0:
+                    tflags = 0x00099080
+                    patched_tex += 1
+                out.extend(_pack_str(tname))
+                out.extend(struct.pack("<I", tflags))
+        elif tok == "shader":
+            out.extend(_pack_str("shader"))
+            out.extend(struct.pack("<I", cnt))
+            for _ in range(cnt):
+                sname, pos = _read_str(raw, pos)
+                fl_req = raw[pos : pos + 8]
+                pos += 8
+                tech, pos = _read_str(raw, pos)
+                k, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                out.extend(_pack_str(sname))
+                out.extend(fl_req)
+                out.extend(_pack_str(tech))
+                out.extend(struct.pack("<I", k))
+                if k:
+                    fb, pos = _read_str(raw, pos)
+                    out.extend(_pack_str(fb))
+                opt_cnt, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                out.extend(struct.pack("<I", opt_cnt))
+                out.extend(raw[pos : pos + opt_cnt * 16])
+                pos += opt_cnt * 16
+        elif tok == "material":
+            out.extend(_pack_str("material"))
+            out.extend(struct.pack("<I", cnt))
+            for _ in range(cnt):
+                mat_name, pos = _read_str(raw, pos)
+                flags, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                shader_name, pos = _read_str(raw, pos)
+                diff1, pos = _read_str(raw, pos)
+                diff2, pos = _read_str(raw, pos)
+                bump, pos = _read_str(raw, pos)
+                env, pos = _read_str(raw, pos)
+                spec_tex, pos = _read_str(raw, pos)
+                floats_bytes = raw[pos : pos + 16]
+                pos += 16
 
-        # Parse each material in this chunk
-        temp_cur = cur
-        temp_out = bytearray()
-        valid_chunk = True
-        for _ in range(mat_count):
-            mat_name, temp_cur = _read_str(raw, temp_cur)
-            if mat_name is None or temp_cur + 4 > n:
-                valid_chunk = False
+                if _is_face_material(mat_name, shader_name):
+                    shader_name = target_shader
+                    flags = flags & 0x00040000
+                    if mat_name == "face_01o" or diff1 == "face_01o":
+                        diff1 = "face_01"
+                    diff2 = "none"
+                    bump = "none"
+                    env = "none"
+                    spec_tex = "none"
+                    floats_bytes = struct.pack("<4f", 1.0, 0.0, 0.0, 0.0)
+                    patched_mats += 1
+
+                out.extend(_pack_str(mat_name))
+                out.extend(struct.pack("<I", flags))
+                out.extend(_pack_str(shader_name))
+                out.extend(_pack_str(diff1))
+                out.extend(_pack_str(diff2))
+                out.extend(_pack_str(bump))
+                out.extend(_pack_str(env))
+                out.extend(_pack_str(spec_tex))
+                out.extend(floats_bytes)
+        elif tok == "mesh":
+            if not is_diaochan_file:
+                # 非 diaochan 网格文件无需解包重构几万个网格顶点，保持二进制原样安全快速复制
+                out.extend(raw[tok_start:])
                 break
-            flags_bytes = raw[temp_cur : temp_cur + 4]
-            temp_cur += 4
 
-            shader_name, temp_cur = _read_str(raw, temp_cur)
-            diff1, temp_cur = _read_str(raw, temp_cur)
-            diff2, temp_cur = _read_str(raw, temp_cur)
-            bump, temp_cur = _read_str(raw, temp_cur)
-            env, temp_cur = _read_str(raw, temp_cur)
-            spec_tex, temp_cur = _read_str(raw, temp_cur)
-            if None in (shader_name, diff1, diff2, bump, env, spec_tex) or temp_cur + 16 > n:
-                valid_chunk = False
-                break
+            out.extend(_pack_str("mesh"))
+            out.extend(struct.pack("<I", cnt))
+            for _ in range(cnt):
+                mname, pos = _read_str(raw, pos)
+                flags, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                mat, pos = _read_str(raw, pos)
+                gv = glob_version if glob_version == 0 else (1 if (flags & (1 << 16)) else 2)
 
-            floats_bytes = bytearray(raw[temp_cur : temp_cur + 16])
-            temp_cur += 16
+                num_verts, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                positions = [struct.unpack_from("<3f", raw, pos + i * 12) for i in range(num_verts)]
+                pos += num_verts * 12
 
-            # 1) Downgrade faceshader / faceshader_high_specular -> faceshader_simple
-            if shader_name in ("faceshader", "faceshader_high_specular"):
-                shader_name = "faceshader_simple"
-                bump = "none"
-                spec_tex = "none"
-                floats_bytes = bytearray(16)  # zero specular coeff & RGB
-                patched_shaders += 1
+                rig_cnt, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                rigs = []
+                for _ in range(rig_cnt):
+                    bidx, pc = struct.unpack_from("<iI", raw, pos)
+                    pos += 8
+                    rigs.append((bidx, pc, raw[pos : pos + pc * 8]))
+                    pos += pc * 8
 
-            # 2) Fix female face_01..face_09 dark aging texture (face_01o -> diff1)
-            if diff2 == "face_01o" or (mat_name.startswith("face_0") and diff2 != diff1 and diff2 != "none"):
-                diff2 = diff1
-                patched_slot2 += 1
+                morph_cnt, = struct.unpack_from("<i", raw, pos)
+                pos += 4
+                morphs = []
+                for _ in range(morph_cnt):
+                    mtime, mpc = struct.unpack_from("<iI", raw, pos)
+                    pos += 8
+                    mpos = [struct.unpack_from("<3f", raw, pos + i * 12) for i in range(mpc)]
+                    pos += mpc * 12
+                    mnc, = struct.unpack_from("<I", raw, pos)
+                    pos += 4
+                    mnorm = [struct.unpack_from("<3f", raw, pos + i * 12) for i in range(mnc)]
+                    pos += mnc * 12
+                    morphs.append((mtime, mpos, mnorm))
 
-            temp_out.extend(_pack_str(mat_name))
-            temp_out.extend(flags_bytes)
-            temp_out.extend(_pack_str(shader_name))
-            temp_out.extend(_pack_str(diff1))
-            temp_out.extend(_pack_str(diff2))
-            temp_out.extend(_pack_str(bump))
-            temp_out.extend(_pack_str(env))
-            temp_out.extend(_pack_str(spec_tex))
-            temp_out.extend(floats_bytes)
+                vert_cnt, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                vstride = 36 if gv == 0 else (41 if gv == 1 else 28)
+                verts = []
+                for i in range(vert_cnt):
+                    voff = pos + i * vstride
+                    if gv == 2:
+                        verts.append(struct.unpack_from("<2i5f", raw, voff))
+                    elif gv == 1:
+                        verts.append(struct.unpack_from("<2i6fB2f", raw, voff))
+                    else:
+                        verts.append(struct.unpack_from("<2i7f", raw, voff))
+                pos += vert_cnt * vstride
 
-        if valid_chunk:
-            out.extend(temp_out)
-            pos = temp_cur
+                face_cnt, = struct.unpack_from("<I", raw, pos)
+                pos += 4
+                faces = [struct.unpack_from("<3i", raw, pos + i * 12) for i in range(face_cnt)]
+                pos += face_cnt * 12
+
+                if mname in ("female_head_diaochan", "whole_head_diaochan"):
+                    flags, mat, gv, positions, rigs, morphs, verts, faces = _repair_diaochan_mesh(
+                        mname, flags, mat, gv, positions, rigs, morphs, verts, faces
+                    )
+                    patched_meshes += 1
+
+                out.extend(_pack_str(mname))
+                out.extend(struct.pack("<I", flags))
+                out.extend(_pack_str(mat))
+                out.extend(struct.pack("<I", len(positions)))
+                for px, pz, py in positions:
+                    out.extend(struct.pack("<3f", px, pz, py))
+                out.extend(struct.pack("<I", len(rigs)))
+                for bidx, pc, raw_pairs in rigs:
+                    out.extend(struct.pack("<iI", bidx, pc))
+                    out.extend(raw_pairs)
+                out.extend(struct.pack("<i", len(morphs)))
+                for mtime, mpos, mnorm in morphs:
+                    out.extend(struct.pack("<iI", mtime, len(mpos)))
+                    for px, pz, py in mpos:
+                        out.extend(struct.pack("<3f", px, pz, py))
+                    out.extend(struct.pack("<I", len(mnorm)))
+                    for nx, nz, ny in mnorm:
+                        out.extend(struct.pack("<3f", nx, nz, ny))
+                out.extend(struct.pack("<I", len(verts)))
+                for v in verts:
+                    if gv == 2:
+                        out.extend(struct.pack("<2i5f", v[0], v[1], v[2], v[3], v[4], v[-2], v[-1]))
+                    elif gv == 1:
+                        out.extend(struct.pack("<2i6fB2f", *v))
+                    else:
+                        out.extend(struct.pack("<2i7f", *v))
+                out.extend(struct.pack("<I", len(faces)))
+                for fa, fb, fc in faces:
+                    out.extend(struct.pack("<3i", fa, fb, fc))
         else:
-            pos = cur
+            out.extend(raw[tok_start:])
+            break
 
-    if patched_shaders > 0 or patched_slot2 > 0:
-        bak = brf_path + ".bak_linux_face"
-        if not os.path.exists(bak):
-            shutil.copy2(brf_path, bak)
+    if patched_tex > 0 or patched_mats > 0 or patched_meshes > 0:
+        if not os.path.exists(bak2):
+            shutil.copy2(brf_path, bak2)
         with open(brf_path, "wb") as f:
             f.write(out)
 
-    return patched_shaders, patched_slot2
+    return patched_tex, patched_mats, patched_meshes
 
 
 def main():
-    revert = "--revert" in sys.argv
-    if not os.path.isdir(RES_DIR):
-        print(f"[WARN] 未找到 Resource 目录: {RES_DIR}")
-        return 0
-
-    total_s = 0
-    total_f = 0
-    for fname in TARGET_BRFS:
+    all_brfs = set(f for f in os.listdir(RES_DIR) if f.lower().endswith(".brf"))
+    for pf in PRIORITY_BRFS:
+        if os.path.isfile(os.path.join(RES_DIR, pf)):
+            all_brfs.add(pf)
+    ordered_brfs = [f for f in PRIORITY_BRFS if f in all_brfs] + sorted(
+        f for f in all_brfs if f not in PRIORITY_BRFS
+    )
+    for fname in ordered_brfs:
         fpath = os.path.join(RES_DIR, fname)
-        bak = fpath + ".bak_linux_face"
-        if revert:
-            if os.path.exists(bak):
-                shutil.copy2(bak, fpath)
-                print(f"[REVERT] 已还原 {fname}")
-            continue
-        if not os.path.isfile(fpath):
-            continue
-        ps, pf = patch_brf_materials(fpath)
-        total_s += ps
-        total_f += pf
-        print(f"[OK] {fname:26s}: 降级着色器 {ps:3d} 处, 修复女脸黑皮槽位 {pf:2d} 处")
-
-    if not revert:
-        print(f"=== 完成：共修复 {total_s} 处面部着色器，{total_f} 处女脸 Slot 2 贴图 ===")
-    return 0
+        if os.path.isfile(fpath):
+            pt, pm, pmesh = patch_brf_file(fpath)
+            if pt > 0 or pm > 0 or pmesh > 0:
+                print(
+                    f"[OK] {fname:26s}: 补齐贴图 sRGB 标志 {pt:2d} 处, 切换 agent_shader {pm:3d} 处, 修复头模 {pmesh:2d} 处"
+                )
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
