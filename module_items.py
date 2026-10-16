@@ -2545,6 +2545,27 @@ else:
     items.extend(opensource_new_items)
 # === END INCOMING INJECTION ===
 
+# === MEIO 1493: GDE T0 & PART II ITEM CATALOG INJECTION ===
+from module_items_t0_sundries_and_arrows import gde_t0_items
+from module_items_gde_650_catalog import (
+    gde_horses, gde_horo_and_tessen, gde_nobori_banners,
+    gde_armors, gde_kabuto, gde_weapons
+)
+gde_all_catalog_items = (
+    gde_t0_items + gde_horses + gde_horo_and_tessen +
+    gde_nobori_banners + gde_armors + gde_kabuto + gde_weapons
+)
+items_end_index = -1
+for i in range(len(items)-1, -1, -1):
+    if items[i][0] == "items_end":
+        items_end_index = i
+        break
+if items_end_index >= 0:
+    items[items_end_index:items_end_index] = gde_all_catalog_items
+else:
+    items.extend(gde_all_catalog_items)
+# === END GDE INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "items"
