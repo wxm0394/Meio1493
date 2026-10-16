@@ -21,6 +21,12 @@ onr_map_icons = [
   ("onr_village_old", mcn_no_shadow, "Village_old", 0.45, 0),
   ("onr_camp_akunoya", mcn_no_shadow, "icon_camp", 0.3, 0),
   ("onr_bridge", mcn_no_shadow, "icon_bridge", 1.2, 0),
+  ("na_shangjia", mcn_no_shadow, "shangjia", 0.45, 0), # 信长野望-商业町市
+  ("na_renzheding", mcn_no_shadow, "renzheding", 0.45, 0), # 信长野望-忍者里
+  ("na_cunzi", mcn_no_shadow, "cunzi", 0.45, 0), # 信长野望-农庄村
+  ("na_yucun", mcn_no_shadow, "yucun", 0.45, 0), # 信长野望-渔村
+  ("na_zhangmu", mcn_no_shadow, "zhangmu", 0.45, 0), # 信长野望-木障关卡
+  ("jp_town_1", mcn_no_shadow, "map_jtown1", 0.35, 0), # 日本城市OSP町市
 
   # --- 2. 战略大地图和风武士/足轻/浪人行军小人图标 (8 项) ---
   ("onr_unit_horseman_a", 0, "onr_icon_horseman_a", avatar_scale, snd_gallop, 0.15, 0.173, 0),

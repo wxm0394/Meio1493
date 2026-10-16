@@ -10,6 +10,18 @@ meio1493_scene_testbench_menu = ("meio1493_scene_testbench", 0,
      (store_add, reg10, "$g_meio_tb_page", 1),
    ],
    [
+     ("tb_jump_praven_garden", [], "【独立日式竞技场直传】进入帕拉汶日式枯山水庭院竞技场 (praven-arena-japan_garden)",
+      [
+        (set_jump_mission, "mt_ai_training"),
+        (jump_to_scene, "scn_praven_japan_garden"),
+        (change_screen_mission),
+      ]),
+     ("tb_jump_props_museum", [], "【全素材博览展厅直传】进入无双3大型建筑 + 孤独的狼庭院与室内家具展台",
+      [
+        (set_jump_mission, "mt_ai_training"),
+        (jump_to_scene, "scn_meio1493_all_props_museum"),
+        (change_screen_mission),
+      ]),
      ("tb_rotate_all_96_centers", [], "【一键全图轮流挂载 (0遗漏)】将全部 103 个新场景轮流绑给全图 26 座城町 + 70 座山城 (旧档立即生效)",
       [
         (party_set_slot, "p_town_1", slot_town_center, "scn_city_north_ward"),

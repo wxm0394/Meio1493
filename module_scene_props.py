@@ -3016,6 +3016,11 @@ from osp_scene_props import osp_scene_props
 scene_props.extend(osp_scene_props)
 # === END OSP INJECTION ===
 
+# === MEIO 1493: MUSOU 3 & LONELY WOLF SCENE PROPS INJECTION ===
+from opensource_scene_props import opensource_scene_props
+scene_props.extend(opensource_scene_props)
+# === END OPENSOURCE PROPS INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"
