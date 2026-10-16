@@ -85,18 +85,6 @@ game_menus = [
         (assign, "$g_meio_tb_page", 0),
         (jump_to_menu, "mnu_meio1493_scene_testbench"),
        ]),
-     ("camp_cheat_get_onr_sample", [
-       ], "【1493测试】直接将和风全套小样放入背包(大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)", [
-        (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
-        (troop_add_item, "trp_player", "itm_onr_samurai_eboshi"),
-        (troop_add_item, "trp_player", "itm_gk_jingasa_1"),
-        (troop_add_item, "trp_player", "itm_onr_waraji_a"),
-        (troop_add_item, "trp_player", "itm_gk_tachi_1"),
-        (troop_add_item, "trp_player", "itm_gk_naginata_1"),
-        (troop_add_item, "trp_player", "itm_gk_yumi_1"),
-        (troop_add_item, "trp_player", "itm_gk_arrows_1"),
-        (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
-       ]),
      ("camp_cheat", [
         (ge, "$cheat_mode", 1),
        ], "Cheat menu.", [
