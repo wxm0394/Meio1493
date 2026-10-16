@@ -3449,6 +3449,13 @@ TOTAL:  {reg5}"),
         ]
        ),
 
+      ("camp_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
+       [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
+
       #("content_options",[],"Dickplomacy Reloaded Content Options.",[(jump_to_menu, "mnu_content_options")]), Not used anymore, as the mod now uses a presentation
 
 		("dplmc_camp_preferences",
@@ -3631,7 +3638,6 @@ TOTAL:  {reg5}"),
       ("camp_cheat_find_item",[], "Find an item...",
        [(jump_to_menu, "mnu_cheat_find_item"),]
        ),
-    ] + ([
       ("camp_cheat_get_onr_sample",[], "【1493测试】直接将和风全套小样放入背包(大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
        [
          (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
@@ -3645,13 +3651,13 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+
       ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
        [
          (assign, "$g_meio_tb_page", 0),
          (jump_to_menu, "mnu_meio1493_scene_testbench"),
        ]
       ),
-    ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_cheat_0",[],"{!}Increase player RTR.",
        [
@@ -4131,7 +4137,7 @@ TOTAL:  {reg5}"),
 			 (assign, "$g_current_opened_troop_dthehun", "$g_player_troop"),
 			 #
      ],
-    ([
+    [
       ("action_get_onr_sample",[], "【1493测试】直接获取和风全套小样 (大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
        [
          (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
@@ -4145,13 +4151,13 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+
       ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
        [
          (assign, "$g_meio_tb_page", 0),
          (jump_to_menu, "mnu_meio1493_scene_testbench"),
        ]
       ),
-    ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_recruit_prisoners",
        [(troops_can_join, 1),

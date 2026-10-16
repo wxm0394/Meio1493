@@ -366,3 +366,4 @@ mnu_tpe_town_tournament_won_by_another = 364
 mnu_tpe_tournament_config = 365
 mnu_c3_initialize = 366
 mnu_c3_finalize = 367
+mnu_meio1493_scene_testbench = 368
