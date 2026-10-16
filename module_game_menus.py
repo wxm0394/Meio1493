@@ -3645,6 +3645,12 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+      ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
+       [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
     ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_cheat_0",[],"{!}Increase player RTR.",
@@ -4139,6 +4145,12 @@ TOTAL:  {reg5}"),
          (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
         ]
        ),
+      ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
+       [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
     ] if ONR_DEBUG_MENUS else []) + [
 
       ("camp_recruit_prisoners",
@@ -23249,6 +23261,11 @@ choose_scene_template = Game_Menu_Template(
 )
 
 game_menus += choose_scene_template.generate_menus(sorted_scenes)
+# === MEIO 1493: 103个新场景测试台菜单注入 ===
+from meio1493_scene_testbench import meio1493_scene_testbench_menu
+game_menus.append(meio1493_scene_testbench_menu)
+# === END MEIO 1493 TESTBENCH ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "game_menus"
