@@ -3004,6 +3004,15 @@ scene_props = [
 
  ("physics_head" ,sokf_dynamic_physics,"bloodystumps" ,"bloodystumps_bo" , []),
 ]
+# === MEIO 1493: ONR TIER 3 MUROMACHI ARCHITECTURE & SCENE PROPS INJECTION ===
+from onr_scene_props import onr_scene_props
+scene_props.extend(onr_scene_props)
+# === END ONR TIER 3 INJECTION ===
+
+# === MEIO 1493: OSP JAPANESE ARCHITECTURE & INTERIORS INJECTION ===
+from osp_scene_props import osp_scene_props
+scene_props.extend(osp_scene_props)
+# === END OSP JAPANESE INJECTION ===
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"

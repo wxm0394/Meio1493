@@ -1172,4 +1172,670 @@ itm_warhorse_sarranid_pl|萨 兰 德 军 马
 itm_warhorse_steppe|草 原 战 马 
 itm_warhorse_steppe_pl|草 原 战 马 
 itm_items_end|Items End 
-itm_items_end_pl|Items End 
+itm_items_end_pl|Items End
+itm_onr_samurai_horse|武 士 和 马
+itm_onr_samurai_horse_pl|武 士 和 马
+itm_onr_dragon_warhorse|龙 纹 具 装 战 马
+itm_onr_dragon_warhorse_pl|龙 纹 具 装 战 马
+itm_onr_deer_warhorse|鹿 角 具 装 战 马
+itm_onr_deer_warhorse_pl|鹿 角 具 装 战 马
+itm_onr_o_yoroi_a|黑 漆 大 铠（甲）
+itm_onr_o_yoroi_a_pl|黑 漆 大 铠（甲）
+itm_onr_o_yoroi_b|黑 漆 大 铠（乙）
+itm_onr_o_yoroi_b_pl|黑 漆 大 铠（乙）
+itm_onr_o_yoroi_c|细 川 大 铠（甲）
+itm_onr_o_yoroi_c_pl|细 川 大 铠（甲）
+itm_onr_o_yoroi_d|细 川 大 铠（乙）
+itm_onr_o_yoroi_d_pl|细 川 大 铠（乙）
+itm_onr_o_yoroi_e|细 川 大 铠（丙）
+itm_onr_o_yoroi_e_pl|细 川 大 铠（丙）
+itm_onr_o_yoroi_f|山 名 大 铠（甲）
+itm_onr_o_yoroi_f_pl|山 名 大 铠（甲）
+itm_onr_o_yoroi_g|山 名 大 铠（乙）
+itm_onr_o_yoroi_g_pl|山 名 大 铠（乙）
+itm_onr_o_yoroi_h|山 名 大 铠（丙）
+itm_onr_o_yoroi_h_pl|山 名 大 铠（丙）
+itm_onr_o_yoroi_i|总 大 将 极 品 大 铠
+itm_onr_o_yoroi_i_pl|总 大 将 极 品 大 铠
+itm_onr_o_yoroi_j|野 武 士 古 大 铠
+itm_onr_o_yoroi_j_pl|野 武 士 古 大 铠
+itm_onr_haramaki_dou_a|细 川 腹 卷
+itm_onr_haramaki_dou_a_pl|细 川 腹 卷
+itm_onr_haramaki_dou_b|山 名 腹 卷
+itm_onr_haramaki_dou_b_pl|山 名 腹 卷
+itm_onr_haramaki_dou_c|野 武 士 腹 卷
+itm_onr_haramaki_dou_c_pl|野 武 士 腹 卷
+itm_onr_haramaki_dou_d|黑 漆 腹 卷
+itm_onr_haramaki_dou_d_pl|黑 漆 腹 卷
+itm_onr_haramaki_douo|大 袖 腹 卷
+itm_onr_haramaki_douo_pl|大 袖 腹 卷
+itm_onr_haramaki_dout_a|白 糸 威 壶 袖 腹 卷
+itm_onr_haramaki_dout_a_pl|白 糸 威 壶 袖 腹 卷
+itm_onr_haramaki_dout_b|赤 糸 威 壶 袖 腹 卷
+itm_onr_haramaki_dout_b_pl|赤 糸 威 壶 袖 腹 卷
+itm_onr_hitatare|武 家 直 垂
+itm_onr_hitatare_pl|武 家 直 垂
+itm_onr_coarse_kosode_a|粗 布 小 袖（甲）
+itm_onr_coarse_kosode_a_pl|粗 布 小 袖（甲）
+itm_onr_coarse_kosode_b|粗 布 小 袖（乙）
+itm_onr_coarse_kosode_b_pl|粗 布 小 袖（乙）
+itm_onr_coarse_kosode_c|粗 布 小 袖（丙）
+itm_onr_coarse_kosode_c_pl|粗 布 小 袖（丙）
+itm_onr_kosode_a|小 袖（甲）
+itm_onr_kosode_a_pl|小 袖（甲）
+itm_onr_kosode_b|小 袖（乙）
+itm_onr_kosode_b_pl|小 袖（乙）
+itm_onr_kosode_c|小 袖（丙）
+itm_onr_kosode_c_pl|小 袖（丙）
+itm_onr_kosode_d|小 袖（丁）
+itm_onr_kosode_d_pl|小 袖（丁）
+itm_onr_kosode_e|小 袖（戊）
+itm_onr_kosode_e_pl|小 袖（戊）
+itm_onr_samurai_eboshi|侍 乌 帽 子
+itm_onr_samurai_eboshi_pl|侍 乌 帽 子
+itm_onr_ori_eboshi|折 乌 帽 子
+itm_onr_ori_eboshi_pl|折 乌 帽 子
+itm_onr_tateage_eboshi|立 乌 帽 子
+itm_onr_tateage_eboshi_pl|立 乌 帽 子
+itm_onr_tachi_eboshi|大 立 乌 帽 子
+itm_onr_tachi_eboshi_pl|大 立 乌 帽 子
+itm_onr_happuri_eboshi|半 首 乌 帽 子
+itm_onr_happuri_eboshi_pl|半 首 乌 帽 子
+itm_onr_kasa_jikoro_kabuto|黑 漆 笠 錣 兜
+itm_onr_kasa_jikoro_kabuto_pl|黑 漆 笠 錣 兜
+itm_onr_kasa_jikoro_kabuto_2|细 川 笠 錣 兜（甲）
+itm_onr_kasa_jikoro_kabuto_2_pl|细 川 笠 錣 兜（甲）
+itm_onr_kasa_jikoro_kabuto_3|山 名 笠 錣 兜
+itm_onr_kasa_jikoro_kabuto_3_pl|山 名 笠 錣 兜
+itm_onr_kasa_jikoro_kabuto_4|细 川 笠 錣 兜（乙）
+itm_onr_kasa_jikoro_kabuto_4_pl|细 川 笠 錣 兜（乙）
+itm_onr_kasa_jikoro_kabuto_5|细 川 筋 兜
+itm_onr_kasa_jikoro_kabuto_5_pl|细 川 筋 兜
+itm_onr_waraji_a|草 鞋（甲）
+itm_onr_waraji_a_pl|草 鞋（甲）
+itm_onr_waraji_b|草 鞋（乙）
+itm_onr_waraji_b_pl|草 鞋（乙）
+itm_onr_kyahan|脚 绊
+itm_onr_kyahan_pl|脚 绊
+itm_onr_kegutsu|毛 沓
+itm_onr_kegutsu_pl|毛 沓
+itm_onr_shino_suneate|篠 胫 当（甲）
+itm_onr_shino_suneate_pl|篠 胫 当（甲）
+itm_onr_shino_suneate_b|轻 胫 当
+itm_onr_shino_suneate_b_pl|轻 胫 当
+itm_onr_shino_suneate_c|篠 胫 当（乙）
+itm_onr_shino_suneate_c_pl|篠 胫 当（乙）
+itm_onr_shino_suneate_d|重 装 篠 胫 当
+itm_onr_shino_suneate_d_pl|重 装 篠 胫 当
+itm_onr_practice_naginata|练 习 薙 刀
+itm_onr_practice_naginata_pl|练 习 薙 刀
+itm_onr_kosode_f|丝 绸 小 袖（甲）
+itm_onr_kosode_f_pl|丝 绸 小 袖（甲）
+itm_onr_kosode_g|丝 绸 小 袖（乙）
+itm_onr_kosode_g_pl|丝 绸 小 袖（乙）
+itm_onr_kosode_h|丝 绸 小 袖（丙）
+itm_onr_kosode_h_pl|丝 绸 小 袖（丙）
+itm_onr_kosode_i|丝 绸 小 袖（丁）
+itm_onr_kosode_i_pl|丝 绸 小 袖（丁）
+itm_onr_kosode_j|丝 绸 小 袖（戊）
+itm_onr_kosode_j_pl|丝 绸 小 袖（戊）
+itm_onr_kosode_k|丝 绸 小 袖（己）
+itm_onr_kosode_k_pl|丝 绸 小 袖（己）
+itm_onr_uchiki|公 家 桂 衣（袿）
+itm_onr_uchiki_pl|公 家 桂 衣（袿）
+itm_onr_kariginu_mo|公 家 狩 衣
+itm_onr_kariginu_mo_pl|公 家 狩 衣
+itm_onr_kataginu_a|武 家 肩 衣 袴（甲）
+itm_onr_kataginu_a_pl|武 家 肩 衣 袴（甲）
+itm_onr_kataginu_b|武 家 肩 衣 袴（乙）
+itm_onr_kataginu_b_pl|武 家 肩 衣 袴（乙）
+itm_onr_kataginu_c|武 家 肩 衣 袴（丙）
+itm_onr_kataginu_c_pl|武 家 肩 衣 袴（丙）
+itm_onr_kataginu_d|武 家 肩 衣 袴（丁）
+itm_onr_kataginu_d_pl|武 家 肩 衣 袴（丁）
+itm_onr_kataginu_e|武 家 肩 衣 袴（戊）
+itm_onr_kataginu_e_pl|武 家 肩 衣 袴（戊）
+itm_onr_kataginu_f|武 家 肩 衣 袴（己）
+itm_onr_kataginu_f_pl|武 家 肩 衣 袴（己）
+itm_onr_kataginu_g|武 家 肩 衣 袴（庚）
+itm_onr_kataginu_g_pl|武 家 肩 衣 袴（庚）
+itm_onr_kataginu_h|武 家 肩 衣 袴（辛）
+itm_onr_kataginu_h_pl|武 家 肩 衣 袴（辛）
+itm_onr_kataginu_i|武 家 肩 衣 袴（壬）
+itm_onr_kataginu_i_pl|武 家 肩 衣 袴（壬）
+itm_onr_kataginu_j|武 家 肩 衣 袴（癸）
+itm_onr_kataginu_j_pl|武 家 肩 衣 袴（癸）
+itm_onr_kataginu_k|武 家 礼 装 肩 衣 袴
+itm_onr_kataginu_k_pl|武 家 礼 装 肩 衣 袴
+itm_onr_hou|朝 廷 束 带 袍（袍）
+itm_onr_hou_pl|朝 廷 束 带 袍（袍）
+itm_onr_haraate_a|细 川 足 轻 腹 当
+itm_onr_haraate_a_pl|细 川 足 轻 腹 当
+itm_onr_haraate_b|山 名 足 轻 腹 当
+itm_onr_haraate_b_pl|山 名 足 轻 腹 当
+itm_onr_haraate_c|野 伏 腹 当（甲）
+itm_onr_haraate_c_pl|野 伏 腹 当（甲）
+itm_onr_haraate_d|野 伏 腹 当（乙）
+itm_onr_haraate_d_pl|野 伏 腹 当（乙）
+itm_onr_improv_armor1|龟 甲 腹 当（甲）
+itm_onr_improv_armor1_pl|龟 甲 腹 当（甲）
+itm_onr_improv_armor2|龟 甲 腹 当（乙）
+itm_onr_improv_armor2_pl|龟 甲 腹 当（乙）
+itm_onr_improv_armor3|刺 子 厚 棉 甲（甲）
+itm_onr_improv_armor3_pl|刺 子 厚 棉 甲（甲）
+itm_onr_improv_armor4|刺 子 厚 棉 甲（乙）
+itm_onr_improv_armor4_pl|刺 子 厚 棉 甲（乙）
+itm_onr_kusari_coat|锁 帷 子 重 衣
+itm_onr_kusari_coat_pl|锁 帷 子 重 衣
+itm_onr_o_haraate|细 川 重 装 大 腹 当
+itm_onr_o_haraate_pl|细 川 重 装 大 腹 当
+itm_onr_o_haraate_b|山 名 重 装 大 腹 当
+itm_onr_o_haraate_b_pl|山 名 重 装 大 腹 当
+itm_onr_o_haraate_c|野 武 士 大 腹 当（甲）
+itm_onr_o_haraate_c_pl|野 武 士 大 腹 当（甲）
+itm_onr_o_haraate_d|野 武 士 大 腹 当（乙）
+itm_onr_o_haraate_d_pl|野 武 士 大 腹 当（乙）
+itm_onr_maru_dou_c|黄 威 革 胴 丸
+itm_onr_maru_dou_c_pl|黄 威 革 胴 丸
+itm_onr_maru_dou_d|绀 威 革 胴 丸
+itm_onr_maru_dou_d_pl|绀 威 革 胴 丸
+itm_onr_maru_douo|黑 漆 大 袖 铁 胴 丸
+itm_onr_maru_douo_pl|黑 漆 大 袖 铁 胴 丸
+itm_onr_maru_douo_b|细 川 大 袖 铁 胴 丸
+itm_onr_maru_douo_b_pl|细 川 大 袖 铁 胴 丸
+itm_onr_maru_douo_c|山 名 大 袖 铁 胴 丸
+itm_onr_maru_douo_c_pl|山 名 大 袖 铁 胴 丸
+itm_onr_maru_douo_d|名 工 大 袖 铁 胴 丸
+itm_onr_maru_douo_d_pl|名 工 大 袖 铁 胴 丸
+itm_onr_maru_dout_a|细 川 壶 袖 铁 胴 丸
+itm_onr_maru_dout_a_pl|细 川 壶 袖 铁 胴 丸
+itm_onr_maru_dout_b|山 名 壶 袖 铁 胴 丸
+itm_onr_maru_dout_b_pl|山 名 壶 袖 铁 胴 丸
+itm_onr_maru_dout_c|黑 漆 壶 袖 铁 胴 丸
+itm_onr_maru_dout_c_pl|黑 漆 壶 袖 铁 胴 丸
+itm_onr_souhei_gusoku_a|僧 兵 行 衣 袈 裟
+itm_onr_souhei_gusoku_a_pl|僧 兵 行 衣 袈 裟
+itm_onr_souhei_gusoku_b|僧 兵 腹 卷 袈 裟
+itm_onr_souhei_gusoku_b_pl|僧 兵 腹 卷 袈 裟
+itm_onr_souhei_gusoku_c|僧 兵 胴 丸 具 足
+itm_onr_souhei_gusoku_c_pl|僧 兵 胴 丸 具 足
+itm_onr_souhei_gusoku_d|僧 兵 重 装 大 铠 袈 裟
+itm_onr_souhei_gusoku_d_pl|僧 兵 重 装 大 铠 袈 裟
+itm_onr_cloth_kote|布 笼 手
+itm_onr_cloth_kote_pl|布 笼 手
+itm_onr_shino_gote|篠 笼 手
+itm_onr_shino_gote_pl|篠 笼 手
+itm_onr_yoshitsune_gote|毗 沙 门 笼 手（义 经 笼 手）
+itm_onr_yoshitsune_gote_pl|毗 沙 门 笼 手（义 经 笼 手）
+itm_onr_kusari_gote|锁 笼 手
+itm_onr_kusari_gote_pl|锁 笼 手
+itm_onr_oda_gote|小 田 笼 手
+itm_onr_oda_gote_pl|小 田 笼 手
+itm_onr_shojo|赤 熊 毛 头 饰（猩々）
+itm_onr_shojo_pl|赤 熊 毛 头 饰（猩々）
+itm_onr_suge_gasa|菅 笠
+itm_onr_suge_gasa_pl|菅 笠
+itm_onr_eboshi|公 家 乌 帽 子
+itm_onr_eboshi_pl|公 家 乌 帽 子
+itm_onr_armored_headband|钵 金（额 当）
+itm_onr_armored_headband_pl|钵 金（额 当）
+itm_onr_happuri|铁 半 首
+itm_onr_happuri_pl|铁 半 首
+itm_onr_kusari_hood|锁 头 巾
+itm_onr_kusari_hood_pl|锁 头 巾
+itm_onr_kabuto_a|素 悬 筋 兜（黑 漆）
+itm_onr_kabuto_a_pl|素 悬 筋 兜（黑 漆）
+itm_onr_kabuto_b|细 川 流 筋 兜
+itm_onr_kabuto_b_pl|细 川 流 筋 兜
+itm_onr_kabuto_c|山 名 流 筋 兜
+itm_onr_kabuto_c_pl|山 名 流 筋 兜
+itm_onr_kabuto_d|野 武 士 古 兜
+itm_onr_kabuto_d_pl|野 武 士 古 兜
+itm_onr_kasa_jikoro_kabuto_7|细 川 笠 錣 兜（丙）
+itm_onr_kasa_jikoro_kabuto_7_pl|细 川 笠 錣 兜（丙）
+itm_onr_kasa_jikoro_kabuto_8|细 川 笠 錣 兜（丁）
+itm_onr_kasa_jikoro_kabuto_8_pl|细 川 笠 錣 兜（丁）
+itm_onr_kasa_jikoro_kabuto_9|山 名 笠 錣 兜（甲）
+itm_onr_kasa_jikoro_kabuto_9_pl|山 名 笠 錣 兜（甲）
+itm_onr_kasa_jikoro_kabuto_10|山 名 笠 錣 兜（乙）
+itm_onr_kasa_jikoro_kabuto_10_pl|山 名 笠 錣 兜（乙）
+itm_onr_kasa_jikoro_kabuto_11|野 武 士 笠 錣 兜
+itm_onr_kasa_jikoro_kabuto_11_pl|野 武 士 笠 錣 兜
+itm_onr_hanbo_kabuto|半 颊 付 筋 兜
+itm_onr_hanbo_kabuto_pl|半 颊 付 筋 兜
+itm_onr_menpo_kabuto|面 颊 付 筋 兜（黑 漆）
+itm_onr_menpo_kabuto_pl|面 颊 付 筋 兜（黑 漆）
+itm_onr_menpo_kabuto_2|细 川 面 颊 付 筋 兜
+itm_onr_menpo_kabuto_2_pl|细 川 面 颊 付 筋 兜
+itm_onr_menpo_kabuto_3|山 名 面 颊 付 筋 兜
+itm_onr_menpo_kabuto_3_pl|山 名 面 颊 付 筋 兜
+itm_onr_somen_kabuto|总 面 付 重 装 兜
+itm_onr_somen_kabuto_pl|总 面 付 重 装 兜
+itm_onr_kabuton|半 颊 付 阿 古 陀 形 兜（黑 漆）
+itm_onr_kabuton_pl|半 颊 付 阿 古 陀 形 兜（黑 漆）
+itm_onr_kabuton_2|细 川 半 颊 付 阿 古 陀 形 兜
+itm_onr_kabuton_2_pl|细 川 半 颊 付 阿 古 陀 形 兜
+itm_onr_kabuton_3|山 名 半 颊 付 阿 古 陀 形 兜
+itm_onr_kabuton_3_pl|山 名 半 颊 付 阿 古 陀 形 兜
+itm_onr_hanbo_kabuton|野 武 士 半 颊 付 兜
+itm_onr_hanbo_kabuton_pl|野 武 士 半 颊 付 兜
+itm_onr_menpo_kabuton|面 颊 付 阿 古 陀 形 兜（黑 漆）
+itm_onr_menpo_kabuton_pl|面 颊 付 阿 古 陀 形 兜（黑 漆）
+itm_onr_menpo_kabuton_2|细 川 面 颊 付 阿 古 陀 形 兜
+itm_onr_menpo_kabuton_2_pl|细 川 面 颊 付 阿 古 陀 形 兜
+itm_onr_menpo_kabuton_3|山 名 面 颊 付 阿 古 陀 形 兜
+itm_onr_menpo_kabuton_3_pl|山 名 面 颊 付 阿 古 陀 形 兜
+itm_onr_daisho_kabuto_h|细 川 大 将 立 物 兜
+itm_onr_daisho_kabuto_h_pl|细 川 大 将 立 物 兜
+itm_onr_daisho_kabuto_y|山 名 大 将 立 物 兜
+itm_onr_daisho_kabuto_y_pl|山 名 大 将 立 物 兜
+itm_onr_daisho_kabuto_n|黑 漆 大 将 立 物 兜
+itm_onr_daisho_kabuto_n_pl|黑 漆 大 将 立 物 兜
+itm_onr_bunkan_kanmuri_ita|文 官 衣 冠（垂 缨 冠）
+itm_onr_bunkan_kanmuri_ita_pl|文 官 衣 冠（垂 缨 冠）
+itm_onr_bukan_kanmuri_ita|武 官 衣 冠（卷 缨 冠）
+itm_onr_bukan_kanmuri_ita_pl|武 官 衣 冠（卷 缨 冠）
+itm_onr_souhei_hood|僧 兵 裹 头（头 巾）
+itm_onr_souhei_hood_pl|僧 兵 裹 头（头 巾）
+itm_onr_bandit_hood|野 伏 覆 面 头 巾
+itm_onr_bandit_hood_pl|野 伏 覆 面 头 巾
+itm_onr_tanto|短 刀
+itm_onr_tanto_pl|短 刀
+itm_onr_aikuchi|合 口 短 刀
+itm_onr_aikuchi_pl|合 口 短 刀
+itm_onr_kunai|苦 无
+itm_onr_kunai_pl|苦 无
+itm_onr_long_tanto|长 短 刀
+itm_onr_long_tanto_pl|长 短 刀
+itm_onr_kodachi|小 太 刀（甲）
+itm_onr_kodachi_pl|小 太 刀（甲）
+itm_onr_kodachib|小 太 刀（乙）
+itm_onr_kodachib_pl|小 太 刀（乙）
+itm_onr_kodachic|小 太 刀（丙）
+itm_onr_kodachic_pl|小 太 刀（丙）
+itm_onr_kodachid|小 太 刀（丁）
+itm_onr_kodachid_pl|小 太 刀（丁）
+itm_onr_temple_ken|寺 院 剑
+itm_onr_temple_ken_pl|寺 院 剑
+itm_onr_short_uchi_gatana|短 打 刀（甲）
+itm_onr_short_uchi_gatana_pl|短 打 刀（甲）
+itm_onr_short_uchi_gatanac|短 打 刀（乙）
+itm_onr_short_uchi_gatanac_pl|短 打 刀（乙）
+itm_onr_uchi_gatana|打 刀（甲）
+itm_onr_uchi_gatana_pl|打 刀（甲）
+itm_onr_uchi_gatana_b|打 刀（乙）
+itm_onr_uchi_gatana_b_pl|打 刀（乙）
+itm_onr_uchi_gatana_c|打 刀（丙）
+itm_onr_uchi_gatana_c_pl|打 刀（丙）
+itm_onr_uchi_gatana_d|打 刀（丁）
+itm_onr_uchi_gatana_d_pl|打 刀（丁）
+itm_onr_long_uchi_gatana|长 打 刀（甲）
+itm_onr_long_uchi_gatana_pl|长 打 刀（甲）
+itm_onr_long_uchi_gatanab|长 打 刀（乙）
+itm_onr_long_uchi_gatanab_pl|长 打 刀（乙）
+itm_onr_tachi|太 刀（甲）
+itm_onr_tachi_pl|太 刀（甲）
+itm_onr_tachib|太 刀（乙）
+itm_onr_tachib_pl|太 刀（乙）
+itm_onr_tachic|太 刀（丙）
+itm_onr_tachic_pl|太 刀（丙）
+itm_onr_tachid|太 刀（丁）
+itm_onr_tachid_pl|太 刀（丁）
+itm_onr_long_tachi|长 太 刀（甲）
+itm_onr_long_tachi_pl|长 太 刀（甲）
+itm_onr_long_tachic|长 太 刀（乙）
+itm_onr_long_tachic_pl|长 太 刀（乙）
+itm_onr_no_dachi|野 太 刀（甲）
+itm_onr_no_dachi_pl|野 太 刀（甲）
+itm_onr_no_dachib|野 太 刀（乙）
+itm_onr_no_dachib_pl|野 太 刀（乙）
+itm_onr_long_no_dachi|长 野 太 刀
+itm_onr_long_no_dachi_pl|长 野 太 刀
+itm_onr_o_dachi|大 太 刀
+itm_onr_o_dachi_pl|大 太 刀
+itm_onr_long_o_dachi|长 大 太 刀
+itm_onr_long_o_dachi_pl|长 大 太 刀
+itm_onr_chinese_dao|明 式 腰 刀
+itm_onr_chinese_dao_pl|明 式 腰 刀
+itm_onr_chinese_dadao|明 式 双 手 大 刀
+itm_onr_chinese_dadao_pl|明 式 双 手 大 刀
+itm_onr_ono|战 斧（甲）
+itm_onr_ono_pl|战 斧（甲）
+itm_onr_masakari|钺（甲）
+itm_onr_masakari_pl|钺（甲）
+itm_onr_masakarib|钺（乙）
+itm_onr_masakarib_pl|钺（乙）
+itm_onr_ko_naginata|小 薙 刀（甲）
+itm_onr_ko_naginata_pl|小 薙 刀（甲）
+itm_onr_ko_naginatab|小 薙 刀（乙）
+itm_onr_ko_naginatab_pl|小 薙 刀（乙）
+itm_onr_short_naginata|短 柄 薙 刀
+itm_onr_short_naginata_pl|短 柄 薙 刀
+itm_onr_naginata|薙 刀（甲）
+itm_onr_naginata_pl|薙 刀（甲）
+itm_onr_naginatab|薙 刀（乙）
+itm_onr_naginatab_pl|薙 刀（乙）
+itm_onr_nagimaki|长 卷
+itm_onr_nagimaki_pl|长 卷
+itm_onr_long_naginata|长 柄 薙 刀
+itm_onr_long_naginata_pl|长 柄 薙 刀
+itm_onr_o_naginata|大 薙 刀（甲）
+itm_onr_o_naginata_pl|大 薙 刀（甲）
+itm_onr_o_naginatab|大 薙 刀（乙）
+itm_onr_o_naginatab_pl|大 薙 刀（乙）
+itm_onr_bisento|眉 尖 刀
+itm_onr_bisento_pl|眉 尖 刀
+itm_onr_bamboo_spear|削 竹 枪
+itm_onr_bamboo_spear_pl|削 竹 枪
+itm_onr_bamboo_yari|竹 柄 枪
+itm_onr_bamboo_yari_pl|竹 柄 枪
+itm_onr_short_su_yari|短 素 枪
+itm_onr_short_su_yari_pl|短 素 枪
+itm_onr_su_yari|素 枪
+itm_onr_su_yari_pl|素 枪
+itm_onr_long_su_yari|长 素 枪
+itm_onr_long_su_yari_pl|长 素 枪
+itm_onr_l_b_yari|长 穗 枪
+itm_onr_l_b_yari_pl|长 穗 枪
+itm_onr_hirasankaku_omi_yari|平 三 角 大 身 枪
+itm_onr_hirasankaku_omi_yari_pl|平 三 角 大 身 枪
+itm_onr_ryoshinogi_omi_yari|两 镐 大 身 枪
+itm_onr_ryoshinogi_omi_yari_pl|两 镐 大 身 枪
+itm_onr_billhook_yari|钩 镰 枪
+itm_onr_billhook_yari_pl|钩 镰 枪
+itm_onr_katakama_yari|片 镰 枪
+itm_onr_katakama_yari_pl|片 镰 枪
+itm_onr_kamayari_a|两 刃 镰 枪
+itm_onr_kamayari_a_pl|两 刃 镰 枪
+itm_onr_kiyomasa_kamayari|名 枪·清 正 片 镰 枪
+itm_onr_kiyomasa_kamayari_pl|名 枪·清 正 片 镰 枪
+itm_onr_moon_yari|月 牙 枪
+itm_onr_moon_yari_pl|月 牙 枪
+itm_onr_arrowhead_yari|矢 尻 枪
+itm_onr_arrowhead_yari_pl|矢 尻 枪
+itm_onr_fukuro_yari|袋 穗 枪
+itm_onr_fukuro_yari_pl|袋 穗 枪
+itm_onr_kikuchi_yari|菊 池 枪
+itm_onr_kikuchi_yari_pl|菊 池 枪
+itm_onr_omi_yari|大 身 枪
+itm_onr_omi_yari_pl|大 身 枪
+itm_onr_jumonji_yari|十 文 字 枪
+itm_onr_jumonji_yari_pl|十 文 字 枪
+itm_onr_bishamon_yari|毗 沙 门 天 枪
+itm_onr_bishamon_yari_pl|毗 沙 门 天 枪
+itm_onr_awlpike_yari|细 三 角 破 甲 枪
+itm_onr_awlpike_yari_pl|细 三 角 破 甲 枪
+itm_onr_nunte|卍 字 钗 枪
+itm_onr_nunte_pl|卍 字 钗 枪
+itm_onr_tessen|铁 扇
+itm_onr_tessen_pl|铁 扇
+itm_onr_kanasaibo|金 碎 棒（甲）
+itm_onr_kanasaibo_pl|金 碎 棒（甲）
+itm_onr_kanasaibob|金 碎 棒（乙）
+itm_onr_kanasaibob_pl|金 碎 棒（乙）
+itm_onr_nyoibo_club|如 意 大 木 棒
+itm_onr_nyoibo_club_pl|如 意 大 木 棒
+itm_onr_nyoibo_staff|金 刚 如 意 棒
+itm_onr_nyoibo_staff_pl|金 刚 如 意 棒
+itm_onr_ono_mil|大 钺 斧
+itm_onr_ono_mil_pl|大 钺 斧
+itm_onr_bokken|木 刀
+itm_onr_bokken_pl|木 刀
+itm_onr_hanbo|半 棒
+itm_onr_hanbo_pl|半 棒
+itm_onr_bo|长 棒
+itm_onr_bo_pl|长 棒
+itm_onr_tamabo|玉 杖
+itm_onr_tamabo_pl|玉 杖
+itm_onr_jo|四 尺 杖
+itm_onr_jo_pl|四 尺 杖
+itm_onr_rokushakubo|六 尺 棒
+itm_onr_rokushakubo_pl|六 尺 棒
+itm_onr_tetsubo|铁 棒
+itm_onr_tetsubo_pl|铁 棒
+itm_onr_kakeya|大 木 槌
+itm_onr_kakeya_pl|大 木 槌
+itm_onr_jitte|十 手
+itm_onr_jitte_pl|十 手
+itm_onr_tobiguchi_a|鸢 口（甲）
+itm_onr_tobiguchi_a_pl|鸢 口（甲）
+itm_onr_tobiguchi_b|鸢 口（乙）
+itm_onr_tobiguchi_b_pl|鸢 口（乙）
+itm_onr_konsaibo|金 碎 棒（短）
+itm_onr_konsaibo_pl|金 碎 棒（短）
+itm_onr_sai_black|黑 铁 钗
+itm_onr_sai_black_pl|黑 铁 钗
+itm_onr_sai_silver|银 铁 钗
+itm_onr_sai_silver_pl|银 铁 钗
+itm_onr_sickle|山 刀
+itm_onr_sickle_pl|山 刀
+itm_onr_kama|草 镰
+itm_onr_kama_pl|草 镰
+itm_onr_kama_weaponized|战 镰
+itm_onr_kama_weaponized_pl|战 镰
+itm_onr_long_kama|长 柄 镰
+itm_onr_long_kama_pl|长 柄 镰
+itm_onr_o_gama|大 镰
+itm_onr_o_gama_pl|大 镰
+itm_onr_light_yumi|轻 和 弓
+itm_onr_light_yumi_pl|轻 和 弓
+itm_onr_yumi|和 弓
+itm_onr_yumi_pl|和 弓
+itm_onr_heavy_yumi|重 藤 大 弓
+itm_onr_heavy_yumi_pl|重 藤 大 弓
+itm_onr_custom_light_yumi|名 工 轻 和 弓
+itm_onr_custom_light_yumi_pl|名 工 轻 和 弓
+itm_onr_custom_yumi|名 工 和 弓
+itm_onr_custom_yumi_pl|名 工 和 弓
+itm_onr_custom_heavy_yumi|名 工 重 藤 大 弓
+itm_onr_custom_heavy_yumi_pl|名 工 重 藤 大 弓
+itm_onr_dokyu|日 式 连 弩（弩 弓）
+itm_onr_dokyu_pl|日 式 连 弩（弩 弓）
+itm_onr_light_crossbow|唐 式 轻 弩
+itm_onr_light_crossbow_pl|唐 式 轻 弩
+itm_onr_crossbow|唐 式 中 弩
+itm_onr_crossbow_pl|唐 式 中 弩
+itm_onr_heavy_crossbow|唐 式 重 弩
+itm_onr_heavy_crossbow_pl|唐 式 重 弩
+itm_onr_pellet_crossbow_1|轻 型 弹 丸 弓
+itm_onr_pellet_crossbow_1_pl|轻 型 弹 丸 弓
+itm_onr_pellet_crossbow_2|中 型 弹 丸 弓
+itm_onr_pellet_crossbow_2_pl|中 型 弹 丸 弓
+itm_onr_pellet_crossbow_3|重 型 弹 丸 弓
+itm_onr_pellet_crossbow_3_pl|重 型 弹 丸 弓
+itm_onr_pick|鹤 嘴 锄
+itm_onr_pick_pl|鹤 嘴 锄
+itm_onr_cleaver|牛 刀
+itm_onr_cleaver_pl|牛 刀
+itm_onr_knife1|柳 刃 包 丁
+itm_onr_knife1_pl|柳 刃 包 丁
+itm_onr_knife2|屠 刀
+itm_onr_knife2_pl|屠 刀
+itm_onr_ken_nata|剑 山 刀
+itm_onr_ken_nata_pl|剑 山 刀
+itm_onr_hatchet|小 斧（甲）
+itm_onr_hatchet_pl|小 斧（甲）
+itm_onr_hatchet2|小 斧（乙）
+itm_onr_hatchet2_pl|小 斧（乙）
+itm_onr_ono2|战 斧（乙）
+itm_onr_ono2_pl|战 斧（乙）
+itm_onr_ono3|铁 锤
+itm_onr_ono3_pl|铁 锤
+itm_onr_shiv1|穴 明 锥（甲）
+itm_onr_shiv1_pl|穴 明 锥（甲）
+itm_onr_shiv2|穴 明 锥（乙）
+itm_onr_shiv2_pl|穴 明 锥（乙）
+itm_onr_tekko_a|铁 甲 钩（甲）
+itm_onr_tekko_a_pl|铁 甲 钩（甲）
+itm_onr_tekko_b|铁 甲 钩（乙）
+itm_onr_tekko_b_pl|铁 甲 钩（乙）
+itm_onr_chinese_fist_knife|唐 式 手 刺
+itm_onr_chinese_fist_knife_pl|唐 式 手 刺
+itm_onr_eku|琉 球 船 桨（エーク）
+itm_onr_eku_pl|琉 球 船 桨（エーク）
+itm_onr_kaiken|怀 剑
+itm_onr_kaiken_pl|怀 剑
+itm_onr_ya|竹 箭（大 型 箙）
+itm_onr_ya_pl|竹 箭（大 型 箙）
+itm_onr_ya_small|竹 箭（箙）
+itm_onr_ya_small_pl|竹 箭（箙）
+itm_onr_togari_ya|尖 矢（大 型 箙）
+itm_onr_togari_ya_pl|尖 矢（大 型 箙）
+itm_onr_togari_ya_small|尖 矢（箙）
+itm_onr_togari_ya_small_pl|尖 矢（箙）
+itm_onr_willow_leaf_ya|柳 叶 矢（箙）
+itm_onr_willow_leaf_ya_pl|柳 叶 矢（箙）
+itm_onr_barbed_ya|肠 抉 矢（箙）
+itm_onr_barbed_ya_pl|肠 抉 矢（箙）
+itm_onr_forked_ya|雁 股 矢（箙）
+itm_onr_forked_ya_pl|雁 股 矢（箙）
+itm_onr_bolts|唐 式 弩 箭
+itm_onr_bolts_pl|唐 式 弩 箭
+itm_onr_stone_pellets|石 弹 丸
+itm_onr_stone_pellets_pl|石 弹 丸
+itm_onr_iron_pellets|铁 弹 丸
+itm_onr_iron_pellets_pl|铁 弹 丸
+itm_onr_uchine|内 根 投 箭（羽 饰）
+itm_onr_uchine_pl|内 根 投 箭（羽 饰）
+itm_onr_uchine_tassle|内 根 投 箭（房 饰）
+itm_onr_uchine_tassle_pl|内 根 投 箭（房 饰）
+itm_onr_nageyari|手 投 枪（投 枪）
+itm_onr_nageyari_pl|手 投 枪（投 枪）
+itm_onr_tokko|独 钴 杵
+itm_onr_tokko_pl|独 钴 杵
+itm_onr_bo_shuriken|棒 手 里 剑
+itm_onr_bo_shuriken_pl|棒 手 里 剑
+itm_onr_bo_shuriken_tassle|房 付 棒 手 里 剑
+itm_onr_bo_shuriken_tassle_pl|房 付 棒 手 里 剑
+itm_onr_bo_shuriken_square|角 棒 手 里 剑
+itm_onr_bo_shuriken_square_pl|角 棒 手 里 剑
+itm_onr_shaken_shuriken|十 字 车 剑（甲）
+itm_onr_shaken_shuriken_pl|十 字 车 剑（甲）
+itm_onr_shaken_shuriken_b|八 方 车 剑（乙）
+itm_onr_shaken_shuriken_b_pl|八 方 车 剑（乙）
+itm_onr_shaken_shuriken_c|铁 卍 车 剑（丙）
+itm_onr_shaken_shuriken_c_pl|铁 卍 车 剑（丙）
+itm_onr_hari_shuriken|针 手 里 剑
+itm_onr_hari_shuriken_pl|针 手 里 剑
+itm_onr_tanto_gata_shuriken|短 刀 型 手 里 剑
+itm_onr_tanto_gata_shuriken_pl|短 刀 型 手 里 剑
+itm_onr_hoko_gata_shuriken|矛 型 手 里 剑
+itm_onr_hoko_gata_shuriken_pl|矛 型 手 里 剑
+itm_onr_kunai_thrown|飞 苦 无
+itm_onr_kunai_thrown_pl|飞 苦 无
+itm_onr_sharp_wave|名 刀·荒 波
+itm_onr_sharp_wave_pl|名 刀·荒 波
+itm_onr_futsunomitama_no_tsurugi|神 剑·布 都 御 魂 剑
+itm_onr_futsunomitama_no_tsurugi_pl|神 剑·布 都 御 魂 剑
+itm_onr_osafune_norimitsu|名 刀·备 前 长 船 则 光
+itm_onr_osafune_norimitsu_pl|名 刀·备 前 长 船 则 光
+itm_onr_osafune_shida|名 刀·备 前 长 船 志 津
+itm_onr_osafune_shida_pl|名 刀·备 前 长 船 志 津
+itm_onr_togakure_bisento|秘 传·户 隐 眉 尖 刀
+itm_onr_togakure_bisento_pl|秘 传·户 隐 眉 尖 刀
+itm_onr_hattori_hanzo_yari|名 枪·服 部 半 藏 之 枪
+itm_onr_hattori_hanzo_yari_pl|名 枪·服 部 半 藏 之 枪
+itm_onr_chokuto_katana|古 传 直 刀（黑 漆 鞘）
+itm_onr_chokuto_katana_pl|古 传 直 刀（黑 漆 鞘）
+itm_onr_chokuto_katana_hardwood|古 传 直 刀（白 鞘）
+itm_onr_chokuto_katana_hardwood_pl|古 传 直 刀（白 鞘）
+itm_onr_ken_tanto|剑 形 短 刀
+itm_onr_ken_tanto_pl|剑 形 短 刀
+itm_onr_masamune_tanto|正 宗 短 刀
+itm_onr_masamune_tanto_pl|正 宗 短 刀
+itm_onr_yari_blade_kodachi|枪 穗 造 小 太 刀
+itm_onr_yari_blade_kodachi_pl|枪 穗 造 小 太 刀
+itm_onr_kabuto_variant_01|大 名 家 纹 笠 錣 兜（01号）
+itm_onr_kabuto_variant_01_pl|大 名 家 纹 笠 錣 兜（01号）
+itm_onr_kabuto_variant_02|大 名 家 纹 笠 錣 兜（02号）
+itm_onr_kabuto_variant_02_pl|大 名 家 纹 笠 錣 兜（02号）
+itm_onr_kabuto_variant_03|大 名 家 纹 笠 錣 兜（03号）
+itm_onr_kabuto_variant_03_pl|大 名 家 纹 笠 錣 兜（03号）
+itm_onr_kabuto_variant_04|大 名 家 纹 笠 錣 兜（04号）
+itm_onr_kabuto_variant_04_pl|大 名 家 纹 笠 錣 兜（04号）
+itm_onr_kabuto_variant_05|大 名 家 纹 笠 錣 兜（05号）
+itm_onr_kabuto_variant_05_pl|大 名 家 纹 笠 錣 兜（05号）
+itm_onr_kabuto_variant_06|大 名 家 纹 笠 錣 兜（06号）
+itm_onr_kabuto_variant_06_pl|大 名 家 纹 笠 錣 兜（06号）
+itm_onr_kabuto_variant_07|大 名 家 纹 笠 錣 兜（07号）
+itm_onr_kabuto_variant_07_pl|大 名 家 纹 笠 錣 兜（07号）
+itm_onr_kabuto_variant_08|大 名 家 纹 笠 錣 兜（08号）
+itm_onr_kabuto_variant_08_pl|大 名 家 纹 笠 錣 兜（08号）
+itm_onr_kabuto_variant_09|大 名 家 纹 笠 錣 兜（09号）
+itm_onr_kabuto_variant_09_pl|大 名 家 纹 笠 錣 兜（09号）
+itm_onr_kabuto_variant_10|大 名 家 纹 笠 錣 兜（10号）
+itm_onr_kabuto_variant_10_pl|大 名 家 纹 笠 錣 兜（10号）
+itm_onr_kabuto_variant_11|大 名 家 纹 笠 錣 兜（11号）
+itm_onr_kabuto_variant_11_pl|大 名 家 纹 笠 錣 兜（11号）
+itm_onr_kabuto_variant_12|大 名 家 纹 笠 錣 兜（12号）
+itm_onr_kabuto_variant_12_pl|大 名 家 纹 笠 錣 兜（12号）
+itm_onr_kabuto_variant_13|大 名 家 纹 笠 錣 兜（13号）
+itm_onr_kabuto_variant_13_pl|大 名 家 纹 笠 錣 兜（13号）
+itm_onr_kabuto_variant_14|大 名 家 纹 笠 錣 兜（14号）
+itm_onr_kabuto_variant_14_pl|大 名 家 纹 笠 錣 兜（14号）
+itm_onr_kabuto_variant_15|大 名 家 纹 笠 錣 兜（15号）
+itm_onr_kabuto_variant_15_pl|大 名 家 纹 笠 錣 兜（15号）
+itm_onr_kabuto_variant_16|大 名 家 纹 笠 錣 兜（16号）
+itm_onr_kabuto_variant_16_pl|大 名 家 纹 笠 錣 兜（16号）
+itm_onr_kabuto_variant_17|大 名 家 纹 笠 錣 兜（17号）
+itm_onr_kabuto_variant_17_pl|大 名 家 纹 笠 錣 兜（17号）
+itm_onr_kabuto_variant_18|大 名 家 纹 笠 錣 兜（18号）
+itm_onr_kabuto_variant_18_pl|大 名 家 纹 笠 錣 兜（18号）
+itm_onr_kabuto_variant_19|大 名 家 纹 笠 錣 兜（19号）
+itm_onr_kabuto_variant_19_pl|大 名 家 纹 笠 錣 兜（19号）
+itm_onr_kabuto_variant_20|大 名 家 纹 笠 錣 兜（20号）
+itm_onr_kabuto_variant_20_pl|大 名 家 纹 笠 錣 兜（20号）
+itm_onr_kabuto_variant_21|大 名 家 纹 笠 錣 兜（21号）
+itm_onr_kabuto_variant_21_pl|大 名 家 纹 笠 錣 兜（21号）
+itm_onr_kabuto_variant_22|大 名 家 纹 笠 錣 兜（22号）
+itm_onr_kabuto_variant_22_pl|大 名 家 纹 笠 錣 兜（22号）
+itm_onr_kabuto_variant_23|大 名 家 纹 笠 錣 兜（23号）
+itm_onr_kabuto_variant_23_pl|大 名 家 纹 笠 錣 兜（23号）
+itm_onr_kabuto_variant_24|大 名 家 纹 笠 錣 兜（24号）
+itm_onr_kabuto_variant_24_pl|大 名 家 纹 笠 錣 兜（24号）
+itm_onr_kabuto_variant_25|大 名 家 纹 笠 錣 兜（25号）
+itm_onr_kabuto_variant_25_pl|大 名 家 纹 笠 錣 兜（25号）
+itm_onr_kabuto_variant_26|大 名 家 纹 笠 錣 兜（26号）
+itm_onr_kabuto_variant_26_pl|大 名 家 纹 笠 錣 兜（26号）
+itm_onr_kabuto_variant_27|大 名 家 纹 笠 錣 兜（27号）
+itm_onr_kabuto_variant_27_pl|大 名 家 纹 笠 錣 兜（27号）
+itm_onr_kabuto_variant_28|大 名 家 纹 笠 錣 兜（28号）
+itm_onr_kabuto_variant_28_pl|大 名 家 纹 笠 錣 兜（28号）
+itm_onr_kabuto_variant_29|大 名 家 纹 笠 錣 兜（29号）
+itm_onr_kabuto_variant_29_pl|大 名 家 纹 笠 錣 兜（29号）
+itm_onr_kabuto_variant_30|大 名 家 纹 笠 錣 兜（30号）
+itm_onr_kabuto_variant_30_pl|大 名 家 纹 笠 錣 兜（30号）
+itm_onr_kabuto_variant_31|大 名 家 纹 笠 錣 兜（31号）
+itm_onr_kabuto_variant_31_pl|大 名 家 纹 笠 錣 兜（31号）
+itm_onr_kabuto_variant_32|大 名 家 纹 笠 錣 兜（32号）
+itm_onr_kabuto_variant_32_pl|大 名 家 纹 笠 錣 兜（32号）
+itm_onr_kabuto_variant_33|大 名 家 纹 笠 錣 兜（33号）
+itm_onr_kabuto_variant_33_pl|大 名 家 纹 笠 錣 兜（33号）
+itm_onr_kabuto_variant_34|大 名 家 纹 笠 錣 兜（34号）
+itm_onr_kabuto_variant_34_pl|大 名 家 纹 笠 錣 兜（34号）
+itm_onr_kabuto_variant_35|大 名 家 纹 笠 錣 兜（35号）
+itm_onr_kabuto_variant_35_pl|大 名 家 纹 笠 錣 兜（35号）
+itm_onr_ninja_to|忍 刀
+itm_onr_ninja_to_pl|忍 刀
+itm_onr_sharp_wave_new|名 刀·新 荒 波
+itm_onr_sharp_wave_new_pl|名 刀·新 荒 波
+itm_onr_moon_scimitar|明 式 偃 月 腰 刀
+itm_onr_moon_scimitar_pl|明 式 偃 月 腰 刀
+itm_onr_scorpion_scimitar|明 式 雁 翎 弯 刀
+itm_onr_scorpion_scimitar_pl|明 式 雁 翎 弯 刀
+itm_onr_onin_tachi_a|应 仁 古 传 太 刀（1号）
+itm_onr_onin_tachi_a_pl|应 仁 古 传 太 刀（1号）
+itm_onr_onin_tachi_b|应 仁 古 传 太 刀（2号）
+itm_onr_onin_tachi_b_pl|应 仁 古 传 太 刀（2号）
+itm_onr_onin_tachi_c|应 仁 古 传 太 刀（3号）
+itm_onr_onin_tachi_c_pl|应 仁 古 传 太 刀（3号）
+itm_onr_onin_tachi_d|应 仁 古 传 太 刀（4号）
+itm_onr_onin_tachi_d_pl|应 仁 古 传 太 刀（4号）
+itm_onr_onin_tachi_e|应 仁 古 传 太 刀（5号）
+itm_onr_onin_tachi_e_pl|应 仁 古 传 太 刀（5号）
+itm_onr_onin_tachi_f|应 仁 古 传 太 刀（6号）
+itm_onr_onin_tachi_f_pl|应 仁 古 传 太 刀（6号）
+itm_onr_onin_tachi_g|应 仁 古 传 太 刀（7号）
+itm_onr_onin_tachi_g_pl|应 仁 古 传 太 刀（7号）
+itm_onr_onin_tachi_h|应 仁 古 传 太 刀（8号）
+itm_onr_onin_tachi_h_pl|应 仁 古 传 太 刀（8号）

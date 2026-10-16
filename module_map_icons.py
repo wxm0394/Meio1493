@@ -308,6 +308,10 @@ map_icons = [
   ("dhow",mcn_no_shadow,"boat_d_sail_on", 0.23, 0, 0.0, 0.05, 0),
   ("dhow_on_land",mcn_no_shadow,"boat_d_sail_off", 0.23, 0),
 ]
+# === MEIO 1493: ONR TIER 3 STRATEGIC MAP ICONS INJECTION ===
+from onr_map_icons import onr_map_icons
+map_icons.extend(onr_map_icons)
+# === END ONR TIER 3 INJECTION ===
 # modmerger_start version=201 type=2
 try:
     component_name = "map_icons"

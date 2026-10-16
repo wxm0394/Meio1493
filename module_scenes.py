@@ -1410,6 +1410,18 @@ scenes = [
   # === END TEST TOWNS ===
     
 ]
+# === MEIO 1493: ONR TIER 4 KYOTO & MUROMACHI SCENES INJECTION ===
+from onr_scenes import onr_scenes
+scenes_end_idx = -1
+for _i in range(len(scenes) - 1, -1, -1):
+    if scenes[_i][0] == "scenes_end":
+        scenes_end_idx = _i
+        break
+if scenes_end_idx >= 0:
+    scenes[scenes_end_idx:scenes_end_idx] = onr_scenes
+else:
+    scenes.extend(onr_scenes)
+# === END ONR TIER 4 INJECTION ===
 # modmerger_start version=201 type=2
 try:
     component_name = "scenes"
