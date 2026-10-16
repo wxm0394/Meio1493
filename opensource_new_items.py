@@ -30,7 +30,7 @@ opensource_new_items = [
   ["onr_imperial_robe_4", "公卿便殿常服", [("yf_yabb", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 3200, weight(4)|body_armor(30)|leg_armor(14), imodbits_cloth],
   ["onr_imperial_robe_5", "古风羽衣华服", [("yf_yac", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 3500, weight(4)|body_armor(30)|leg_armor(14), imodbits_cloth],
   ["onr_imperial_robe_6", "汉风锦绣大袍", [("yf_yacc", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 3800, weight(4.5)|body_armor(34)|leg_armor(15), imodbits_cloth],
-  ["onr_imperial_crown",  "皇族平天冕旒冠", [("hanwu", 0)], itp_type_head_armor|itp_merchandise, 0, 1800, weight(1.2)|head_armor(22), imodbits_none],
+  ["onr_court_eboshi",    "公家正装立乌帽子", [("tachi_eboshi", 0)], itp_type_head_armor|itp_merchandise, 0, 850, weight(0.5)|head_armor(16), imodbits_none],
 
   # ----------------------------------------------------------------------------
   # 2. 多彩足轻阵笠 (`zuqingmao.brf`)
@@ -49,11 +49,11 @@ opensource_new_items = [
   # ----------------------------------------------------------------------------
   # 3. 日式町人/农夫便服 (`nongmin.brf`)
   # ----------------------------------------------------------------------------
-  ["onr_peasant_cloth_1", "町民浅褐粗布短衣", [("nongfu1", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 45, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
-  ["onr_peasant_cloth_2", "町民青灰染布短衣", [("nongfu2", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 50, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
-  ["onr_peasant_cloth_3", "浪人补丁窄袖和服", [("nongfu3", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 60, weight(2.2)|body_armor(14)|leg_armor(8), imodbits_cloth],
-  ["onr_peasant_cloth_4", "酒肆跑堂对襟布衣", [("nongfu4", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 55, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
-  ["onr_peasant_cloth_5", "商町伙计扎口长衣", [("nongfu5", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 65, weight(2.5)|body_armor(15)|leg_armor(8), imodbits_cloth],
+  ["onr_peasant_cloth_1", "町民浅褐粗布短衣", [("nongfug1", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 45, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
+  ["onr_peasant_cloth_2", "町民青灰染布短衣", [("nongfug2", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 50, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
+  ["onr_peasant_cloth_3", "浪人补丁窄袖和服", [("nongfug3", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 60, weight(2.2)|body_armor(14)|leg_armor(8), imodbits_cloth],
+  ["onr_peasant_cloth_4", "酒肆跑堂对襟布衣", [("nongfug4", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 55, weight(2)|body_armor(12)|leg_armor(6), imodbits_cloth],
+  ["onr_peasant_cloth_5", "商町伙计扎口长衣", [("nongfug5", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 65, weight(2.5)|body_armor(15)|leg_armor(8), imodbits_cloth],
   ["onr_peasant_hat_dayan", "编织大檐草笠", [("dayan", 0)], itp_type_head_armor|itp_merchandise, 0, 25, weight(0.5)|head_armor(8), imodbits_none],
   ["onr_peasant_head_laotou", "町翁束发巾", [("laotou", 0)], itp_type_head_armor|itp_merchandise, 0, 20, weight(0.3)|head_armor(5), imodbits_none],
   ["onr_peasant_shoes_butao", "行脚布套草鞋", [("butaow", 0)], itp_type_foot_armor|itp_merchandise, 0, 15, weight(0.8)|leg_armor(8), imodbits_none],
@@ -85,8 +85,8 @@ opensource_new_items = [
   ["onr_sashimono_ashikaga","足利幕府【二引两】宗家背旗", [("zulibeiqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 350, weight(1.5)|hit_points(240)|body_armor(9)|spd_rtng(90)|weapon_length(55), imodbits_shield],
   ["onr_sashimono_satake",  "佐竹氏【扇之月中】常陆背旗", [("zuozhuqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 260, weight(1.5)|hit_points(210)|body_armor(7)|spd_rtng(90)|weapon_length(55), imodbits_shield],
   ["onr_sashimono_nanbu",   "南部氏【向鹤之丸】奥州背旗", [("nanbuqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 260, weight(1.5)|hit_points(210)|body_armor(7)|spd_rtng(90)|weapon_length(55), imodbits_shield],
-  ["onr_sashimono_white",   "素白武者背旗", [("beiqibai", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 180, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
-  ["onr_sashimono_red",     "朱红赤备背旗", [("beiqihong", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
-  ["onr_sashimono_blue",    "靛蓝备前背旗", [("beiqilan", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
-  ["onr_sashimono_yellow",  "明黄阵中背旗", [("beiqihuang", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
+  ["onr_sashimono_white",   "上杉军【悬之乱龙】白背旗", [("ssbeiqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 180, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
+  ["onr_sashimono_red",     "武田军【风林火山】军阵背旗", [("flhsqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
+  ["onr_sashimono_blue",    "宇喜多氏【儿文字】备前背旗", [("yuduoqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
+  ["onr_sashimono_yellow",  "最上氏【二引两】山形背旗", [("yltbqi", 0)], itp_type_shield|itp_wooden_parry|itp_merchandise, itcf_carry_kite_shield, 190, weight(1.5)|hit_points(190)|body_armor(6)|spd_rtng(90)|weapon_length(55), imodbits_shield],
 ]

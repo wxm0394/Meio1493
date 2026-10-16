@@ -18,7 +18,7 @@ meio1493_scene_testbench_menu = ("meio1493_scene_testbench", 0,
       ]),
      ("tb_jump_props_museum", [], "【全素材博览展厅直传】进入无双3大型建筑 + 孤独的狼庭院与室内家具展台",
       [
-        (set_jump_mission, "mt_ai_training"),
+        (set_jump_mission, "mt_meio1493_props_museum"),
         (jump_to_scene, "scn_meio1493_all_props_museum"),
         (change_screen_mission),
       ]),

@@ -116,6 +116,6 @@ onr_scenes = [
   ("osp_u60_town_9_castle", sf_indoors, "gekokujo_interior_medium", "bo_gekokujo_interior_medium", (-100.0, -100.0), (100.0, 100.0), -100.0, "0", [], [], "0"),
   ("osp_u61_training_ground_ranged_melee_1", sf_generate, "none", "none", (0.0, 0.0), (120.0, 120.0), -100.0, "0x00000001300389800003a4ea000058340000637a0000399b", [], [], "outer_terrain_plain"),
   ("osp_u62_wedding", sf_generate, "none", "none", (0.0, 0.0), (120.0, 120.0), -100.0, "0x00000001300389800003a4ea000058340000637a0000399b", [], [], "outer_terrain_plain"),
-  ("meio1493_all_props_museum", sf_generate, "none", "none", (0.0, 0.0), (240.0, 240.0), -100.0, "0x00000000300005000007fe00000000000000000000000000", [], [], "outer_terrain_plain"),
-  ("praven_japan_garden", sf_generate, "none", "none", (0.0, 0.0), (100.0, 100.0), -100.0, "0x00000002300005000005f57b00005885000046bd00006d9c", [], [], "outer_terrain_plain"),
+   ("meio1493_all_props_museum", sf_generate, "none", "none", (0.0, 0.0), (120.0, 120.0), -100.0, "0x30000500400360d80000189f00002a8380006d91", [], [], "outer_terrain_plain"),
+  ("praven_japan_garden", sf_generate, "none", "none", (0.0, 0.0), (100.0, 100.0), -100.0, "0xa0001d9300031ccb0000156f000048ba0000361c", [], [], "outer_terrain_plain"),
 ]
