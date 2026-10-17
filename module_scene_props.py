@@ -3026,6 +3026,11 @@ from module_scene_props_shogunrp import shogunrp_t0_3_scene_props
 scene_props.extend(shogunrp_t0_3_scene_props)
 # === END SHOGUNRP PROPS INJECTION ===
 
+# === MEIO 1493: KANTOU DOURAN 1.0 SCENE PROPS INJECTION ===
+from douran_scene_props import douran_scene_props
+scene_props.extend(douran_scene_props)
+# === END KANTOU DOURAN SCENE PROPS INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"

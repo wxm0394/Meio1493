@@ -633,6 +633,12 @@ game_menus = [
       ("choose_scene",[],"Scene Chooser",
    [(jump_to_menu, "mnu_choose_scenes_0"),]
 ),
+      ("choose_douran_scenes",[],"【关东动乱】场景测试台",
+   [(jump_to_menu, "mnu_douran_test_main"),]
+),
+      ("choose_meio1493_scenes",[],"【1493测试】场景测试台",
+   [(assign, "$g_meio_tb_page", 0), (jump_to_menu, "mnu_meio1493_scene_testbench"),]
+),
 
       ("go_back_dot",
       [],
@@ -23244,6 +23250,11 @@ game_menus += choose_scene_template.generate_menus(sorted_scenes)
 from meio1493_scene_testbench import meio1493_scene_testbench_menu
 game_menus.append(meio1493_scene_testbench_menu)
 # === END MEIO 1493 TESTBENCH ===
+
+# === KANTOU DOURAN 1.0 SCENE TESTBENCH MENUS ===
+from douran_game_menus import douran_game_menus
+game_menus.extend(douran_game_menus)
+# === END KANTOU DOURAN TESTBENCH ===
 
 # modmerger_start version=201 type=2
 try:

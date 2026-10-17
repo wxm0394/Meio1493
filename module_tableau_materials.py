@@ -1396,7 +1396,263 @@ tableaus = [
 	   (assign, "$g_dthehun_sync_random", 1),
 	]),	 
 #/custom_armor
-  
+
+#Douran_tableau
+("kidatel_1", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -58),
+       (position_set_y, pos1, 105),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 105, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_kidatel_1", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("kidates_1", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -58),
+       (position_set_y, pos1, 100),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 100, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_kidatel_1", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_1_black", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -86),
+       (position_set_y, pos1, -98), #-41
+	   (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 28, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_1_black", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_1_red", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -86),
+       (position_set_y, pos1, -98), #-41
+	   (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 28, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_1_red", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_2_black", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, 91),
+       (position_set_y, pos1, 40),
+	   (position_rotate_z,pos1,180),
+	   (position_rotate_y,pos1,30),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 27, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_2_black", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+	   
+("gusoku_2_darkblue", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, 91),
+       (position_set_y, pos1, 40),
+	   (position_rotate_z,pos1,180),
+	   (position_rotate_y,pos1,30),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 27, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_2_darkblue", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_1_orange", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -86),
+       (position_set_y, pos1, -98), #-41
+	   (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 28, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_1_orange", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_1_yellow", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -86),
+       (position_set_y, pos1, -98), #-41
+	   (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 28, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_1_yellow", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("zuqingj", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, 91),
+       (position_set_y, pos1, 40),
+	   (position_rotate_z,pos1,180),
+	   (position_rotate_y,pos1,30),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 27, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_zuqing", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+
+("doumaru_ashi", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -56),
+       (position_set_y, pos1, 101), #-41
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 56, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_doumaru_ashi", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("haramaki_ashi", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -56),
+       (position_set_y, pos1, 101), #-41
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 56, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_haramaki_ashi", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+
+("gusoku_ashi", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -74),
+       (position_set_y, pos1, -117), #-41
+       (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 52, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_ashi", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+
+("gusoku_ashi2", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -65),
+       (position_set_y, pos1, -107), #-41
+       (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 35, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_ashi2", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_ashi2_red", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -65),
+       (position_set_y, pos1, -107), #-41
+       (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 35, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_ashi2_red", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+("gusoku_ashi_red", 0, "sample_shield_matte", 512, 512, 0, 0, 0, 0,
+   [
+       (store_script_param, ":banner_mesh", 1),
+
+       (set_fixed_point_multiplier, 100),
+
+       (init_position, pos1),
+       (position_set_x, pos1, -74),
+       (position_set_y, pos1, -117), #-41
+       (position_rotate_z,pos1,180),
+       (cur_tableau_add_mesh, ":banner_mesh", pos1, 52, 0),
+       (init_position, pos1),
+       (position_set_z, pos1, 10),
+       (cur_tableau_add_mesh, "mesh_tableau_mesh_gusoku_ashi_red", pos1, 0, 0),
+       (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
+       ]),
+       
+#Douran_tableau_End
 ]
 # modmerger_start version=201 type=4
 try:

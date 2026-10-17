@@ -1433,3 +1433,7 @@ try:
 except:
     raise
 # modmerger_end
+
+# Kantou Douran 1.0 Scenes Import
+from douran_scenes import douran_scenes
+scenes.extend(douran_scenes)
