@@ -2579,8 +2579,20 @@ except:
     raise
 # modmerger_end
 
-# 必改 4 & 必改 5: 箭迹特效最小试装（白名单模式，数值/普通网格/箭袋零改动）
-TARGET_ARROW_IDS = {"khergit_arrows"}
+# 必改 4 & 必改 5: 箭迹特效白名单（数值/普通网格/箭袋零改动，仅换飞行网格为黑羽箭迹）
+TARGET_ARROW_IDS = {
+    "khergit_arrows",
+    "arrows",
+    "barbed_arrows",
+    "bodkin_arrows",
+    "practice_arrows",
+    "practice_arrows_2",
+    "practice_arrows_10_amount",
+    "practice_arrows_100_amount",
+    "tutorial_arrows",
+    "gk_arrows_1",
+    "gk_arrows_2",
+}
 for item in items:
     if item[0] not in TARGET_ARROW_IDS:
         continue
@@ -2590,4 +2602,5 @@ for item in items:
     if len(matches) != 1:
         raise ValueError("Unexpected flying mesh count: " + item[0])
     item[2][matches[0]] = ("gf_arrow_3_flying_tracer", ixmesh_flying_ammo)
+
 

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_common import *
 from header_operations import *
 from header_mission_templates import *
@@ -5260,6 +5261,20 @@ mission_templates = [
         # (tutorial_message_set_background, 1),
         (tutorial_message, -1),
       ]),
+
+      # GDE 和风正坐/胡坐切换：按 V 键在领主大厅席地正坐
+      (0, 0, 1, [(key_clicked, key_v)], [
+        (get_player_agent_no, ":player_agent"),
+        (agent_is_active, ":player_agent"),
+        (agent_get_troop_id, ":player_troop", ":player_agent"),
+        (troop_get_type, ":player_gender", ":player_troop"),
+        (try_begin),
+          (eq, ":player_gender", tf_female),
+          (agent_set_animation, ":player_agent", "anim_sitting_woman_seiza", 0),
+        (else_try),
+          (agent_set_animation, ":player_agent", "anim_sitting_man_seiza", 0),
+        (try_end),
+      ]),
     ],
   ),
 
@@ -6856,6 +6871,19 @@ mission_templates = [
        (val_add, "$trainer_help_message", 1),
           ]),
 
+      # GDE 和风正坐/胡坐切换：按 V 键在领主大厅席地正坐
+      (0, 0, 1, [(key_clicked, key_v)], [
+        (get_player_agent_no, ":player_agent"),
+        (agent_is_active, ":player_agent"),
+        (agent_get_troop_id, ":player_troop", ":player_agent"),
+        (troop_get_type, ":player_gender", ":player_troop"),
+        (try_begin),
+          (eq, ":player_gender", tf_female),
+          (agent_set_animation, ":player_agent", "anim_sitting_woman_seiza", 0),
+        (else_try),
+          (agent_set_animation, ":player_agent", "anim_sitting_man_seiza", 0),
+        (try_end),
+      ]),
     ],
   ),
 
