@@ -633,6 +633,9 @@ game_menus = [
       ("choose_scene",[],"Scene Chooser",
    [(jump_to_menu, "mnu_choose_scenes_0"),]
 ),
+      ("choose_douran_scenes",[],"【关东动乱】场景测试台",
+   [(jump_to_menu, "mnu_douran_test_main"),]
+),
 
       ("go_back_dot",
       [],
