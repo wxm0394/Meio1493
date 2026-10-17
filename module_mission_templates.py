@@ -5263,7 +5263,7 @@ mission_templates = [
         (tutorial_message, -1),
       ]),
 
-      # GDE 和风正坐/起立切换：按 V 键在领主大厅席地正坐或起立
+      # GDE 和风正坐/起立切换：按 V 键在领主大厅席地正坐或起立（坐下时冻结移速防滑跪，起立恢复）
       (0, 0, 0, [(key_clicked, key_v)], [
         (get_player_agent_no, ":player_agent"),
         (try_begin),
@@ -5271,9 +5271,13 @@ mission_templates = [
           (try_begin),
             (eq, "$g_player_is_sitting", 1),
             (assign, "$g_player_is_sitting", 0),
+            (agent_set_speed_limit, ":player_agent", 100),
+            (agent_set_speed_modifier, ":player_agent", 100),
             (agent_set_animation, ":player_agent", "anim_stand_man", 0),
           (else_try),
             (assign, "$g_player_is_sitting", 1),
+            (agent_set_speed_limit, ":player_agent", 0),
+            (agent_set_speed_modifier, ":player_agent", 0),
             (agent_get_troop_id, ":player_troop", ":player_agent"),
             (troop_get_type, ":player_gender", ":player_troop"),
             (try_begin),
@@ -5286,31 +5290,18 @@ mission_templates = [
         (try_end),
       ]),
 
-      # 正坐状态移动/交互打断：按下任意移动键 (WASD/方向键/空格/交互/攻防) 立即解除正坐并起立走动
+      # 正坐状态按空格起立打断（恢复移速并站立）
       (0, 0, 0, [
         (eq, "$g_player_is_sitting", 1),
-        (this_or_next|game_key_is_down, gk_move_forward),
-        (this_or_next|game_key_is_down, gk_move_backward),
-        (this_or_next|game_key_is_down, gk_move_left),
-        (this_or_next|game_key_is_down, gk_move_right),
-        (this_or_next|game_key_is_down, gk_jump),
-        (this_or_next|game_key_is_down, gk_action),
-        (this_or_next|game_key_is_down, gk_attack),
-        (this_or_next|game_key_is_down, gk_defend),
-        (this_or_next|key_is_down, key_w),
-        (this_or_next|key_is_down, key_s),
-        (this_or_next|key_is_down, key_a),
-        (this_or_next|key_is_down, key_d),
-        (this_or_next|key_is_down, key_space),
-        (this_or_next|key_is_down, key_up),
-        (this_or_next|key_is_down, key_down),
-        (this_or_next|key_is_down, key_left),
-        (key_is_down, key_right),
+        (this_or_next|game_key_clicked, gk_jump),
+        (key_clicked, key_space),
       ], [
         (assign, "$g_player_is_sitting", 0),
         (get_player_agent_no, ":player_agent"),
         (try_begin),
           (agent_is_active, ":player_agent"),
+          (agent_set_speed_limit, ":player_agent", 100),
+          (agent_set_speed_modifier, ":player_agent", 100),
           (agent_set_animation, ":player_agent", "anim_stand_man", 0),
         (try_end),
       ]),
@@ -6875,7 +6866,7 @@ mission_templates = [
         (finish_mission, 0),
       ]),
 
-      # GDE 和风正坐/起立切换：按 V 键在领主大厅席地正坐或起立
+      # GDE 和风正坐/起立切换：按 V 键在领主大厅席地正坐或起立（坐下时冻结移速防滑跪，起立恢复）
       (0, 0, 0, [(key_clicked, key_v)], [
         (get_player_agent_no, ":player_agent"),
         (try_begin),
@@ -6883,9 +6874,13 @@ mission_templates = [
           (try_begin),
             (eq, "$g_player_is_sitting", 1),
             (assign, "$g_player_is_sitting", 0),
+            (agent_set_speed_limit, ":player_agent", 100),
+            (agent_set_speed_modifier, ":player_agent", 100),
             (agent_set_animation, ":player_agent", "anim_stand_man", 0),
           (else_try),
             (assign, "$g_player_is_sitting", 1),
+            (agent_set_speed_limit, ":player_agent", 0),
+            (agent_set_speed_modifier, ":player_agent", 0),
             (agent_get_troop_id, ":player_troop", ":player_agent"),
             (troop_get_type, ":player_gender", ":player_troop"),
             (try_begin),
@@ -6898,31 +6893,18 @@ mission_templates = [
         (try_end),
       ]),
 
-      # 正坐状态移动/交互打断：按下任意移动键 (WASD/方向键/空格/交互/攻防) 立即解除正坐并起立走动
+      # 正坐状态按空格起立打断（恢复移速并站立）
       (0, 0, 0, [
         (eq, "$g_player_is_sitting", 1),
-        (this_or_next|game_key_is_down, gk_move_forward),
-        (this_or_next|game_key_is_down, gk_move_backward),
-        (this_or_next|game_key_is_down, gk_move_left),
-        (this_or_next|game_key_is_down, gk_move_right),
-        (this_or_next|game_key_is_down, gk_jump),
-        (this_or_next|game_key_is_down, gk_action),
-        (this_or_next|game_key_is_down, gk_attack),
-        (this_or_next|game_key_is_down, gk_defend),
-        (this_or_next|key_is_down, key_w),
-        (this_or_next|key_is_down, key_s),
-        (this_or_next|key_is_down, key_a),
-        (this_or_next|key_is_down, key_d),
-        (this_or_next|key_is_down, key_space),
-        (this_or_next|key_is_down, key_up),
-        (this_or_next|key_is_down, key_down),
-        (this_or_next|key_is_down, key_left),
-        (key_is_down, key_right),
+        (this_or_next|game_key_clicked, gk_jump),
+        (key_clicked, key_space),
       ], [
         (assign, "$g_player_is_sitting", 0),
         (get_player_agent_no, ":player_agent"),
         (try_begin),
           (agent_is_active, ":player_agent"),
+          (agent_set_speed_limit, ":player_agent", 100),
+          (agent_set_speed_modifier, ":player_agent", 100),
           (agent_set_animation, ":player_agent", "anim_stand_man", 0),
         (try_end),
       ]),
@@ -6945,6 +6927,7 @@ mission_templates = [
     [
       (ti_before_mission_start, 0, 0, [],
        [
+         (assign, "$g_player_is_sitting", 0),
          (call_script, "script_change_banners_and_chest"),
          ]),
       (ti_inventory_key_pressed, 0, 0,
@@ -6967,7 +6950,7 @@ mission_templates = [
        (val_add, "$trainer_help_message", 1),
           ]),
 
-      # GDE 和风正坐/起立切换：按 V 键席地正坐或起立
+      # GDE 和风正坐/起立切换：按 V 键席地正坐或起立（坐下时冻结移速防滑跪，起立恢复）
       (0, 0, 0, [(key_clicked, key_v)], [
         (get_player_agent_no, ":player_agent"),
         (try_begin),
@@ -6975,9 +6958,13 @@ mission_templates = [
           (try_begin),
             (eq, "$g_player_is_sitting", 1),
             (assign, "$g_player_is_sitting", 0),
+            (agent_set_speed_limit, ":player_agent", 100),
+            (agent_set_speed_modifier, ":player_agent", 100),
             (agent_set_animation, ":player_agent", "anim_stand_man", 0),
           (else_try),
             (assign, "$g_player_is_sitting", 1),
+            (agent_set_speed_limit, ":player_agent", 0),
+            (agent_set_speed_modifier, ":player_agent", 0),
             (agent_get_troop_id, ":player_troop", ":player_agent"),
             (troop_get_type, ":player_gender", ":player_troop"),
             (try_begin),
@@ -6990,31 +6977,18 @@ mission_templates = [
         (try_end),
       ]),
 
-      # 正坐状态移动/交互打断：按下任意移动键 (WASD/方向键/空格/交互/攻防) 立即解除正坐并起立走动
+      # 正坐状态按空格起立打断（恢复移速并站立）
       (0, 0, 0, [
         (eq, "$g_player_is_sitting", 1),
-        (this_or_next|game_key_is_down, gk_move_forward),
-        (this_or_next|game_key_is_down, gk_move_backward),
-        (this_or_next|game_key_is_down, gk_move_left),
-        (this_or_next|game_key_is_down, gk_move_right),
-        (this_or_next|game_key_is_down, gk_jump),
-        (this_or_next|game_key_is_down, gk_action),
-        (this_or_next|game_key_is_down, gk_attack),
-        (this_or_next|game_key_is_down, gk_defend),
-        (this_or_next|key_is_down, key_w),
-        (this_or_next|key_is_down, key_s),
-        (this_or_next|key_is_down, key_a),
-        (this_or_next|key_is_down, key_d),
-        (this_or_next|key_is_down, key_space),
-        (this_or_next|key_is_down, key_up),
-        (this_or_next|key_is_down, key_down),
-        (this_or_next|key_is_down, key_left),
-        (key_is_down, key_right),
+        (this_or_next|game_key_clicked, gk_jump),
+        (key_clicked, key_space),
       ], [
         (assign, "$g_player_is_sitting", 0),
         (get_player_agent_no, ":player_agent"),
         (try_begin),
           (agent_is_active, ":player_agent"),
+          (agent_set_speed_limit, ":player_agent", 100),
+          (agent_set_speed_modifier, ":player_agent", 100),
           (agent_set_animation, ":player_agent", "anim_stand_man", 0),
         (try_end),
       ]),
