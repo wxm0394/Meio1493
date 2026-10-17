@@ -528,14 +528,11 @@ animations = [
    [1.0, "crouch_down", 56, 91,  arf_blend_in_1, 0, (0.0,0,0.0)],
  ],
  ["ride_0", acf_enforce_lowerbody, amf_client_prediction,
-  ## [10.0, "anim_human", horse_move+2000, horse_move+2100, arf_cyclic],
-  # [3.0, "anim_human_02", 600, 644, arf_cyclic],
-##   [37.0, "stand_onhorse", 0, 1110, arf_cyclic],
-##   [22.0, "stand_onhorse_sword", 0, 671, arf_cyclic],
    [15.0, "stand_onhorse", 0, 456, arf_cyclic],
+   [22.0, "stand_onhorse_sword", 0, 456, arf_cyclic],
   ],
  ["ride_1", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [1.0, "anim_human_02", 0, 31, arf_cyclic],
+   [1.0, "new_ride_1", 0, 31, arf_cyclic],
  ],
  ["lancer_ride_1", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction|amf_priority_ride|amf_play,
 ##   [0.8, "anim_human", horse_move+210, horse_move+250, arf_cyclic |  arf_blend_in_16],
@@ -545,13 +542,16 @@ animations = [
    [1.0, "anim_human", horse_move+210, horse_move+220, arf_blend_in_32],
  ],
  ["ride_2", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.8, "anim_human_02", 50, 69, arf_cyclic], 
+   [0.8, "new_ride_2", 0, 19, arf_cyclic], 
  ],
  ["ride_3", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.6, "anim_human_02", 100, 116, arf_cyclic], 
+   [0.6, "new_ride_3", 0, 16, arf_cyclic], 
  ],
  ["ride_4", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.5, "anim_human_02", 150, 165, arf_cyclic|arf_blend_in_32], 
+   [2.0, "new_ride_4a", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4b", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4d", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4e", 0, 15, arf_cyclic],
  ],
 # ["lancer_ride_4",  acf_enforce_lowerbody | acf_synch_with_horse | acf_rot_vertical_sword|acf_anim_length(100), 0,
 #   [0.5, "anim_human", horse_move+610, horse_move+650, arf_cyclic | arf_blend_in_128], 
@@ -2185,4 +2185,22 @@ assert animations[490][0] == "release_thrust_musket", "Slot 490 mismatch: " + an
 assert animations[491][0] == "release_thrust_musket_continue", "Slot 491 mismatch: " + animations[491][0]
 assert animations[492][0] == "parried_thrust_musket", "Slot 492 mismatch: " + animations[492][0]
 assert animations[493][0] == "blocked_thrust_musket", "Slot 493 mismatch: " + animations[493][0]
+
+# 必改 3: 骑乘（骑手）动作一致性断言 (125, 126, 129, 130, 131; 127/128 与马匹 553-569 不动)
+assert animations[125][0] == "ride_0", "Slot 125 mismatch: " + animations[125][0]
+assert animations[126][0] == "ride_1", "Slot 126 mismatch: " + animations[126][0]
+assert animations[127][0] == "lancer_ride_1", "Slot 127 mismatch: " + animations[127][0]
+assert animations[128][0] == "lancer_charge_parried", "Slot 128 mismatch: " + animations[128][0]
+assert animations[129][0] == "ride_2", "Slot 129 mismatch: " + animations[129][0]
+assert animations[130][0] == "ride_3", "Slot 130 mismatch: " + animations[130][0]
+assert animations[131][0] == "ride_4", "Slot 131 mismatch: " + animations[131][0]
+
+# 必改 7: 尾部追加日本坐姿动作（绝不插队，编译器自动附加 anim_ 前缀，Slot 670+）
+animations.extend([
+    ["sitting_man_seiza", 0, 67108866, [11.0, "sitting_man_seiza", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_man_agura", 0, 67108866, [11.0, "sitting_man_agura", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_woman_seiza", 0, 67108866, [11.0, "sitting_woman_seiza", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_woman_aguraR", 0, 67108866, [11.0, "sitting_woman_aguraR", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["stand_up", 256, 50331650, [1.0, "stand_man", 0, 1, 11, 0, (0.0, 0.0, 0.0), 0.0]],
+])
 
