@@ -20541,6 +20541,7 @@ scripts = [
     (try_end),
   ]),
   ("cf_fire_script", [
+    # TODO(S5-9): 替换为关东动乱完整 cf_fire_script
     (store_script_param_1, ":marksman_agent"),
     (store_script_param_2, ":flag"),
   ]),
