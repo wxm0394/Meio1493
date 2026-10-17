@@ -3021,6 +3021,11 @@ from opensource_scene_props import opensource_scene_props
 scene_props.extend(opensource_scene_props)
 # === END OPENSOURCE PROPS INJECTION ===
 
+# === MEIO 1493: SHOGUNRP JAPANESE FARMING & PROPS INJECTION ===
+from module_scene_props_shogunrp import shogunrp_t0_3_scene_props
+scene_props.extend(shogunrp_t0_3_scene_props)
+# === END SHOGUNRP PROPS INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"

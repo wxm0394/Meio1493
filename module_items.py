@@ -2563,9 +2563,20 @@ for i in range(len(items)-1, -1, -1):
         break
 if items_end_index >= 0:
     items[items_end_index:items_end_index] = gde_all_catalog_items
-else:
-    items.extend(gde_all_catalog_items)
 # === END GDE INJECTION ===
+
+# === MEIO 1493: SHOGUNRP T0 HISTORICAL & YOKAI INJECTION ===
+from module_items_shogunrp import shogunrp_all_extracted_items
+items_end_index = -1
+for i in range(len(items)-1, -1, -1):
+    if items[i][0] == "items_end":
+        items_end_index = i
+        break
+if items_end_index >= 0:
+    items[items_end_index:items_end_index] = shogunrp_all_extracted_items
+else:
+    items.extend(shogunrp_all_extracted_items)
+# === END SHOGUNRP INJECTION ===
 
 # modmerger_start version=201 type=2
 try:
