@@ -20,7 +20,7 @@ douran_menu_ids = [
 douran_game_menus = [
   (
     "douran_test_main", 0,
-    "【关东动乱 1.0】场景测试台\n请选择您要测试与漫游的场景类别：",
+    "【关东动乱 1.0】场景测试台^请选择您要测试与漫游的场景类别：",
     "none",
     [],
     [
