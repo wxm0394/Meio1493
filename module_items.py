@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from module_constants import *
 from ID_factions import *
 from header_items import  *
@@ -2577,3 +2578,16 @@ try:
 except:
     raise
 # modmerger_end
+
+# 必改 4 & 必改 5: 箭迹特效最小试装（白名单模式，数值/普通网格/箭袋零改动）
+TARGET_ARROW_IDS = {"khergit_arrows"}
+for item in items:
+    if item[0] not in TARGET_ARROW_IDS:
+        continue
+    if (item[3] & 0xff) != itp_type_arrows:
+        raise ValueError("Target is not arrows: " + item[0])
+    matches = [idx for idx, mesh in enumerate(item[2]) if mesh[1] == ixmesh_flying_ammo]
+    if len(matches) != 1:
+        raise ValueError("Unexpected flying mesh count: " + item[0])
+    item[2][matches[0]] = ("gf_arrow_3_flying_tracer", ixmesh_flying_ammo)
+
