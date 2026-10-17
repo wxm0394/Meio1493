@@ -3004,6 +3004,12 @@ scene_props = [
 
  ("physics_head" ,sokf_dynamic_physics,"bloodystumps" ,"bloodystumps_bo" , []),
 ]
+
+# === MEIO 1493: KANTOU DOURAN 1.0 SCENE PROPS INJECTION ===
+from douran_scene_props import douran_scene_props
+scene_props.extend(douran_scene_props)
+# === END KANTOU DOURAN SCENE PROPS INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"

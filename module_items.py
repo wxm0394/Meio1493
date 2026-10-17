@@ -2293,6 +2293,20 @@ else:
     items.extend(incoming_items)
 # === END INCOMING INJECTION ===
 
+# === MEIO 1493: KANTOU DOURAN 1.0 ITEMS INJECTION ===
+from douran_items import douran_items
+items_end_index = -1
+for i in range(len(items)-1, -1, -1):
+    if items[i][0] == "items_end":
+        items_end_index = i
+        break
+if items_end_index >= 0:
+    items[items_end_index:items_end_index] = douran_items
+else:
+    items.extend(douran_items)
+# === END KANTOU DOURAN ITEMS INJECTION ===
+
+
 # modmerger_start version=201 type=2
 try:
     component_name = "items"

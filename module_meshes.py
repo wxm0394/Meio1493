@@ -766,7 +766,21 @@ meshes = [
   ("checkbox_lock_on", 0, "checkbox_lock_on", 0, 0, 0, 0, 0, 0, 1, 1, 1),
   ("checkbox_lock_off", 0, "checkbox_lock_off", 0, 0, 0, 0, 0, 0, 1, 1, 1),
 
-
+  # Kantou Douran 1.0 tableau meshes
+  ("tableau_mesh_kidatel_1", 0, "tableau_mesh_kidatel_1",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_1_black", 0, "tableau_mesh_gusoku_1_black",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_1_red", 0, "tableau_mesh_gusoku_1_red",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_2_black", 0, "tableau_mesh_gusoku_2_black",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_2_darkblue", 0, "tableau_mesh_gusoku_2_darkblue",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_1_orange", 0, "tableau_mesh_gusoku_1_orange",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_1_yellow", 0, "tableau_mesh_gusoku_1_yellow",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_zuqing", 0, "tableau_mesh_zuqing",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_doumaru_ashi", 0, "tableau_mesh_doumaru_ashi",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_haramaki_ashi", 0, "tableau_mesh_haramaki_ashi",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_ashi", 0, "tableau_mesh_gusoku_ashi",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_ashi2", 0, "tableau_mesh_gusoku_ashi2",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_ashi2_red", 0, "tableau_mesh_gusoku_ashi2_red",  0, 0, 0, 0, 0, 0, 10, 10, 10),
+  ("tableau_mesh_gusoku_ashi_red", 0, "tableau_mesh_gusoku_ashi_red",  0, 0, 0, 0, 0, 0, 10, 10, 10),
 ]
 # modmerger_start version=201 type=2
 try:
