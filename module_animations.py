@@ -536,7 +536,6 @@ animations = [
    [1.0, "crouch_down", 56, 91,  arf_blend_in_1, 0, (0.0,0,0.0)],
  ],
  ["ride_0", acf_enforce_lowerbody, amf_client_prediction,
-   [22.0, "stand_onhorse_sword", 0, 456, arf_cyclic],
    [15.0, "stand_onhorse", 0, 456, arf_cyclic],
   ],
  ["ride_1", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
@@ -714,10 +713,10 @@ animations = [
 #TODO: ready bow, release javelin and reload crossbow should have the same time 
 # duration and controlled via weapon speed.
  ["ready_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
-   [1.5, "bow_animation", 0, 12, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
+   [2.1, "shcherbyna_yumi", 0, 53, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
  ],
  ["release_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_client_owner_prediction|amf_rider_rot_bow,
-   [0.3, "bow_animation", 13, 14, arf_blend_in_2],
+   [0.3, "shcherbyna_yumi", 54, 71, arf_blend_in_2],
  ],
  #not used
  ["ready_bow_mounted", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
