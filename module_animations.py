@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_common import *
 from header_animations import *
 from compiler import *
@@ -705,10 +706,10 @@ animations = [
 #TODO: ready bow, release javelin and reload crossbow should have the same time 
 # duration and controlled via weapon speed.
  ["ready_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
-   [1.5, "anim_human", combat+500, combat+530, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
+   [1.5, "bow_animation", 0, 12, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
  ],
  ["release_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_client_owner_prediction|amf_rider_rot_bow,
-   [0.3, "anim_human", combat+530, combat+532, arf_blend_in_2],
+   [0.3, "bow_animation", 13, 14, arf_blend_in_2],
  ],
  #not used
  ["ready_bow_mounted", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
@@ -2168,3 +2169,7 @@ try:
 except:
     raise
 # modmerger_end
+
+# 必改 1: 白名单制动作一致性断言 (成对替换)
+assert animations[178][0] == "ready_bow", "Slot 178 mismatch: " + animations[178][0]
+assert animations[179][0] == "release_bow", "Slot 179 mismatch: " + animations[179][0]
