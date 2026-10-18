@@ -7628,12 +7628,9 @@ mission_templates = [
     "ai_training",0,-1,
     "You start training.",
     [
-#     (0,0,af_override_horse,aif_start_alarmed,1,[]),
-     (0,0,0,aif_start_alarmed,30,[]),
-#     (1,mtef_no_leader,0,0|aif_start_alarmed,5,[]),
-#     (0,mtef_no_leader,0,0|aif_start_alarmed,0,[]),
-#     (3,mtef_enemy_party|mtef_reverse_order,0,aif_start_alarmed,6,[]),
-#     (4,mtef_enemy_party|mtef_reverse_order,0,aif_start_alarmed,0,[]),
+      (0, mtef_scene_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (1, mtef_scene_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (2, mtef_scene_source|mtef_team_0, af_override_horse, 0, 1, []),
      ],
     [
 #      (ti_before_mission_start, 0, 0, [], [(set_rain, 1,100), (set_fog_distance, 10)]),
