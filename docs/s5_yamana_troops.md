@@ -48,6 +48,10 @@
 
 ## Lv14 山名重武器足轻 ✅定稿
 
+A套（畳具足）：![Lv14-A](s5_images/yamana_lv14_tatami.png)
+
+B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
+
 杂牌军：单兵种，装备随机抽（不固定AA/BB，有好有差才是杂牌）
 
 | 部位 | 显示名 | 代号 | 属性 |
