@@ -3462,6 +3462,13 @@ TOTAL:  {reg5}"),
        ]
       ),
 
+      ("camp_open_bushi_scene_testbench", [], "【武士重制版测试】Bushi Edition 核心重制场景巡礼测试台 (精雕山城/密林关隘/名城天守/隐秘锻刀村)",
+       [
+         (assign, "$g_bushi_tb_page", 0),
+         (jump_to_menu, "mnu_bushi_scene_testbench"),
+       ]
+      ),
+
       #("content_options",[],"Dickplomacy Reloaded Content Options.",[(jump_to_menu, "mnu_content_options")]), Not used anymore, as the mod now uses a presentation
 
 		("dplmc_camp_preferences",
@@ -3649,6 +3656,13 @@ TOTAL:  {reg5}"),
        [
          (assign, "$g_meio_tb_page", 0),
          (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
+
+      ("action_open_bushi_scene_testbench", [], "【武士重制版测试】Bushi Edition 核心重制场景巡礼测试台 (精雕山城/密林关隘/名城天守/隐秘锻刀村)",
+       [
+         (assign, "$g_bushi_tb_page", 0),
+         (jump_to_menu, "mnu_bushi_scene_testbench"),
        ]
       ),
 
@@ -23255,6 +23269,11 @@ game_menus.append(meio1493_scene_testbench_menu)
 from douran_game_menus import douran_game_menus
 game_menus.extend(douran_game_menus)
 # === END KANTOU DOURAN TESTBENCH ===
+
+# === BUSHI EDITION 0.1 SCENE TESTBENCH MENU ===
+from bushi_scene_testbench import bushi_scene_testbench_menu
+game_menus.append(bushi_scene_testbench_menu)
+# === END BUSHI EDITION TESTBENCH ===
 
 # modmerger_start version=201 type=2
 try:

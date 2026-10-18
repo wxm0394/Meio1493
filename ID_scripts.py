@@ -1198,3 +1198,4 @@ script_c3_create_player_party = 1196
 script_c3_vassal_in = 1197
 script_c3_reset_profiency = 1198
 script_c3_increase_proficiency = 1199
+script_cf_fire_script = 1200

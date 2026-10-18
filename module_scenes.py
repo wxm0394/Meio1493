@@ -1437,3 +1437,7 @@ except:
 # Kantou Douran 1.0 Scenes Import
 from douran_scenes import douran_scenes
 scenes.extend(douran_scenes)
+
+# Gekokujo Bushi Edition 0.1 Scenes Import
+from bushi_scenes import bushi_scenes
+scenes.extend(bushi_scenes)
