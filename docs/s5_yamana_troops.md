@@ -56,14 +56,14 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 
 | 部位 | 显示名 | 代号 | 属性 |
 |---|---|---|---|
-| 武器 | 小刀(乙) | `onr_ko_naginatab` | Ko Naginata；长杆/不能配盾；84卖/768值；5.0重；33砍/18砍；速100；范围118 |
+| 武器 | Soshu Naginata | `gk_naginata_4` | 相州薙刀；长杆/不能配盾；1856值；4.0重；45砍/19刺；速70；范围232 |
 | 身体 | Tatami Hara-Ate Armor | `gekokujo_tatami_half_1` | +17身/+6腿；22卖/200值；6.0重 |
 | 身体 | Okegawa Hara-Ate Armor | `gekokujo_okegawa_half_1` | +21身/+7腿；28卖/260值；8.0重 |
 | 头 | Mogami Jingasa | `gekokujo_jingasa_mogami` | +21头；19卖/176值；1.8重 |
 | 脚 | 行脚布套草鞋 | `onr_peasant_shoes_butao` | +8腿；1卖/15值；0.8重 |
-| 脚 | dou waraji1 | `dou_waraji1` | +1腿；1卖/10值 |
 
-注：B套数值碾压A套，待平衡。
+注：身防头防待降（不然三款甲作废）。袋穗枪（360范围长枪）推荐给 K8 畠山总州家「密集长枪守城」。
+小刀(乙)(`onr_ko_naginatab`)/钩镰枪/袋穗枪退回武器库。
 
 ## Lv21 山名大太刀众
 
