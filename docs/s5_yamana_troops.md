@@ -90,6 +90,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 | 副武器 | 字纹枪 | （待补） | 长杆；29卖/270值；2.0重；19钝/25刺；速90；范围190；需力量12 |
 | 身体 | Koromo | `sugo_gen_clothes` | +3身/+20腿；101卖/925值；4.0重 |
 | 头 | Samurai Hachimaki | `hachimaki_sam` | +14头；63卖/576值；1.8重 |
+| 头 | Hachimaki | `hachimaki1` | +14头；115卖/576值；1.8重 |
 
 武士线：玩家不可招，战伤直接消失不进俘虏栏。
 
