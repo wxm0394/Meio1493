@@ -90,6 +90,11 @@ game_menus = [
        ], "【关东动乱1.0】196场景测试台 (特种野战/四季/阵地/搦手/居馆)", [
         (jump_to_menu, "mnu_douran_test_main"),
        ]),
+     ("camp_open_bushi_scene_testbench", [
+       ], "【武士重制版测试】24个重制场景测试台 (决战场/大名豪华内殿/锻刀山村)", [
+        (assign, "$g_bushi_tb_page", 0),
+        (jump_to_menu, "mnu_bushi_scene_testbench"),
+       ]),
      ("camp_cheat", [
         (ge, "$cheat_mode", 1),
        ], "Cheat menu.", [
@@ -160,6 +165,11 @@ game_menus = [
      ("camp_cheat_douran_scenes", [
        ], "【关东动乱1.0】196场景测试台 (特种野战/四季/阵地/搦手/居馆)", [
         (jump_to_menu, "mnu_douran_test_main"),
+       ]),
+     ("camp_cheat_bushi_scenes", [
+       ], "【武士重制版测试】24个重制场景测试台 (决战场/大名豪华内殿/锻刀山村)", [
+        (assign, "$g_bushi_tb_page", 0),
+        (jump_to_menu, "mnu_bushi_scene_testbench"),
        ]),
      ("camp_cheat_find_item", [
        ], "Find an item...", [
