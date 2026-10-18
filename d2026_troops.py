@@ -3,7 +3,7 @@ from header_common import *
 from header_troops import *
 from header_skills import *
 from module_troops import (
-    wp, def_attrib, level, lord_attrib, reserved,
+    wp, wp_melee, def_attrib, level, lord_attrib, reserved,
     knight_attrib_5, knight_attrib_4, knight_attrib_3,
     knight_skills_5, knight_skills_4, knight_skills_3,
     knows_trainer_6, knows_trainer_4, knows_trainer_3, knows_trainer_2,
@@ -728,6 +728,58 @@ troop_equipment_overrides = {
     # T5 细川京兆骑马武士 (Lv28)：高级兜，高级大铠，高级战马，重骑枪/名刀
     "trp_hosokawa_hatamoto_cavalry": ["itm_onr_kasa_jikoro_kabuto_5", "itm_onr_o_yoroi_d", "itm_onr_kegutsu", "itm_onr_shino_suneate", "itm_jumonji_yari2", "itm_gk_tachi_4", "itm_onr_dragon_warhorse"],
     # === END K7 细川 ===
+
+    # === K6 山名氏（但马山名氏）兵种树装备（S5 阶段定稿）===
+    # 足轻线（玩家可招）：
+    # Lv4 山名足轻新兵：朱赤小袖，菅笠，竹枪
+    "trp_sarranid_recruit": [
+        "itm_dou_takeyari_long2",
+        "itm_onr_kosode_b",
+        "itm_onr_suge_gasa",
+    ],
+    # Lv9 山名足轻：深红粗布小袖丙，草鞋乙，菊池枪（头盔朱漆涂胴前笠待补，按红线暂空）
+    "trp_sarranid_footman": [
+        "itm_dou_kikuchiyari2",
+        "itm_onr_coarse_kosode_c",
+        "itm_onr_waraji_b",
+    ],
+    # Lv14 山名重武器足轻：相州薙刀，最上阵笠，行脚布套草鞋，畳具足/桶川具足随机抽取
+    "trp_sarranid_veteran_footman": [
+        "itm_gk_naginata_4",
+        "itm_gekokujo_tatami_half_1",
+        "itm_gekokujo_okegawa_half_1",
+        "itm_gekokujo_jingasa_mogami",
+        "itm_onr_peasant_shoes_butao",
+    ],
+    # Lv21 山名大太刀众：相州薙刀，朱赤面頬，胫当乙，小札甲三款抽一
+    "trp_sarranid_guard": [
+        "itm_gk_naginata_4",
+        "itm_ashi_kozane",
+        "itm_ashi_kozane4",
+        "itm_ashi_kozane5",
+        "itm_sbmiankuihong",
+        "itm_onr_shino_suneate_c",
+    ],
+
+    # 武士线（领主私兵 / 玩家不可招 / 战伤消失）：
+    # Lv20 山名野太刀众：打刀丙，僧服Koromo，鉢巻/半首发带随机（副武器独钻杆/奇形短刀待补，按红线暂空）
+    "trp_sarranid_horseman": [
+        "itm_onr_uchi_gatana_c",
+        "itm_sugo_gen_clothes",
+        "itm_hachimaki_sam",
+        "itm_hachimaki1",
+        "itm_dou_hatuburi",
+    ],
+    # Lv28 山名宿老武士：长野太刀，菱缀甲/小札甲，椎形兜，锁手甲/手甲（副武器独钻杆、六文钱甲、面頬、胫当待补，按红线暂空）
+    "trp_sarranid_mamluke": [
+        "itm_onr_long_no_dachi",
+        "itm_gekokujo_hishinui_long_1",
+        "itm_arudakebikinew",
+        "itm_gekokujo_new_shiia",
+        "itm_gekokujo_tekko_4_1",
+        "itm_dou_tekkou4",
+    ],
+    # === END K6 山名 ===
 }
 
 def modmerge(var_set):
@@ -785,3 +837,84 @@ def modmerge(var_set):
     _set_upgrade("trp_amago_ashigaru", "trp_amago_samurai", None)
     _set_upgrade("trp_amago_samurai", None, None)
     # === END K8/K9 升级链 ===
+
+    # === MEIO1493: K6 山名氏属性、等级、旗标覆盖与双轨升级链（S5 阶段）===
+    yamana_troop_configs = {
+        "trp_sarranid_recruit": {
+            "name": "Yamana Ashigaru Recruit",
+            "plural": "Yamana Ashigaru Recruits",
+            "flags": tf_guarantee_armor | tf_guarantee_helmet,
+            "attrib": def_attrib | level(4),
+            "wp": wp(40),
+            "skills": knows_common,
+        },
+        "trp_sarranid_footman": {
+            "name": "Yamana Ashigaru",
+            "plural": "Yamana Ashigaru",
+            "flags": tf_guarantee_armor | tf_guarantee_boots,
+            "attrib": def_attrib | level(9),
+            "wp": wp(65),
+            "skills": knows_common | knows_ironflesh_2 | knows_power_strike_1,
+        },
+        "trp_sarranid_veteran_footman": {
+            "name": "Yamana Heavy Ashigaru",
+            "plural": "Yamana Heavy Ashigaru",
+            "flags": tf_guarantee_armor | tf_guarantee_boots | tf_guarantee_helmet,
+            "attrib": def_attrib | level(14),
+            "wp": wp(85),
+            "skills": knows_common | knows_ironflesh_3 | knows_power_strike_2 | knows_athletics_1,
+        },
+        "trp_sarranid_guard": {
+            "name": "Yamana Otachi Troops",
+            "plural": "Yamana Otachi Troops",
+            "flags": tf_guarantee_armor | tf_guarantee_boots | tf_guarantee_helmet,
+            "attrib": def_attrib | level(21),
+            "wp": wp_melee(120),
+            "skills": knows_common | knows_ironflesh_5 | knows_power_strike_4 | knows_athletics_2,
+        },
+        "trp_sarranid_horseman": {
+            "name": "Yamana Nodachi Samurai",
+            "plural": "Yamana Nodachi Samurai",
+            "flags": tf_guarantee_armor,
+            "attrib": def_attrib | level(20),
+            "wp": wp_melee(115),
+            "skills": knows_common | knows_ironflesh_4 | knows_power_strike_4 | knows_athletics_2,
+        },
+        "trp_sarranid_mamluke": {
+            "name": "Yamana Senior Samurai",
+            "plural": "Yamana Senior Samurai",
+            "flags": tf_guarantee_armor | tf_guarantee_helmet | tf_guarantee_gloves,
+            "attrib": def_attrib | level(28),
+            "wp": wp_melee(145),
+            "skills": knows_common | knows_ironflesh_6 | knows_power_strike_6 | knows_athletics_2,
+        },
+    }
+
+    for tid, cfg in yamana_troop_configs.items():
+        if tid in curr_id_map:
+            t = orig_troops[curr_id_map[tid]]
+            t[1] = cfg["name"]
+            t[2] = cfg["plural"]
+            t[3] = cfg["flags"]
+            t[8] = cfg["attrib"]
+            t[9] = cfg["wp"]
+            t[10] = cfg["skills"]
+
+    # 山名氏双轨升级链（武士足轻彻底分离）
+    # 足轻单线：新兵(4) -> 足轻(9) -> 重武器足轻(14) -> 大太刀众(21)
+    _set_upgrade("trp_sarranid_recruit", "trp_sarranid_footman", None)
+    _set_upgrade("trp_sarranid_footman", "trp_sarranid_veteran_footman", None)
+    _set_upgrade("trp_sarranid_veteran_footman", "trp_sarranid_guard", None)
+    _set_upgrade("trp_sarranid_guard", None, None)
+
+    # 武士单线：野太刀众(20) -> 宿老武士(28)
+    _set_upgrade("trp_sarranid_horseman", "trp_sarranid_mamluke", None)
+    _set_upgrade("trp_sarranid_mamluke", None, None)
+
+    # 封存断开闲置旧槽位
+    _set_upgrade("trp_sarranid_infantry", None, None)
+    _set_upgrade("trp_sarranid_skirmisher", None, None)
+    _set_upgrade("trp_sarranid_archer", None, None)
+    _set_upgrade("trp_sarranid_master_archer", None, None)
+    _set_upgrade("trp_desert_bandit", None, None)
+    # === END K6 山名 ===
