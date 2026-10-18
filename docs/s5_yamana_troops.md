@@ -53,9 +53,9 @@
 | 部位 | 显示名 | 代号 | 属性 |
 |---|---|---|---|
 | 武器 | 小刀(乙) | （待补） | 长杆/不能配盾；84卖/768值；5.0重；33砍/18砍；速100；范围118 |
-| 身体 | Tatami Hara-Ate Armor | （待补） | +17身/+6腿；22卖/200值；6.0重 |
-| 身体 | Okegawa Hara-Ate Armor | （待补） | +21身/+7腿；28卖/260值；8.0重 |
-| 头 | Jingasa | （待补） | +21头；19卖/176值；1.8重 |
+| 身体 | Tatami Hara-Ate Armor | `gekokujo_tatami_half_1` | +17身/+6腿；22卖/200值；6.0重 |
+| 身体 | Okegawa Hara-Ate Armor | `gekokujo_okegawa_half_1` | +21身/+7腿；28卖/260值；8.0重 |
+| 头 | Mogami Jingasa | `gekokujo_jingasa_mogami` | +21头；19卖/176值；1.8重 |
 | 脚 | 行脚绑套草鞋 | （待补） | +8腿；1卖/15值；0.8重 |
 | 脚 | dou waraji1 | `dou_waraji1` | +1腿；1卖/10值 |
 
