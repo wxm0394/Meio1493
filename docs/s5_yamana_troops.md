@@ -91,6 +91,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 | 身体 | Koromo | `sugo_gen_clothes` | +3身/+20腿；101卖/925值；4.0重 |
 | 头 | Samurai Hachimaki | `hachimaki_sam` | +14头；63卖/576值；1.8重 |
 | 头 | Hachimaki | `hachimaki1` | +14头；115卖/576值；1.8重 |
+| 头 | Dou Hatuburi | `dou_hatuburi` | +12头；52卖/260值；0.2重；需力量5 |
 
 武士线：玩家不可招，战伤直接消失不进俘虏栏。
 
