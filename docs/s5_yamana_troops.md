@@ -103,7 +103,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 | 身体 | Hishinui Armor | `gekokujo_hishinui_long_1` | +46身/+16腿；167卖/1525值；19.0重；需力量9 |
 | 身体 | Kozane Armor | `arudakebikinew` | +51身/+14腿；181卖/1650值；20.0重；需力量9 |
 | 身体 | Liuwen Boby | （待补，+48身/+15腿/2500值） |  |
-| 头 | Sbjiankuihong | （待补，面頬/+45头/800值） |  |
+| 头 | sbmiankuihong | （待补，面頬/+45头/800值） |  |
 | 头 | Shinominari Kabuto | `gekokujo_new_shiia` | +45头；128卖/1170值；5.0重 |
 | 手 | Tekko | `gekokujo_tekko_1`系（待确认具体） | +5身；62卖/564值；0.5重 |
 | 手 | Kusari Tekko | `gekokujo_tekko_4_1` | +6身；114卖/1040值；1.0重 |
@@ -117,7 +117,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 
 ## 备注
 
-- `hachimaki_sam` / `hachimaki1`（576文+14头防）退回足轻线，候选：山名武士线 / 僧兵系 / 一揆众（狂战士属性）。
+- `hachimaki_sam` / `hachimaki1`（576文+14头防）改派武士线（Lv20），候选：山名武士线 / 僧兵系 / 一揆众（狂战士属性）。
 - 九家一级兵菅笠（非阵笠）限定 1-3 家：山名、尼子、朝仓（2026-10-18 推荐，用户未拍板）。
 
 ---
@@ -143,5 +143,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 ### 数据核对
 - [ ] `hachimaki_sam`(63卖) vs `hachimaki1`(115卖)：同 576 值，卖价差异核对 .py
 - [ ] Lv20 衣 +3/+20：`sugo_gen_clothes` 定义确认，数值反常但字段无误
+- [ ] Lv20 轻装打刀与 K2 赤松「轻装太刀精锐」撞定位
+- [ ] 鉢巻正面红点合适性（D15 色系不做旗指物）
 - [ ] Lv21 玩家可招 + 高防：实测平衡性
 - [ ] Lv4 竹枪 250 范围 / Lv9 菊池枪 165 范围：确认武器分类
