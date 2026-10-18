@@ -56,7 +56,7 @@ opensource_new_items = [
   ["onr_peasant_cloth_5", "商町伙计扎口长衣", [("nongfug5", 0)], itp_type_body_armor|itp_covers_legs|itp_merchandise, 0, 65, weight(2.5)|body_armor(15)|leg_armor(8), imodbits_cloth],
   ["onr_peasant_hat_dayan", "编织大檐草笠", [("dayan", 0)], itp_type_head_armor|itp_merchandise, 0, 25, weight(0.5)|head_armor(8), imodbits_none],
   ["onr_peasant_head_laotou", "町翁束发巾", [("laotou", 0)], itp_type_head_armor|itp_merchandise, 0, 20, weight(0.3)|head_armor(5), imodbits_none],
-  ["onr_peasant_shoes_butao", "行脚布套草鞋", [("butaow", 0)], itp_type_foot_armor|itp_merchandise, 0, 15, weight(0.8)|leg_armor(8), imodbits_none],
+  ["onr_peasant_shoes_butao", "行脚布套草鞋", [("gekokujo_sandal_1", 0)], itp_type_foot_armor|itp_merchandise|itp_civilian|itp_attach_armature, 0, 15, weight(0.8)|leg_armor(8), imodbits_cloth],
 
   # ----------------------------------------------------------------------------
   # 4. 和种名马与大名战马 (`ma.brf`)
