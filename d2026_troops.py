@@ -733,7 +733,7 @@ troop_equipment_overrides = {
     # 足轻线（玩家可招）：
     # Lv4 山名足轻新兵：朱赤小袖，菅笠，竹枪
     "trp_sarranid_recruit": [
-        "itm_dou_takeyari_long2",
+        "itm_onr_bamboo_spear",
         "itm_onr_kosode_b",
         "itm_onr_suge_gasa",
     ],
