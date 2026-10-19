@@ -58,14 +58,14 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 
 | 部位 | 显示名 | 代号 | 属性 |
 |---|---|---|---|
-| 武器 | Soshu Naginata | `gk_naginata_4` | 相州薙刀；长杆/不能配盾；1856值；4.0重；45砍/19刺；速70；范围232 |
+| 武器 | 小刀(乙) | `onr_ko_naginatab` | Ko Naginata；长杆/不能配盾；84卖/768值；5.0重；33砍/18砍；速100；范围118 |
 | 身体 | Tatami Hara-Ate Armor | `gekokujo_tatami_half_1` | +17身/+6腿；22卖/200值；6.0重 |
 | 身体 | Okegawa Hara-Ate Armor | `gekokujo_okegawa_half_1` | +21身/+7腿；28卖/260值；8.0重 |
 | 头 | Mogami Jingasa | `gekokujo_jingasa_mogami` | +21头；19卖/176值；1.8重 |
 | 脚 | 行脚布套草鞋 | `onr_peasant_shoes_butao` | +8腿；1卖/15值；0.8重 |
 
 注：袋穗枪（360范围长枪）推荐给 K8 畠山总州家「密集长枪守城」。
-小刀(乙)(`onr_ko_naginatab`)/钩镰枪/袋穗枪退回武器库。
+钩镰枪/袋穗枪退回武器库。
 
 ## Lv21 山名大太刀众 ✅定稿
 
@@ -75,7 +75,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 
 | 部位 | 显示名 | 代号 | 属性 |
 |---|---|---|---|
-| 武器 | Soshu Naginata | `gk_naginata_4` | 相州薙刀；长杆/不能配盾；1856值；4.0重；45砍/19刺；速70；范围232 |
+| 武器 | 小刀(乙) | `onr_ko_naginatab` | Ko Naginata；长杆/不能配盾；84卖/768值；5.0重；33砍/18砍；速100；范围118 |
 | 身体 | Retainer Armor | `ashi_kozane` | +33身/+10腿；115卖/1050值；15.0重；需力量7 |
 | 身体 | Retainer Armor | `ashi_kozane4` | +34身/+11腿；115卖/1050值；15.0重；需力量7 |
 | 身体 | Retainer Armor | `ashi_kozane5` | +35身/+12腿；115卖/1050值；15.0重；需力量7 |
@@ -117,12 +117,12 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 | 身体 | Hishinui Armor | `gekokujo_hishinui_long_1` | +46身/+16腿；167卖/1525值；19.0重；需力量9 |
 | 身体 | Kozane Armor | `arudakebikinew` | +51身/+14腿；181卖/1650值；20.0重；需力量9 |
 | 身体 | Liuwen Boby | （待补，+48身/+15腿/2500值） |  |
-| 头 | sbmiankuihong | （待补，面頬/+45头/800值） |  |
+| 头 | Sbmiankuihong | `sbmiankuihong` | 面頬；+45头；88卖/800值；2.0重 |
 | 头 | Shinominari Kabuto | `gekokujo_new_shiia` | +45头；128卖/1170值；5.0重 |
 | 手 | Tekko | `gekokujo_tekko_1`系（待确认具体） | +5身；62卖/564值；0.5重 |
 | 手 | Kusari Tekko | `gekokujo_tekko_4_1` | +6身；114卖/1040值；1.0重 |
 | 手 | dou tekkou4 | `dou_tekkou4` | +5身；82卖/750值；0.2重；需力量12 |
-| 腿 | 胫当(乙) | （待补，+26腿/620值） |  |
+| 腿 | Shino Suneate C | `onr_shino_suneate_c` | 胫当(乙)；+26腿；68卖/620值；2.5重 |
 
 武士线：玩家不可招，战伤直接消失不进俘虏栏。
 注：剩余红色系甲胄足量配山名所有大名不重样（用户2026-10-19）。
