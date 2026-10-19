@@ -741,11 +741,17 @@ troop_equipment_overrides = {
         "itm_onr_kosode_h",
         "itm_dou_waraji1",
     ],
-    # Lv9 山名足轻：深红粗布小袖丙，草鞋乙，菊池枪（头盔朱漆涂胴前笠待补，按红线暂空）
+    # Lv9 山名薙刀足轻：短素枪、小刀甲/乙、草鞋甲、武家礼装肩衣/武家肩衣辛、朱漆赤备阵笠/朱漆金涂胴前军笠/浅蓝糸足轻军笠
     "trp_sarranid_footman": [
-        "itm_dou_kikuchiyari2",
-        "itm_onr_coarse_kosode_c",
-        "itm_onr_waraji_b",
+        "itm_onr_short_su_yari",
+        "itm_onr_ko_naginata",
+        "itm_onr_ko_naginatab",
+        "itm_onr_waraji_a",
+        "itm_onr_kataginu_a",
+        "itm_onr_kataginu_k",
+        "itm_onr_jingasa_red_plain",
+        "itm_onr_jingasa_red_crest",
+        "itm_onr_jingasa_lightblue",
     ],
     # Lv14 山名重武器足轻：相州薙刀，最上阵笠，行脚布套草鞋，畳具足/桶川具足随机抽取
     "trp_sarranid_veteran_footman": [
