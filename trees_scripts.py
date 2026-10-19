@@ -182,9 +182,24 @@ scripts = [
   #try-else block here to get 'troop-no' (or above) for non-kingdom trees
   (faction_get_slot, ":troop_no", ":culture", slot_faction_tier_1_troop),
   # lowest troop tiers initialization BEGIN 
-  (troop_set_slot, "trp_temp_array_a", 0, 1),           # Number of Lowest Tier Troop
+  (assign, ":root_count", 1),
   (troop_set_slot, "trp_temp_array_a", 1, 1),           # 1 for 1st troop
   (troop_set_slot, "trp_temp_array_b", 1, ":troop_no"), # 1st troop id
+
+  # MEIO1493: Support independent second root branch (e.g. Yamana samurai line)
+  (assign, ":root_2", 0),
+  (try_begin),
+     (eq, ":culture", "fac_culture_6"), # Yamana Clan
+     (assign, ":root_2", "trp_sarranid_horseman"), # Yamana Nodachi Samurai
+  (try_end),
+
+  (try_begin),
+     (gt, ":root_2", 0),
+     (assign, ":root_count", 2),
+     (troop_set_slot, "trp_temp_array_a", 2, 2),
+     (troop_set_slot, "trp_temp_array_b", 2, ":root_2"),
+  (try_end),
+  (troop_set_slot, "trp_temp_array_a", 0, ":root_count"), # Number of Lowest Tier Troops
   # lowest troop tiers initialization END 
   (assign, ":max_tier", 0), (assign, ":no_tier", 0),
   ## Calculates number of tiers--":max_tiers" and number of branches (more or less)
@@ -273,6 +288,12 @@ scripts = [
   (try_end),
   # Pass 2: Top-down assign starting leaf index in trp_temp_array_c[slot + 300] and Y for all leaf nodes
   (troop_set_slot, "trp_temp_array_c", 301, 1),
+  (try_begin),
+     (troop_slot_ge, "trp_temp_array_a", 0, 2),
+     (troop_get_slot, ":root1_leaves", "trp_temp_array_c", 201),
+     (store_add, ":root2_leaf_idx", 1, ":root1_leaves"),
+     (troop_set_slot, "trp_temp_array_c", 302, ":root2_leaf_idx"),
+  (try_end),
   (try_for_range, ":tier", 0, ":max_tier"),
      (store_mul, ":slot_for_prev_num", ":tier", 10),
      (store_add, ":next_tier", ":tier", 1),
