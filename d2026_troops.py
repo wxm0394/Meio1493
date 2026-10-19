@@ -736,6 +736,10 @@ troop_equipment_overrides = {
         "itm_onr_bamboo_spear",
         "itm_onr_kosode_b",
         "itm_onr_suge_gasa",
+        "itm_takeyari",
+        "itm_onr_coarse_kosode_c",
+        "itm_onr_kosode_h",
+        "itm_dou_waraji1",
     ],
     # Lv9 山名足轻：深红粗布小袖丙，草鞋乙，菊池枪（头盔朱漆涂胴前笠待补，按红线暂空）
     "trp_sarranid_footman": [
