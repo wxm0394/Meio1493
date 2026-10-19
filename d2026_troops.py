@@ -745,7 +745,7 @@ troop_equipment_overrides = {
     ],
     # Lv14 山名重武器足轻：相州薙刀，最上阵笠，行脚布套草鞋，畳具足/桶川具足随机抽取
     "trp_sarranid_veteran_footman": [
-        "itm_gk_naginata_4",
+        "itm_onr_ko_naginatab",
         "itm_gekokujo_tatami_half_1",
         "itm_gekokujo_okegawa_half_1",
         "itm_gekokujo_jingasa_mogami",
@@ -775,7 +775,7 @@ troop_equipment_overrides = {
         "itm_onr_long_no_dachi",
         "itm_gekokujo_hishinui_long_1",
         "itm_arudakebikinew",
-        "itm_gekokujo_new_shiia",
+        "itm_gekokujo_new_shiia", "itm_sbmiankuihong",
         "itm_gekokujo_tekko_4_1",
         "itm_dou_tekkou4",
     ],
