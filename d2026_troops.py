@@ -900,6 +900,18 @@ def modmerge(var_set):
             t[9] = cfg["wp"]
             t[10] = cfg["skills"]
 
+    # 显式重置所有山名兵种与强盗的 upgrade 槽位（消除旧的双分支残余）
+    for t_name in ["trp_sarranid_recruit", "trp_sarranid_footman", "trp_sarranid_veteran_footman",
+                   "trp_sarranid_guard", "trp_sarranid_horseman", "trp_sarranid_mamluke",
+                   "trp_sarranid_infantry", "trp_sarranid_skirmisher", "trp_sarranid_archer",
+                   "trp_sarranid_master_archer", "trp_desert_bandit"]:
+        if t_name in curr_id_map:
+            t = orig_troops[curr_id_map[t_name]]
+            while len(t) < 16:
+                t.append(0)
+            t[14] = 0
+            t[15] = 0
+
     # 山名氏双轨升级链（武士足轻彻底分离）
     # 足轻单线：新兵(4) -> 足轻(9) -> 重武器足轻(14) -> 大太刀众(21)
     _set_upgrade("trp_sarranid_recruit", "trp_sarranid_footman", None)
@@ -917,4 +929,25 @@ def modmerge(var_set):
     _set_upgrade("trp_sarranid_archer", None, None)
     _set_upgrade("trp_sarranid_master_archer", None, None)
     _set_upgrade("trp_desert_bandit", None, None)
+
+    # WRECK 编译器适配：清理 compiler.WRECK.upgrades 中的旧条目并写入新双轨升级
+    try:
+        import compiler
+        if hasattr(compiler, "WRECK") and hasattr(compiler.WRECK, "upgrades"):
+            yamana_filter_set = {
+                "sarranid_recruit", "sarranid_footman", "sarranid_veteran_footman",
+                "sarranid_infantry", "sarranid_guard", "sarranid_skirmisher",
+                "sarranid_archer", "sarranid_master_archer", "sarranid_horseman",
+                "sarranid_mamluke", "desert_bandit"
+            }
+            compiler.WRECK.upgrades = [
+                u for u in compiler.WRECK.upgrades
+                if not (u[1] in yamana_filter_set or (len(u) > 2 and u[2] in yamana_filter_set) or (len(u) > 3 and u[3] in yamana_filter_set))
+            ]
+            compiler.WRECK.upgrades.append(("troops", "sarranid_recruit", "sarranid_footman", 0))
+            compiler.WRECK.upgrades.append(("troops", "sarranid_footman", "sarranid_veteran_footman", 0))
+            compiler.WRECK.upgrades.append(("troops", "sarranid_veteran_footman", "sarranid_guard", 0))
+            compiler.WRECK.upgrades.append(("troops", "sarranid_horseman", "sarranid_mamluke", 0))
+    except Exception:
+        pass
     # === END K6 山名 ===
