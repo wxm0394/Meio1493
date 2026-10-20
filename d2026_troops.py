@@ -768,14 +768,14 @@ troop_equipment_overrides = {
     # Lv21 山名大太刀众：相州薙刀，朱赤面頬，胫当乙，小札甲三款抽一
     "trp_sarranid_guard": [
         "itm_onr_kiyomasa_kamayari",
-        "gekokujo_okegawa_short_3",
-        "gekokujo_okegawa_short_12",
-        "gekokujo_okegawa_short_5",
-        "gekokujo_retainer_takeda2",
-        "gekokujo_retainer_ikko",
-        "gekokujo_retainer_oda",
+        "itm_gekokujo_okegawa_short_3",
+        "itm_gekokujo_okegawa_short_12",
+        "itm_gekokujo_okegawa_short_5",
+        "itm_gekokujo_retainer_takeda2",
+        "itm_gekokujo_retainer_ikko",
+        "itm_gekokujo_retainer_oda",
         ("itm_dou_hatuburi", "itm_hachimaki_helm_red"),
-        "sune_ate_aka",
+        "itm_sune_ate_aka",
     ],
 
     # 武士线（领主私兵 / 玩家不可招 / 战伤消失）：
