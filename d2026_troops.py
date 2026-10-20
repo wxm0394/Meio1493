@@ -760,7 +760,6 @@ troop_equipment_overrides = {
         "itm_gekokujo_okegawa_half_3",
         "itm_gekokujo_okegawa_half_6",
         "itm_gekokujo_tatami_half_3",
-        "itm_gekokujo_okegawa_short_ar2",
         "itm_gekokujo_haratearuda_5",
         "itm_gk_jingasa_3",
         "itm_waraji",
