@@ -773,6 +773,10 @@ troop_equipment_overrides = {
         "itm_gekokujo_retainer_takeda2",
         ("itm_dou_hatuburi", "itm_hachimaki_helm_red"),
         "itm_sune_ate_aka",
+        "itm_eboshi_helm2_red",
+        "itm_hachimaki_helm_brown",
+        "itm_hachimaki_helm",
+        "itm_gekokujo_retainer_arm1",
     ],
 
     # 武士线（领主私兵 / 玩家不可招 / 战伤消失）：
