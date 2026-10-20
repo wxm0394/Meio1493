@@ -70,7 +70,8 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 | 武器 | Billhook Yari（钩镰枪） | `itm_onr_billhook_yari` | 长杆；268卖/1414值；3.0重；38砍/30砍；速88；范围148；需力量10 |
 | 身体 | Okegawa Hara-Ate Armor | `itm_gekokujo_okegawa_half_6` | +21身/+7腿；260值；8.0重（血红） |
 | 身体 | Tatami Hara-Ate Armor | `itm_gekokujo_tatami_half_3` | +16身/+6腿；200值；6.0重 |
-| itm_gekokujo_haratearuda_5 | Tatami Hara-Ate Armor | 200 | 6.0 | +17 | +6 | 红×2份 |
+| itm_gekokujo_haratearuda_5 | Tatami Hara-Ate Armor | 200 | 6.0 | +17 | +6 | 米袖红 |
+| itm_gekokujo_okegawa_short_ar2 | Tatami Hara-Ate Armor | 200 | 6.0 | +17 | +6 | 黄袖红 |
 | 头 | Jingasa | `itm_gk_jingasa_3` | +21头；176值；1.75重（血红） |
 | 脚 | Waraji（草鞋） | `itm_waraji` | +10腿；54值；0.5重 |
 | 脚 | Peasant Shoes Butao（行脚布套草鞋） | `itm_onr_peasant_shoes_butao` | +8腿；15值；0.8重 |
