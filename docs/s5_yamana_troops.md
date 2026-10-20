@@ -68,7 +68,7 @@ B套（桶川具足）：![Lv14-B](s5_images/yamana_lv14_okegawa.png)
 |---|---|---|---|
 | 武器 | 秘传户隐眉尖刀 | `itm_onr_togakure_bisento` | 长杆/不能配盾；858卖/4518值；6.5重；52砍/26砍；速55；范围196；需力量12 |
 | 武器 | Billhook Yari（钩镰枪） | `itm_onr_billhook_yari` | 长杆；268卖/1414值；3.0重；38砍/30砍；速88；范围148；需力量10 |
-| 身体 | Okegawa Hara-Ate Armor | `itm_gekokujo_okegawa_half_6` | +21身/+7腿；260值；8.0重（血红） |
+| 身体 | Okegawa Hara-Ate Armor | `itm_gekokujo_okegawa_half_3` | +21身/+7腿；260值；8.0重（血红） |
 | 身体 | Tatami Hara-Ate Armor | `itm_gekokujo_tatami_half_3` | +16身/+6腿；200值；6.0重 |
 | itm_gekokujo_haratearuda_5 | Tatami Hara-Ate Armor | 200 | 6.0 | +17 | +6 | 米袖红 |
 | itm_gekokujo_okegawa_short_ar2 | Tatami Hara-Ate Armor | 200 | 6.0 | +17 | +6 | 黄袖红 |
