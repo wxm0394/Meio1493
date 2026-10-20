@@ -757,11 +757,11 @@ troop_equipment_overrides = {
     "trp_sarranid_veteran_footman": [
         "itm_onr_togakure_bisento",
         "itm_onr_billhook_yari",
-        "itm_gekokujo_okegawa_half_3",
+        "itm_gekokujo_okegawa_half_6",
         "itm_gekokujo_tatami_half_3",
         "itm_gekokujo_haratearuda_5",
         "itm_gekokujo_okegawa_short_ar2",
-        "itm_gekokujo_jingasa_mogami",
+        "itm_gk_jingasa_3",
         "itm_waraji",
         "itm_onr_peasant_shoes_butao",
     ],
