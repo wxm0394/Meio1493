@@ -753,12 +753,16 @@ troop_equipment_overrides = {
         "itm_onr_jingasa_red_crest",
         "itm_onr_jingasa_lightblue",
     ],
-    # Lv14 山名重武器足轻：相州薙刀，最上阵笠，行脚布套草鞋，畳具足/桶川具足随机抽取
+    # Lv14 山名重武器足轻：秘传户隐眉尖刀、钩镰枪、桶川腹当甲、畳腹当甲甲/乙、最上阵笠、草鞋、行脚布套草鞋
     "trp_sarranid_veteran_footman": [
-        "itm_onr_ko_naginatab",
-        "itm_gekokujo_tatami_half_1",
-        "itm_gekokujo_okegawa_half_1",
+        "itm_onr_togakure_bisento",
+        "itm_onr_billhook_yari",
+        "itm_gekokujo_okegawa_half_3",
+        "itm_gekokujo_tatami_half_3",
+        "itm_gekokujo_haratearuda_5",
+        "itm_gekokujo_okegawa_short_ar2",
         "itm_gekokujo_jingasa_mogami",
+        "itm_waraji",
         "itm_onr_peasant_shoes_butao",
     ],
     # Lv21 山名大太刀众：相州薙刀，朱赤面頬，胫当乙，小札甲三款抽一
