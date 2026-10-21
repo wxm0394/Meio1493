@@ -20797,4 +20797,21 @@ def modmerge(var_set):
             scripts_dict["game_start"][1].extend(_NPC_WALKER_REFRESH_AND_PORT_OPS)
         except Exception:
             pass
+    # 山名快速战斗槽位覆盖：追加到 game_start 末尾，对齐 4+2 兵种树（彻底移除旧弓手与盾牌兵）
+    if "game_start" in scripts_dict:
+        try:
+            scripts_dict["game_start"][1].extend(_YAMANA_QUICK_BATTLE_SLOT_OPS)
+        except Exception:
+            pass
     var_set["scripts"][:] = [scripts_dict[name] for name in target_scripts_order if name in scripts_dict]
+
+# === MEIO1493: 山名快速战斗（Quick Battle）槽位对齐 4+2 兵种树（无弓手，纯足轻与武士）===
+_YAMANA_QUICK_BATTLE_SLOT_OPS = [
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_1_infantry, "trp_sarranid_veteran_footman"),
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_2_infantry, "trp_sarranid_guard"),            # 替换掉原 trp_sarranid_infantry（盾牌兵）
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_1_archer, "trp_sarranid_footman"),           # 山名无弓手：替换掉 trp_sarranid_skirmisher
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_2_archer, "trp_sarranid_guard"),             # 山名无弓手：替换掉 trp_sarranid_archer
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_1_cavalry, "trp_sarranid_horseman"),
+    (faction_set_slot, "fac_kingdom_6", slot_faction_quick_battle_tier_2_cavalry, "trp_sarranid_mamluke"),
+]
+# === END 山名快速战斗槽位覆盖 ===
