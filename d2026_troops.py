@@ -787,6 +787,12 @@ troop_equipment_overrides = {
         "itm_hachimaki_sam",
         "itm_hachimaki1",
         "itm_dou_hatuburi",
+        "itm_onr_tokko",                  # 新增：独钻杵 (value=15, 钝伤20, speed=97)
+        "itm_sbmiankuihong_8",            # 新增：Sbmiankuihong.8 面頬 (head_armor=45)
+        "itm_dou_tekkou4",                # 新增：dou tekkou4 铁甲手 (body=5, difficulty=12)
+        "itm_onr_nagimaki",               # 新增：长卷 (swing=42, thrust=24, range=136)
+        "itm_onr_o_haraate_b",            # 新增：山名重装大腹当 (body=25, leg=15)
+        "itm_onr_o_haraate_d",            # 新增：野武士大腹当（乙）(body=25, leg=15)
     ],
     # Lv28 山名宿老武士：长野太刀，菱缀甲/小札甲，椎形兜，锁手甲/手甲（副武器独钻杆、六文钱甲、面頬、胫当待补，按红线暂空）
     "trp_sarranid_mamluke": [
