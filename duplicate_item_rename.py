@@ -160,11 +160,8 @@ def actual_run(dup_groups):
                 file_changes[fn] = []
             # Replace: "id", "old_name", -> "id", "new_name",
             old_line = item['line_text']
-            new_line = old_line.replace(
-                '"{}", "{}"'.format(item['item_id'], old_name),
-                '"{}", "{}"'.format(item['item_id'], new_name),
-                1
-            )
+            pattern = '"%s",\\s*"%s"' % (re.escape(item['item_id']), re.escape(old_name))
+            new_line = re.sub(pattern, '"%s", "%s"' % (item['item_id'], new_name), old_line, count=1)
             file_changes[fn].append({
                 'line_no': item['line_no'],
                 'old_line': old_line,

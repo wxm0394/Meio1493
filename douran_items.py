@@ -787,294 +787,294 @@ douran_items = [
  imodbit_bent |imodbit_rusty | imodbit_chipped | imodbit_balanced |imodbit_tempered| imodbit_masterwork
 ],
 [
- "dou_marukiyumi", "dou_marukiyumi", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi", "dou_marukiyumi 1", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_merchandise| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(92)| difficulty(0)| spd_rtng(75)| shoot_speed(31)| accuracy(90)| thrust_damage(21, pierce),
  imodbits_bow
 ],
 [
- "dou_marukiyumi_week", "dou_marukiyumi", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi_week", "dou_marukiyumi 2", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(0)| difficulty(0)| spd_rtng(75)| shoot_speed(31)| accuracy(81)| thrust_damage(21, pierce),
  imodbits_bow
 ],
 [
- "dou_marukiyumi_y", "dou_marukiyumi_y", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi_y", "dou_marukiyumi_y 1", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(92)| difficulty(0)| spd_rtng(76)| shoot_speed(30)| accuracy(90)| thrust_damage(20, pierce),
  imodbits_bow
 ],
 [
- "dou_marukiyumi_y_week", "dou_marukiyumi_y", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi_y_week", "dou_marukiyumi_y 2", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(0)| difficulty(0)| spd_rtng(76)| shoot_speed(30)| accuracy(81)| thrust_damage(20, pierce),
  imodbits_bow
 ],
 [
- "dou_marukiyumi_t", "dou_marukiyumi_t", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi_t", "dou_marukiyumi_t 1", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(92)| difficulty(0)| spd_rtng(74)| shoot_speed(32)| accuracy(90)| thrust_damage(22, pierce),
  imodbits_bow
 ],
 [
- "dou_marukiyumi_t_week", "dou_marukiyumi_t", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
+ "dou_marukiyumi_t_week", "dou_marukiyumi_t 2", [("Douran_Yumi5",0),("Douran_Yumi5_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 30, weight(1)
  | abundance(0)| difficulty(0)| spd_rtng(74)| shoot_speed(32)| accuracy(81)| thrust_damage(22, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu", "dou_hankyuu 1", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_merchandise| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(42)| difficulty(1)| spd_rtng(73)| shoot_speed(35)| accuracy(90)| thrust_damage(24, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu_week", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu_week", "dou_hankyuu 4", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(0)| difficulty(1)| spd_rtng(73)| shoot_speed(35)| accuracy(81)| thrust_damage(24, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu_y", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu_y", "dou_hankyuu 5", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(42)| difficulty(1)| spd_rtng(74)| shoot_speed(34)| accuracy(90)| thrust_damage(23, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu_y_week", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu_y_week", "dou_hankyuu 6", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(0)| difficulty(1)| spd_rtng(74)| shoot_speed(34)| accuracy(81)| thrust_damage(23, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu_t", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu_t", "dou_hankyuu 2", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(42)| difficulty(1)| spd_rtng(72)| shoot_speed(36)| accuracy(90)| thrust_damage(25, pierce),
  imodbits_bow
 ],
 [
- "dou_hankyuu_t_week", "dou_hankyuu", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
+ "dou_hankyuu_t_week", "dou_hankyuu 3", [("Douran_Yumi4",0),("Douran_Yumi4_carry",ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 370, weight(1.1)
  | abundance(0)| difficulty(1)| spd_rtng(72)| shoot_speed(36)| accuracy(81)| thrust_damage(25, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi", "Dou_KurourushinuriYumi", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi", "Dou_KurourushinuriYumi 1", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_merchandise| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(32)| difficulty(2)| spd_rtng(71)| shoot_speed(39)| accuracy(90)| thrust_damage(28, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi_week", "Dou_KurourushinuriYumi_week", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi_week", "Dou_KurourushinuriYumi_week 2", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(0)| difficulty(2)| spd_rtng(71)| shoot_speed(39)| accuracy(81)| thrust_damage(28, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi_y", "Dou_KurourushinuriYumi", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi_y", "Dou_KurourushinuriYumi 3", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(32)| difficulty(2)| spd_rtng(72)| shoot_speed(38)| accuracy(90)| thrust_damage(27, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi_y_week", "Dou_KurourushinuriYumi_week", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi_y_week", "Dou_KurourushinuriYumi_week 3", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(0)| difficulty(2)| spd_rtng(72)| shoot_speed(38)| accuracy(81)| thrust_damage(27, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi_t", "Dou_KurourushinuriYumi", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi_t", "Dou_KurourushinuriYumi 2", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(32)| difficulty(2)| spd_rtng(70)| shoot_speed(40)| accuracy(90)| thrust_damage(29, pierce),
  imodbits_bow
 ],
 [
- "dou_kurourushinuriyumi_t_week", "Dou_KurourushinuriYumi_week", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
+ "dou_kurourushinuriyumi_t_week", "Dou_KurourushinuriYumi_week 1", [("Douran_Yumi2",0),("Douran_Yumi2_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 670, weight(1.45)
  | abundance(0)| difficulty(2)| spd_rtng(70)| shoot_speed(40)| accuracy(81)| thrust_damage(29, pierce),
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi", "Dou_SanmaiuchiYumi", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi", "Dou_SanmaiuchiYumi 1", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_merchandise| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(23)| difficulty(3)| spd_rtng(69)| shoot_speed(43)| accuracy(90)| thrust_damage(31, pierce), 
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi_week", "Dou_SanmaiuchiYumi_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi_week", "Dou_SanmaiuchiYumi_week 2", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(0)| difficulty(3)| spd_rtng(69)| shoot_speed(43)| accuracy(81)| thrust_damage(31, pierce), 
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi_y", "Dou_SanmaiuchiYumi", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi_y", "Dou_SanmaiuchiYumi 3", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(23)| difficulty(3)| spd_rtng(70)| shoot_speed(42)| accuracy(90)| thrust_damage(30, pierce), 
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi_y_week", "Dou_SanmaiuchiYumi_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi_y_week", "Dou_SanmaiuchiYumi_week 3", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(0)| difficulty(3)| spd_rtng(70)| shoot_speed(42)| accuracy(81)| thrust_damage(30, pierce), 
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi_t", "Dou_SanmaiuchiYumi", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi_t", "Dou_SanmaiuchiYumi 2", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(23)| difficulty(3)| spd_rtng(68)| shoot_speed(44)| accuracy(90)| thrust_damage(32, pierce), 
  imodbits_bow
 ],
 [
- "dou_sanmaiuchiyumi_t_week", "Dou_SanmaiuchiYumi_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanmaiuchiyumi_t_week", "Dou_SanmaiuchiYumi_week 1", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed,
  itcf_shoot_bow| itcf_carry_bow_back, 1210, weight(1.75)
  | abundance(0)| difficulty(3)| spd_rtng(68)| shoot_speed(44)| accuracy(81)| thrust_damage(32, pierce), 
  imodbits_bow
 ],
 [
- "dou_hazuyari","Dou_Hazuyari", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari", "Dou_Hazuyari 1", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_merchandise| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(26)| difficulty(4)| spd_rtng(67)| shoot_speed(47)| accuracy(90)| thrust_damage(33, pierce),
  imodbits_bow, [], [fac_kingdom_7] #sell only oda
 ],
 [
- "dou_hazuyari_melee","Dou_Hazuyari", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_melee", "Dou_Hazuyari 2", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_hazuyari_week","Dou_Hazuyari", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari_week", "Dou_Hazuyari 6", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(0)| difficulty(4)| spd_rtng(67)| shoot_speed(47)| accuracy(81)| thrust_damage(33, pierce),
  imodbits_bow
 ],
 [
- "dou_hazuyari_melee_week","Dou_Hazuyari", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_melee_week", "Dou_Hazuyari 3", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_hazuyari_y","Dou_Hazuyari", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari_y", "Dou_Hazuyari 7", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(26)| difficulty(4)| spd_rtng(68)| shoot_speed(46)| accuracy(90)| thrust_damage(32, pierce),
  imodbits_bow
 ],
 [
- "dou_hazuyari_y_melee","Dou_Hazuyari", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_y_melee", "Dou_Hazuyari 8", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_hazuyari_y_week","Dou_Hazuyari", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari_y_week", "Dou_Hazuyari 10", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(0)| difficulty(4)| spd_rtng(68)| shoot_speed(46)| accuracy(81)| thrust_damage(32, pierce),
  imodbits_bow
 ],
 [
- "dou_hazuyari_y_melee_week","Dou_Hazuyari", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_y_melee_week", "Dou_Hazuyari 9", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_hazuyari_t","Dou_Hazuyari", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari_t", "Dou_Hazuyari 4", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(26)| difficulty(4)| spd_rtng(66)| shoot_speed(48)| accuracy(90)| thrust_damage(34, pierce),
  imodbits_bow
 ],
 [
- "dou_hazuyari_t_melee","Dou_Hazuyari", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_t_melee", "Dou_Hazuyari 5", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_hazuyari_t_week","Dou_Hazuyari_week", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
+ "dou_hazuyari_t_week", "Dou_Hazuyari_week 2", [("Douran_Yumi3",0),("Douran_Yumi3", ixmesh_carry)], 
  itp_type_bow| itp_primary| itp_two_handed| itp_next_item_as_melee| itp_bonus_against_shield,
  itcf_shoot_bow, 2500, weight(1.75)
  | abundance(0)| difficulty(4)| spd_rtng(66)| shoot_speed(48)| accuracy(81)| thrust_damage(34, pierce),
  imodbits_bow
 ],
 [
- "dou_hazuyari_t_melee_week","Dou_Hazuyari_week", [("Douran_Yumi3",0)], 
+ "dou_hazuyari_t_melee_week", "Dou_Hazuyari_week 1", [("Douran_Yumi3",0)], 
  itp_type_polearm| itp_primary| itp_wooden_parry,
  itc_staff, 2500, weight(1.75)
  | difficulty(0)| spd_rtng(87)| swing_damage(25, cut)| thrust_damage(21, pierce)| weapon_length(165),
  imodbits_polearm 
 ],
 [
- "dou_sanninbari", "dou_sanninbari", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari", "dou_sanninbari 1", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(65)| shoot_speed(51)| accuracy(90)| thrust_damage(37, pierce),
  imodbits_bow
 ],
 [
- "dou_sanninbari_week", "dou_sanninbari_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari_week", "dou_sanninbari_week 2", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(65)| shoot_speed(51)| accuracy(81)| thrust_damage(37, pierce),
  imodbits_bow
 ],
 [
- "dou_sanninbari_y", "dou_sanninbari", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari_y", "dou_sanninbari 3", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(66)| shoot_speed(50)| accuracy(90)| thrust_damage(36, pierce),
  imodbits_bow
 ],
 [
- "dou_sanninbari_y_week", "dou_sanninbari_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari_y_week", "dou_sanninbari_week 3", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(66)| shoot_speed(50)| accuracy(81)| thrust_damage(36, pierce),
  imodbits_bow
 ],
 [
- "dou_sanninbari_t", "dou_sanninbari", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari_t", "dou_sanninbari 2", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(64)| shoot_speed(52)| accuracy(90)| thrust_damage(38, pierce),
  imodbits_bow
 ],
 [
- "dou_sanninbari_t_week", "dou_sanninbari_week", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
+ "dou_sanninbari_t_week", "dou_sanninbari_week 1", [("Douran_Yumi1",0),("Douran_Yumi1_carry",ixmesh_carry)],
  itp_type_bow| itp_primary| itp_two_handed| itp_bonus_against_shield,
  itcf_shoot_bow| itcf_carry_bow_back, 2800, weight(1.8)
  | abundance(20)| difficulty(5)| spd_rtng(64)| shoot_speed(52)| accuracy(81)| thrust_damage(38, pierce),
