@@ -794,12 +794,20 @@ troop_equipment_overrides = {
     ],
     # Lv28 山名宿老武士：长野太刀，菱缀甲/小札甲，椎形兜，锁手甲/手甲（副武器独钻杆、六文钱甲、面頬、胫当待补，按红线暂空）
     "trp_sarranid_mamluke": [
-        "itm_onr_long_no_dachi",
-        "itm_gekokujo_hishinui_long_1",
-        "itm_arudakebikinew",
-        "itm_gekokujo_new_shiia", "itm_sbmiankuihong",
-        "itm_gekokujo_tekko_4_1",
-        "itm_dou_tekkou4",
+        "itm_spk3",                              # Zunari Kabuto 4
+        "itm_gekokujo_kabuto_nanban_h_6",        # Momonari Kabuto 6
+        "itm_sbmiankuihong",                     # Sbmiankuihong 面頬
+        "itm_sbjiankuihong",                     # Sbjiankuihong 面頬
+        "itm_gekokujo_tekko_3_3",                # Tekko 3 手甲
+        "itm_gekokujo_mogami_long_3",            # Mogami Armor 15
+        "itm_red_samurai_oke4",                  # Gunshi Gusoku 10
+        "itm_gekokujo_mogami_long_13",           # Mogami Armor 13
+        "itm_cruise_yoroi",                      # Mogami Armor 8
+        "itm_scale_gusoku2",                     # Scale Gunshi Gusoku
+        "itm_cruise_yoroi2",                     # Mogami Armor 9
+        "itm_onr_shino_suneate_c",               # 新增：脛当(乙) 篠胫当（乙）(value=620, leg=26)
+        "itm_onr_nageyari",                      # 新增：手投枪(投枪) 手投枪（投枪）(value=240, dmg=65, speed=91)
+        "itm_dou_nagamaki",                      # 新增：Dou Nagamaki (value=4000, swing=53, length=200)
     ],
     # === END K6 山名 ===
 }
