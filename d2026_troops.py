@@ -774,13 +774,8 @@ troop_equipment_overrides = {
         ("itm_dou_hatuburi", "itm_hachimaki_helm_red"),
         "itm_sune_ate_aka",
         "itm_eboshi_helm2_red",
-        "itm_hachimaki_helm_brown",
-        "itm_hachimaki_helm",
-        "itm_gekokujo_retainer_arm1",
         "itm_eboshi_helm1_red",       # 新增：Happuri Eboshi +25 红色版
         "itm_dou_hatuburi2",          # 新增：Dou Hatuburi2 (head_armor=15, value=460)
-        "itm_gekokujo_retainer_imagawa",  # 新增：Retainer Armor 候选
-        "itm_ashi_kozane2",               # 新增：Retainer Armor 候选之三
         "itm_ashi_kozane",                # 新增：Retainer Armor 1 (红甲 +33/+12)
     ],
 
