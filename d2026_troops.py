@@ -782,11 +782,9 @@ troop_equipment_overrides = {
     # 武士线（领主私兵 / 玩家不可招 / 战伤消失）：
     # Lv20 山名野太刀众：打刀丙，僧服Koromo，鉢巻/半首发带随机（副武器独钻杆/奇形短刀待补，按红线暂空）
     "trp_sarranid_horseman": [
-        "itm_onr_uchi_gatana_c",
         "itm_sugo_gen_clothes",
         "itm_hachimaki_sam",
         "itm_hachimaki1",
-        "itm_dou_hatuburi",
         "itm_onr_tokko",                  # 新增：独钻杵 (value=15, 钝伤20, speed=97)
         "itm_sbmiankuihong_8",            # 新增：Sbmiankuihong.8 面頬 (head_armor=45)
         "itm_dou_tekkou4",                # 新增：dou tekkou4 铁甲手 (body=5, difficulty=12)
