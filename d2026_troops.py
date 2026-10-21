@@ -781,6 +781,7 @@ troop_equipment_overrides = {
         "itm_dou_hatuburi2",          # 新增：Dou Hatuburi2 (head_armor=15, value=460)
         "itm_gekokujo_retainer_imagawa",  # 新增：Retainer Armor 候选
         "itm_ashi_kozane2",               # 新增：Retainer Armor 候选之三
+        "itm_ashi_kozane",                # 新增：Retainer Armor 1 (红甲 +33/+12)
     ],
 
     # 武士线（领主私兵 / 玩家不可招 / 战伤消失）：
