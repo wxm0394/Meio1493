@@ -104,6 +104,45 @@ tracks = [
   ("gekokujo_tavern_1", "moetic_justice_tavern.mp3", mtf_module_track|mtf_sit_tavern|mtf_sit_feast, 0),
   ("gekokujo_tavern_2", "rauyo_tsuyoshi_tavern_1.mp3", mtf_module_track|mtf_sit_tavern|mtf_sit_feast, 0),
   ("gekokujo_tavern_3", "rauyo_tsuyoshi_tavern_2.mp3", mtf_module_track|mtf_sit_tavern|mtf_sit_feast, 0),
+
+  # === Kengeki Gaiden 2.0 和风音乐包 (22首) ===
+  # 野战与攻城 (Field & Siege)
+  ("kg_kodoshake", "kodoshake.ogg", mtf_module_track|mtf_sit_fight|mtf_sit_siege, mtf_sit_fight|mtf_sit_siege),
+  ("kg_battleofshinobue", "battleofshinobue.ogg", mtf_module_track|mtf_sit_fight|mtf_sit_ambushed, mtf_sit_fight|mtf_sit_ambushed),
+  ("kg_wingdrums", "wingdrums.ogg", mtf_module_track|mtf_sit_fight|mtf_sit_ambushed, mtf_sit_fight),
+  ("kg_ambushed", "ambushed.ogg", mtf_module_track|mtf_sit_ambushed|mtf_sit_siege, mtf_sit_fight),
+
+  # 比武试合与道场 (Arena & Dojo)
+  ("kg_kendo", "kendo.ogg", mtf_module_track|mtf_sit_arena, 0),
+
+  # 天守评定、大殿与宴会 (Castles, Great Halls & Feasts)
+  ("kg_thegreathall", "thegreathall.ogg", mtf_module_track|mtf_sit_town|mtf_sit_feast, mtf_sit_town|mtf_sit_night),
+
+  # 城镇、酒馆与民间乐 (Towns, Taverns & Folk)
+  ("kg_japanesefolkmusic", "japanesefolkmusic.ogg", mtf_module_track|mtf_sit_town|mtf_sit_tavern, mtf_sit_town|mtf_sit_night),
+  ("kg_momentsofhappiness", "momentsofhappiness.ogg", mtf_module_track|mtf_sit_town|mtf_sit_travel, mtf_sit_town|mtf_sit_travel),
+
+  # 潜入与夜行 (Infiltration & Night)
+  ("kg_silentintruder", "silentintruder.ogg", mtf_module_track|mtf_sit_town_infiltrate, 0),
+  ("kg_himalayanechos", "himalayanechos.ogg", mtf_module_track|mtf_sit_night, mtf_sit_town|mtf_sit_travel),
+  ("kg_wearywanderers", "wearywanderers.ogg", mtf_module_track|mtf_sit_night|mtf_sit_travel, mtf_sit_night|mtf_sit_travel),
+
+  # 大地图行军与漫游 (Travel & Campaign)
+  ("kg_mainroadtowar", "mainroadtowar.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel|mtf_sit_night),
+  ("kg_thepilgrimage", "thepilgrimage.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel|mtf_sit_night),
+  ("kg_reluctanthero", "reluctanthero.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel|mtf_sit_night),
+  ("kg_maintheme", "maintheme.ogg", mtf_module_track|mtf_sit_main_title, 0),
+
+  # 战斗结算与生死 (Victory, Defeat & Death)
+  ("kg_triumph", "triumph.ogg", mtf_module_track|mtf_persist_until_finished|mtf_sit_victorious, 0),
+  ("kg_gooddeath", "gooddeath.ogg", mtf_module_track|mtf_persist_until_finished|mtf_sit_killed, 0),
+  ("kg_alosingbattle", "alosingbattle.ogg", mtf_module_track|mtf_persist_until_finished|mtf_sit_killed, 0),
+
+  # 远征与外域行军 (Expedition)
+  ("kg_huunhuurtu1", "huunhuurtuIrikchuduk.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel),
+  ("kg_huunhuurtu2", "huunhuurtuekiattar.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel),
+  ("kg_huunhuurtu3", "huunhuurtuprayer.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel),
+  ("kg_tuvaninternationale", "tuvaninternationale.ogg", mtf_module_track|mtf_sit_travel, mtf_sit_travel),
 ]
 
 # modmerger_start version=201 type=4

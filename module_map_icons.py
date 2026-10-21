@@ -34,19 +34,19 @@ map_icons = [
   ("axeman",0,"bandit_a", avatar_scale,snd_footstep_grass, 0.15, 0.173, 0),
   ("woman",0,"woman_a", avatar_scale,snd_footstep_grass, 0.15, 0.173, 0),
   ("woman_b",0,"woman_b", avatar_scale,snd_footstep_grass, 0.15, 0.173, 0),
-  ("town",mcn_no_shadow,"map_town_a", 0.35,0),
-  ("town_steppe",mcn_no_shadow,"map_town_steppe_a", 0.35,0),
-  ("town_desert",mcn_no_shadow,"map_town_desert_a", 0.35,0),
-  ("village_a",mcn_no_shadow,"map_village_a", 0.45, 0),
-  ("village_b",mcn_no_shadow,"map_village_b", 0.45, 0),
-  ("village_c",mcn_no_shadow,"map_village_c", 0.45, 0),
+  ("town",mcn_no_shadow,"map_jtown1", 0.35,0),
+  ("town_steppe",mcn_no_shadow,"gekokujo_map_town_1", 0.35,0),
+  ("town_desert",mcn_no_shadow,"gekokujo_map_town_2", 0.35,0),
+  ("village_a",mcn_no_shadow,"icon_village", 0.45, 0),
+  ("village_b",mcn_no_shadow,"icon_village", 0.45, 0),
+  ("village_c",mcn_no_shadow,"icon_village", 0.45, 0),
   ("village_burnt_a",mcn_no_shadow,"map_village_burnt_a", 0.45, 0),
   ("village_deserted_a",mcn_no_shadow,"map_village_deserted_a", 0.45, 0),
   ("village_burnt_b",mcn_no_shadow,"map_village_burnt_b", 0.45, 0),
   ("village_deserted_b",mcn_no_shadow,"map_village_deserted_b", 0.45, 0),
   ("village_burnt_c",mcn_no_shadow,"map_village_burnt_c", 0.45, 0),
   ("village_deserted_c",mcn_no_shadow,"map_village_deserted_c", 0.45, 0),
-  ("village_snow_a",mcn_no_shadow,"map_village_snow_a", 0.45, 0),
+  ("village_snow_a",mcn_no_shadow,"icon_village", 0.45, 0),
   ("village_snow_burnt_a",mcn_no_shadow,"map_village_snow_burnt_a", 0.45, 0),
   ("village_snow_deserted_a",mcn_no_shadow,"map_village_snow_deserted_a", 0.45, 0),
 
@@ -56,14 +56,14 @@ map_icons = [
   ("ship_on_land",mcn_no_shadow,"boat_sail_off", 0.23, 0),
 
   ("castle_a",mcn_no_shadow,"map_castle_a", 0.35,0),
-  ("castle_b",mcn_no_shadow,"map_castle_b", 0.35,0),
-  ("castle_c",mcn_no_shadow,"map_castle_c", 0.35,0),
+  ("castle_b",mcn_no_shadow,"map_castle_d", 0.35,0),
+  ("castle_c",mcn_no_shadow,"gekokujo_map_castle", 0.35,0),
   ("castle_d",mcn_no_shadow,"map_castle_d", 0.35,0),
-  ("town_snow",mcn_no_shadow,"map_town_snow_a", 0.35,0),
+  ("town_snow",mcn_no_shadow,"map_jtown1", 0.35,0),
 
 
-  ("castle_snow_a",mcn_no_shadow,"map_castle_snow_a", 0.35,0),
-  ("castle_snow_b",mcn_no_shadow,"map_castle_snow_b", 0.35,0),
+  ("castle_snow_a",mcn_no_shadow,"map_castle_a", 0.35,0),
+  ("castle_snow_b",mcn_no_shadow,"gekokujo_map_castle", 0.35,0),
   ("mule",0,"icon_mule", 0.2,snd_footstep_grass, 0.15, 0.173, 0),
   ("cattle",0,"icon_cow", 0.2,snd_footstep_grass, 0.15, 0.173, 0),
   ("training_ground",mcn_no_shadow,"training", 0.35,0),
@@ -312,6 +312,14 @@ map_icons = [
 from onr_map_icons import onr_map_icons
 map_icons.extend(onr_map_icons)
 # === END ONR TIER 3 INJECTION ===
+
+# === MEIO 1493: KENGEKI GAIDEN 2.0 MAP ICONS ===
+kengeki_map_icons = [
+  ("ninja", mcn_no_shadow, "ninja_map_icon", 0.15, snd_footstep_grass),
+]
+map_icons.extend(kengeki_map_icons)
+# === END KENGEKI GAIDEN MAP ICONS ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "map_icons"

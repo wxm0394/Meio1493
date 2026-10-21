@@ -12,6 +12,7 @@ imodbits_polearm = imodbit_cracked | imodbit_bent | imodbit_balanced
 imodbits_sword = imodbit_rusty | imodbit_chipped | imodbit_balanced | imodbit_tempered
 imodbits_shield = imodbit_cracked | imodbit_battered | imodbit_thick | imodbit_reinforced
 imodbits_horse_basic = imodbit_swaybacked|imodbit_lame|imodbit_spirited|imodbit_heavy|imodbit_stubborn
+imodbits_thrown = imodbit_bent | imodbit_heavy | imodbit_balanced | imodbit_large_bag
 
 incoming_items = [
  ["brown_samurai","Brown Samurai Armor",[("brown_samurai",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,1259,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
@@ -145,7 +146,7 @@ incoming_items = [
  ["yujiangou","Yujiangou",[("yujiangou",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["yujiandai","Yujiandai",[("yujiandai",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["sljian","Sljian",[("sljian",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
- ["szbiao","Szbiao",[("szbiao",0)],itp_type_thrown|itp_primary|itp_merchandise,itcf_throw_knife,300,weight(1)|spd_rtng(90)|weapon_length(40)|thrust_damage(20,pierce),imodbits_none],
+ ["szbiao","Szbiao",[("szbiao",0)],itp_type_thrown|itp_primary|itp_merchandise,itcf_throw_knife,300,weight(1)|spd_rtng(110)|shoot_speed(45)|weapon_length(20)|max_ammo(20)|thrust_damage(22,pierce),imodbits_thrown],
  ["wushijia","Wushijia",[("wushijia",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["wushijiab","Wushijiab",[("wushijiab",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["hongjia","Hongjia",[("hongjia",0)],itp_type_body_armor|itp_covers_legs|itp_merchandise,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
