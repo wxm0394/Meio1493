@@ -14,6 +14,7 @@ from module_troops import (
     japanese_man_face_ashigaru_1, japanese_man_face_ashigaru_2,
     woman_face_1, woman_face_2
 )
+from ID_factions import fac_neutral
 
 new_troops = {
   "trp_town_23_seneschal":   ["town_23_seneschal", "Town_Seneschal", "{!}Town_1_Seneschal", 4112, 0, 0, "fac_neutral", ["itm_coarse_tunic", "itm_leather_boots"], def_attrib|level(2), wp(20), 0, 0, 0],
@@ -812,6 +813,14 @@ troop_equipment_overrides = {
     # === END K6 山名 ===
 }
 
+# === MEIO1493: 陣營覆蓋：把山名名下 4 個遺留弓手/歩種改為 neutral（九家設計：山名無弓手）===
+troop_faction_overrides = {
+    "trp_sarranid_archer": fac_neutral,
+    "trp_sarranid_master_archer": fac_neutral,
+    "trp_sarranid_infantry": fac_neutral,
+    "trp_sarranid_skirmisher": fac_neutral,
+}
+
 def modmerge(var_set):
     orig_troops = var_set["troops"]
     curr_id_map = {("trp_" + t[0]): idx for idx, t in enumerate(orig_troops)}
@@ -823,6 +832,14 @@ def modmerge(var_set):
             idx = curr_id_map[troop_id]
             orig_troops[idx][7] = new_equipment
     # === END 装备覆盖 ===
+
+    # === MEIO1493: 陣營覆蓋（不碰红线 module_troops.py，用 modmerger 修改）===
+    # troop 定义 index 6 是陣營
+    for troop_id, new_faction in troop_faction_overrides.items():
+        if troop_id in curr_id_map:
+            idx = curr_id_map[troop_id]
+            orig_troops[idx][6] = new_faction
+    # === END 陣營覆蓋 ===
 
     # === MEIO1493: K7 细川步骑分家（2026-10-13）===
     # 断 yari_ashigaru → samurai_retainer，步兵骑兵从 T1 分家
