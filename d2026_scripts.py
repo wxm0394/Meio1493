@@ -20761,6 +20761,16 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
     # 堺港 p_town_28 为真正沿海繁华贸易港，绑定至大阪湾/浪速水面港口 p_port_6
     (party_set_slot, "p_town_28", slot_town_port, "p_port_6"),
     (party_set_slot, "p_port_6", slot_port_town, "p_town_28"),
+
+    # 5. 京都室町第专属写实场景挂载
+    (party_set_slot, "p_town_6", slot_town_center, "scn_town_6_center"),
+    (party_set_slot, "p_town_6", slot_town_castle, "scn_town_6_castle"),
+    (party_set_slot, "p_town_6", slot_town_tavern, "scn_town_6_tavern"),
+    (party_set_slot, "p_town_6", slot_town_store,  "scn_town_6_store"),
+    (party_set_slot, "p_town_6", slot_town_arena,  "scn_town_6_arena"),
+    (party_set_slot, "p_town_6", slot_town_prison, "scn_town_6_prison"),
+    (party_set_slot, "p_town_6", slot_town_walls,  "scn_town_6_walls"),
+    (party_set_slot, "p_town_6", slot_town_alley,  "scn_town_6_alley"),
 ]
 # === END MEIO1493 行人与港口初始化 ===
 
