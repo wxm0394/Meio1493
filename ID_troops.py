@@ -1739,3 +1739,7 @@ trp_hatakeyama_samurai = 1737
 trp_amago_recruit = 1738
 trp_amago_ashigaru = 1739
 trp_amago_samurai = 1740
+trp_hosokawa_veteran_yari_ashigaru = 1741
+trp_hosokawa_elite_yari_ashigaru = 1742
+trp_hosokawa_veteran_yumi_ashigaru = 1743
+trp_hosokawa_elite_foot_samurai = 1744

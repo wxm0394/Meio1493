@@ -186,11 +186,14 @@ scripts = [
   (troop_set_slot, "trp_temp_array_a", 1, 1),           # 1 for 1st troop
   (troop_set_slot, "trp_temp_array_b", 1, ":troop_no"), # 1st troop id
 
-  # MEIO1493: Support independent second root branch (e.g. Yamana samurai line)
+  # MEIO1493: Support independent second root branch (e.g. Yamana / Hosokawa samurai line)
   (assign, ":root_2", 0),
   (try_begin),
      (eq, ":culture", "fac_culture_6"), # Yamana Clan
      (assign, ":root_2", "trp_sarranid_horseman"), # Yamana Nodachi Samurai
+  (else_try),
+     (eq, ":culture", "fac_culture_7"), # Hosokawa Clan
+     (assign, ":root_2", "trp_hosokawa_samurai_retainer"), # Hosokawa Samurai Retainer
   (try_end),
 
   (try_begin),
