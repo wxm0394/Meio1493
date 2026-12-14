@@ -206,10 +206,8 @@ scenes = [
     # [],[],"outer_terrain_plain"),
   ("town_5_center",sf_generate,"none", "none",(0,0),(100,100),-100,"0x00000000300214100003ecfb00002b930000051900002c29",
     [],["bonus_chest_2"],"outer_terrain_plain"),
-  ("town_6_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000002300491830004a529000036230000312a00003653",
-    [],[],"outer_terrain_plain"), #old
-  # ("town_6_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
-    # [],[],"outer_terrain_beach"),
+  ("town_6_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000033c600500000d234800001c4c00000cec00003557",
+    [],[],"outer_terrain_plain"),
   ("town_7_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000001300785320004c93200002bc700005e48000008d2",
     [],[],"outer_terrain_plain"), #old
   # ("town_7_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
@@ -265,7 +263,7 @@ scenes = [
     ["exit"],["town_4_seneschal"]),
   ("town_5_castle",sf_indoors, "castle_h_interior_a", "bo_castle_h_interior_a", (-100,-100),(100,100),-100,"0",
     ["exit"],["town_5_seneschal"]),
-  ("town_6_castle",sf_indoors, "interior_castle_z", "bo_interior_castle_z", (-100,-100),(100,100),-100,"0",
+  ("town_6_castle",sf_indoors, "gekokujo_interior_small", "bo_gekokujo_interior_small", (-100,-100),(100,100),-100,"0",
     ["exit"],["town_6_seneschal"]),
   ("town_7_castle",sf_indoors, "interior_castle_v", "bo_interior_castle_v", (-100,-100),(100,100),-100,"0",
     ["exit"],["town_7_seneschal"]),
@@ -310,7 +308,7 @@ scenes = [
     ["exit"],[]),
   ("town_5_tavern",sf_indoors, "interior_rhodok_houses_d", "bo_interior_rhodok_houses_d", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
-  ("town_6_tavern",sf_indoors, "interior_tavern_g", "bo_interior_tavern_g", (-100,-100),(100,100),-100,"0",
+  ("town_6_tavern",sf_indoors, "new_jap_tavern_interior", "bo_new_jap_tavern_interior", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_7_tavern",sf_indoors, "interior_tavern_d", "bo_interior_tavern_d", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
@@ -355,7 +353,7 @@ scenes = [
     ["exit"],[]),
   ("town_5_store",sf_indoors, "interior_rhodok_houses_b", "bo_interior_rhodok_houses_b", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
-  ("town_6_store",sf_indoors, "interior_town_house_j", "bo_interior_town_house_j", (-100,-100),(100,100),-100,"0",
+  ("town_6_store",sf_indoors, "gekokujo_interior_small", "bo_gekokujo_interior_small", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_7_store",sf_indoors, "interior_house_a", "bo_interior_house_a", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
@@ -400,8 +398,8 @@ scenes = [
     [],[],"outer_terrain_plain"),
   ("town_5_arena",sf_generate,"none", "none", (0,0),(100,100),-100,"0xa0001d9300031ccb0000156f000048ba0000361c",
     [],[],"outer_terrain_plain"),
-  ("town_6_arena",sf_generate,"none", "none", (0,0),(100,100),-100,"0xa0001d9300031ccb0000156f000048ba0000361c",
-    [],[],"outer_terrain_plain"),
+  ("town_6_arena",sf_indoors, "dojo_v1", "bo_dojo_v1", (-200,-200),(200,200),-100,"0",
+    ["exit"],[]),
   ("town_7_arena",sf_generate,"none", "none", (0,0),(100,100),-100,"0xa0001d9300031ccb0000156f000048ba0000361c",
     [],[],"outer_terrain_plain"),
   ("town_8_arena",sf_generate,"none", "none", (0,0),(100,100),-100,"0xa0001d9300031ccb0000156f000048ba0000361c",
@@ -446,7 +444,7 @@ scenes = [
     [],[]),
   ("town_5_prison",sf_indoors,"interior_prison_f", "bo_interior_prison_f", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
-  ("town_6_prison",sf_indoors,"interior_prison_e", "bo_interior_prison_e", (-100,-100),(100,100),-100,"0",
+  ("town_6_prison",sf_indoors, "gekokujo_interior_medium", "bo_gekokujo_interior_medium", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_7_prison",sf_indoors,"interior_prison_i", "bo_interior_prison_i", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
@@ -493,10 +491,8 @@ scenes = [
     # [],[],"outer_terrain_plain"),
   ("town_5_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030024e108003fd0100007bd300006c31000061aa",
     [],[],"outer_terrain_plain"),
-  ("town_6_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000002300015e300063d8800002757000055df00001b08",
-    [],[],"sea_outer_terrain_1"), #old
-  # ("town_6_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
-    # [],[],"outer_terrain_beach"),
+  ("town_6_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000000300005000006098200004dac00000d1000006fac",
+    [],[],"outer_terrain_plain"),
   ("town_7_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000013002491600055157000000d20000152a0000611a",
     [],[],"outer_terrain_plain"), #old
   # ("town_7_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
@@ -555,9 +551,7 @@ scenes = [
   ("town_5_alley",sf_generate,"none", "none", (0,0),(100,100),-100,"0x300bc5430001e0780000448a0000049f00007932",
     [],[],"outer_terrain_plain"),
   ("town_6_alley",sf_generate,"none", "none", (0,0),(100,100),-100,"0x300bc5430001e0780000448a0000049f00007932",
-    [],[],"outer_terrain_plain"), #old
-  # ("town_6_alley",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
-    # [],[],"outer_terrain_beach"),
+    [],[],"outer_terrain_plain"),
   ("town_7_alley",sf_generate,"none", "none", (0,0),(100,100),-100,"0x20008a110002589600006af30000356b00002c27",
     [],[],"outer_terrain_plain"), #old
   # ("town_7_alley",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000500000d2348000030c4000053ae00001d83",
@@ -1300,7 +1294,7 @@ scenes = [
     [],[]),
   ("town_5_room",sf_indoors, "interior_town_house_d", "bo_interior_town_house_d", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
-  ("town_6_room",sf_indoors, "interior_town_house_j", "bo_interior_town_house_j", (-100,-100),(100,100),-100,"0",
+  ("town_6_room",sf_indoors, "gekokujo_interior_small", "bo_gekokujo_interior_small", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_8_room",sf_indoors, "interior_house_b", "bo_interior_house_b", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
@@ -1410,6 +1404,20 @@ scenes = [
   # === END TEST TOWNS ===
     
 ]
+
+# === MEIO 1493: ONR TIER 4 KYOTO & MUROMACHI SCENES INJECTION ===
+from onr_scenes import onr_scenes
+scenes_end_idx = -1
+for _i in range(len(scenes) - 1, -1, -1):
+    if scenes[_i][0] == "scenes_end":
+        scenes_end_idx = _i
+        break
+if scenes_end_idx >= 0:
+    scenes[scenes_end_idx:scenes_end_idx] = onr_scenes
+else:
+    scenes.extend(onr_scenes)
+# === END ONR TIER 4 INJECTION ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scenes"
@@ -1419,3 +1427,11 @@ try:
 except:
     raise
 # modmerger_end
+
+# Kantou Douran 1.0 Scenes Import
+from douran_scenes import douran_scenes
+scenes.extend(douran_scenes)
+
+# Gekokujo Bushi Edition 0.1 Scenes Import
+from bushi_scenes import bushi_scenes
+scenes.extend(bushi_scenes)

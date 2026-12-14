@@ -3004,6 +3004,49 @@ scene_props = [
 
  ("physics_head" ,sokf_dynamic_physics,"bloodystumps" ,"bloodystumps_bo" , []),
 ]
+
+# === MEIO 1493: ONR TIER 3 MUROMACHI ARCHITECTURE & SCENE PROPS INJECTION ===
+from onr_scene_props import onr_scene_props
+scene_props.extend(onr_scene_props)
+# === END ONR TIER 3 INJECTION ===
+
+
+# === MEIO 1493: OSP JAPANESE ARCHITECTURE & PROPS INJECTION ===
+from osp_scene_props import osp_scene_props
+scene_props.extend(osp_scene_props)
+# === END OSP INJECTION ===
+
+# === MEIO 1493: MUSOU 3 & LONELY WOLF SCENE PROPS INJECTION ===
+from opensource_scene_props import opensource_scene_props
+scene_props.extend(opensource_scene_props)
+# === END OPENSOURCE PROPS INJECTION ===
+
+# === MEIO 1493: SHOGUNRP JAPANESE FARMING & PROPS INJECTION ===
+from module_scene_props_shogunrp import shogunrp_t0_3_scene_props
+scene_props.extend(shogunrp_t0_3_scene_props)
+# === END SHOGUNRP PROPS INJECTION ===
+
+# === MEIO 1493: KANTOU DOURAN 1.0 SCENE PROPS INJECTION ===
+from douran_scene_props import douran_scene_props
+scene_props.extend(douran_scene_props)
+# === END KANTOU DOURAN SCENE PROPS INJECTION ===
+
+# === MEIO 1493: KENGEKI GAIDEN 2.0 FLORA & SAKURA PARTICLES ===
+kengeki_scene_props = [
+  ("japan_maple_tree", 0, "tree_acer_1", "bo_tree_acer_1", []),
+  ("japan_sakura_tree", 0, "tree_sakura_1", "bo_tree_sakura_1", []),
+  ("japan_bamboo_1", 0, "bamboo_1", "bo_bamboo_1", []),
+  ("japan_bamboo_2", 0, "bamboo_2", "bo_bamboo_1", []),
+  ("japan_bamboo_3", 0, "bamboo_3", "bo_bamboo_1", []),
+  ("fall_sakura_flowers", 0, "prt_mesh_fall_sakura_flower", 0, [
+    (ti_on_init_scene_prop, [
+      (particle_system_burst, "psys_fall_sakura_flower", pos1, 100),
+    ]),
+  ]),
+]
+scene_props.extend(kengeki_scene_props)
+# === END KENGEKI GAIDEN SCENE PROPS ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "scene_props"
