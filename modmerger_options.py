@@ -37,7 +37,9 @@ mods_active = [
         "xgm_mod_options",
         "c3",
 	"d2026",
-	"recruit"
+	"recruit",
+	"sengoku_ai",
+	"sengoku_naval"
 ]
 
 

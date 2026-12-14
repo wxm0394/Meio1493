@@ -87,9 +87,6 @@ parties = [
   ("town_8","Hojozu", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(48.44, 39.3),[], 175),
   ("town_9","Toyama",   icon_town_snow|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(70.3, 54.8),[], 90),
   ("town_10","Wakayama",   icon_town_steppe|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(135.5, -22),[], 310),
-  ("town_26","Kawachi Iimoriyama",   icon_town|pf_town, no_menu, pt_none, fac_kingdom_8,0,ai_bhvr_hold,0,(570.3, 206.8),[], 170),
-  ("town_27","Izumo Gassantoda",  icon_town|pf_town, no_menu, pt_none, fac_kingdom_9,0,ai_bhvr_hold,0,(160, 90),[], 120),
-  ("town_28","Sakai", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(578.3, 206.8),[], 90),
   ("town_11","Masuyama",   icon_town_snow|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(46.3, 62.8),[], 150),
   ("town_12","Kanegasaki", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(-1.2, 108.9),[], 25),
   ("town_13","Matsukura",icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(70.3, 102.8),[], 60),
@@ -104,6 +101,10 @@ parties = [
   ("town_20","Izushi", icon_town_desert|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(90.3, -97.2),[], 270),
   ("town_21","Tottori", icon_town_desert|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(130.5, -78.5),[], 330),
   ("town_22","Yonago", icon_town_desert|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(162.3, -105.2),[], 225),
+  # MEIO 1493: Appended after town_22 to preserve town_1..22 offset alignment (in-bounds coords; fine-tune in map editor if needed)
+  ("town_26","Wakae",   icon_town|pf_town, no_menu, pt_none, fac_kingdom_8,0,ai_bhvr_hold,0,(106.0, 2.0),[], 170),
+  ("town_27","Izumo Gassantoda",  icon_town|pf_town, no_menu, pt_none, fac_kingdom_9,0,ai_bhvr_hold,0,(160, 90),[], 120),
+  ("town_28","Sakai", icon_town|pf_town, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(-66.0, -8.0),[], 90),
   
   #Tufan cities
   

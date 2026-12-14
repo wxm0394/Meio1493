@@ -2816,3 +2816,6 @@ str_ranged_weapons_are_allowed|远 程 武 器 被 允 许 。
 str_duel_starts_in_reg0_seconds|决 斗 {reg0}秒 钟 后 开 始 … … 
 str_faction_title_male_7|领 主 {s0}
 str_faction_title_female_7|{s0}夫 人
+str_kingdom_7_adjective|细 川 
+str_kingdom_8_adjective|畠 山 总 州 
+str_kingdom_9_adjective|尼 子 
