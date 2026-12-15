@@ -4,3 +4,7 @@ __pycache__/
 _build_output/
 *.log
 .DS_Store
+incoming/new_source/
+incoming/opensource/#Main Files.zip
+
+incoming/1017source/

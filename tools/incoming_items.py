@@ -134,7 +134,7 @@ incoming_items = [
  ["yujiangou","Yujiangou",[("yujiangou",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["yujiandai","Yujiandai",[("yujiandai",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["sljian","Sljian",[("sljian",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
- ["szbiao","Szbiao",[("szbiao",0)],itp_type_thrown|itp_primary,itc_throwing,300,weight(1)|spd_rtng(90)|weapon_length(40)|thrust_damage(20,pierce),imodbits_none],
+ ["szbiao","Szbiao",[("szbiao",0)],itp_type_thrown|itp_primary,itc_throwing,300,weight(1)|spd_rtng(110)|shoot_speed(45)|weapon_length(20)|max_ammo(20)|thrust_damage(22,pierce),imodbits_thrown],
  ["wushijia","Wushijia",[("wushijia",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["wushijiab","Wushijiab",[("wushijiab",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],
  ["hongjia","Hongjia",[("hongjia",0)],itp_type_body_armor|itp_covers_legs,0,2500,weight(12)|body_armor(48)|leg_armor(15),imodbits_none],

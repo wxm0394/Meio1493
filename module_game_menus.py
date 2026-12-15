@@ -633,6 +633,12 @@ game_menus = [
       ("choose_scene",[],"Scene Chooser",
    [(jump_to_menu, "mnu_choose_scenes_0"),]
 ),
+      ("choose_douran_scenes",[],"【关东动乱】场景测试台",
+   [(jump_to_menu, "mnu_douran_test_main"),]
+),
+      ("choose_meio1493_scenes",[],"【1493测试】场景测试台",
+   [(assign, "$g_meio_tb_page", 0), (jump_to_menu, "mnu_meio1493_scene_testbench"),]
+),
 
       ("go_back_dot",
       [],
@@ -3449,6 +3455,20 @@ TOTAL:  {reg5}"),
         ]
        ),
 
+      ("camp_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
+       [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
+
+      ("camp_open_bushi_scene_testbench", [], "【武士重制版测试】Bushi Edition 核心重制场景巡礼测试台 (精雕山城/密林关隘/名城天守/隐秘锻刀村)",
+       [
+         (assign, "$g_bushi_tb_page", 0),
+         (jump_to_menu, "mnu_bushi_scene_testbench"),
+       ]
+      ),
+
       #("content_options",[],"Dickplomacy Reloaded Content Options.",[(jump_to_menu, "mnu_content_options")]), Not used anymore, as the mod now uses a presentation
 
 		("dplmc_camp_preferences",
@@ -3631,21 +3651,20 @@ TOTAL:  {reg5}"),
       ("camp_cheat_find_item",[], "Find an item...",
        [(jump_to_menu, "mnu_cheat_find_item"),]
        ),
-    ] + ([
-      ("camp_cheat_get_onr_sample",[], "【1493测试】直接将和风全套小样放入背包(大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
+
+      ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
        [
-         (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
-         (troop_add_item, "trp_player", "itm_onr_samurai_eboshi"),
-         (troop_add_item, "trp_player", "itm_gk_jingasa_1"),
-         (troop_add_item, "trp_player", "itm_onr_waraji_a"),
-         (troop_add_item, "trp_player", "itm_gk_tachi_1"),
-         (troop_add_item, "trp_player", "itm_gk_naginata_1"),
-         (troop_add_item, "trp_player", "itm_gk_yumi_1"),
-         (troop_add_item, "trp_player", "itm_gk_arrows_1"),
-         (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
-        ]
-       ),
-    ] if ONR_DEBUG_MENUS else []) + [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
+
+      ("action_open_bushi_scene_testbench", [], "【武士重制版测试】Bushi Edition 核心重制场景巡礼测试台 (精雕山城/密林关隘/名城天守/隐秘锻刀村)",
+       [
+         (assign, "$g_bushi_tb_page", 0),
+         (jump_to_menu, "mnu_bushi_scene_testbench"),
+       ]
+      ),
 
       ("camp_cheat_0",[],"{!}Increase player RTR.",
        [
@@ -4004,16 +4023,13 @@ TOTAL:  {reg5}"),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
-    ] + ([
       ("cheat_find_item_jump_meio",[], "【明应1493】直达新增日式装备范围",
        [
         (assign, "$cheat_find_item_range_begin", "itm_onr_o_yoroi_a"),
-        (val_div, "$cheat_find_item_range_begin", max_inventory_items),
-        (val_mul, "$cheat_find_item_range_begin", max_inventory_items),
         (jump_to_menu, "mnu_cheat_find_item"),
        ]
        ),
-    ] if ONR_DEBUG_MENUS else []) + [
+    ] + [
 
        ("cheat_find_item_choose_this",[], "{!}Choose from this range.",
        [
@@ -4128,21 +4144,13 @@ TOTAL:  {reg5}"),
 			 (assign, "$g_current_opened_troop_dthehun", "$g_player_troop"),
 			 #
      ],
-    ([
-      ("action_get_onr_sample",[], "【1493测试】直接获取和风全套小样 (大铠/乌帽子/阵笠/草鞋/太刀/薙刀/和弓/竹箭)",
+    [
+      ("action_open_1493_scene_testbench", [], "【1493测试】全素材零遗漏测试台 (全图96城池轮流挂载 + 103个新场景翻页直传)",
        [
-         (troop_add_item, "trp_player", "itm_onr_o_yoroi_a"),
-         (troop_add_item, "trp_player", "itm_onr_samurai_eboshi"),
-         (troop_add_item, "trp_player", "itm_gk_jingasa_1"),
-         (troop_add_item, "trp_player", "itm_onr_waraji_a"),
-         (troop_add_item, "trp_player", "itm_gk_tachi_1"),
-         (troop_add_item, "trp_player", "itm_gk_naginata_1"),
-         (troop_add_item, "trp_player", "itm_gk_yumi_1"),
-         (troop_add_item, "trp_player", "itm_gk_arrows_1"),
-         (display_message, "@[明应1493] 已将和风全套小样放入玩家物品栏！"),
-        ]
-       ),
-    ] if ONR_DEBUG_MENUS else []) + [
+         (assign, "$g_meio_tb_page", 0),
+         (jump_to_menu, "mnu_meio1493_scene_testbench"),
+       ]
+      ),
 
       ("camp_recruit_prisoners",
        [(troops_can_join, 1),
@@ -5078,30 +5086,30 @@ TOTAL:  {reg5}"),
 
         (try_begin),
           (eq, "$g_encountered_party_template", "pt_looters"),
-          (set_background_mesh, "mesh_pic_bandits"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_mountain_bandits"),
-          (set_background_mesh, "mesh_pic_mountain_bandits"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_steppe_bandits"),
-          (set_background_mesh, "mesh_pic_steppe_bandits"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_taiga_bandits"),
-          (set_background_mesh, "mesh_pic_steppe_bandits"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_sea_raiders"),
-          (set_background_mesh, "mesh_pic_sea_raiders"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_forest_bandits"),
-          (set_background_mesh, "mesh_pic_forest_bandits"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
         (else_try),
           (this_or_next|eq, "$g_encountered_party_template", "pt_deserters"),
           (eq, "$g_encountered_party_template", "pt_routed_warriors"),
-          (set_background_mesh, "mesh_pic_deserters"),
+          (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
         #SB : dplmc party templates
         (else_try),
           (eq, "$g_encountered_party_template", "pt_center_reinforcements"),
-          (set_background_mesh, "mesh_pic_recruits"),
+          (set_background_mesh, "mesh_gekokujo_pic_recruits"),
         (else_try),
           (eq, "$g_encountered_party_template", "pt_kingdom_hero_party"),
 		  (party_stack_get_troop_id, ":leader_troop", "$g_encountered_party", 0),
@@ -6713,7 +6721,7 @@ TOTAL:  {reg5}"),
 		  (eq, "$character_gender", tf_female),#<- added
           (set_background_mesh, "mesh_pic_siege_sighted_fem"),
         (else_try),
-          (set_background_mesh, "mesh_pic_siege_sighted"),
+          (set_background_mesh, "mesh_gekokujo_pic_siege_sighted"),
         (try_end),
 		  ##diplomacy end+
     ],
@@ -7765,7 +7773,7 @@ TOTAL:  {reg5}"),
           (eq, "$character_gender", tf_female),#<- added
           (set_background_mesh, "mesh_pic_siege_sighted_fem"),
         (else_try),
-          (set_background_mesh, "mesh_pic_siege_sighted"),
+          (set_background_mesh, "mesh_gekokujo_pic_siege_sighted"),
         (try_end),
           ##diplomacy end+
         (assign, "$g_siege_force_wait", 0),
@@ -8047,7 +8055,7 @@ TOTAL:  {reg5}"),
     "The defenders sally out to meet your assault.",
     "none",
     [
-        (set_background_mesh, "mesh_pic_sally_out"),
+        (set_background_mesh, "mesh_gekokujo_pic_sally_out"),
     ],
     [
       ("continue",[],
@@ -8075,7 +8083,7 @@ TOTAL:  {reg5}"),
         # (try_end),
 		  # ##diplomacy end+
         #SB : sally picture more appropriate
-        (set_background_mesh, "mesh_pic_sally_out"),
+        (set_background_mesh, "mesh_gekokujo_pic_sally_out"),
         (assign, ":result", "$g_battle_result"),#will be reset at script_encounter_calculate_fit
         (call_script, "script_encounter_calculate_fit"),
 
@@ -8267,7 +8275,7 @@ TOTAL:  {reg5}"),
     "none",
     [
         (try_begin),
-          (set_background_mesh, "mesh_pic_siege_attack"),
+          (set_background_mesh, "mesh_gekokujo_pic_siege_attack"),
         (try_end),
         ###diplomacy start+
 		##If terrain advantage is on, use siege settings
@@ -8337,7 +8345,7 @@ TOTAL:  {reg5}"),
     "none",
     [
         (try_begin),
-          (set_background_mesh, "mesh_pic_siege_attack"),
+          (set_background_mesh, "mesh_gekokujo_pic_siege_attack"),
         (try_end),
         ###diplomacy start+
 		##If terrain advantage is on, use siege settings
@@ -9993,7 +10001,7 @@ TOTAL:  {reg5}"),
             (set_background_mesh, "mesh_pic_villageriot"),
           (else_try),
            ##diplomacy end
-            (set_background_mesh, "mesh_pic_bandits"),
+            (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
           (try_end),
         (else_try),
           (this_or_next|party_slot_eq, "$current_town", slot_village_state, svs_looted),
@@ -14162,7 +14170,7 @@ TOTAL:  {reg5}"),
     [#SB : set up picture
      (try_begin),
        (eq, "$character_gender", tf_male),
-       (set_background_mesh, "mesh_pic_escape_1"),
+       (set_background_mesh, "mesh_gekokujo_pic_escape"),
      (else_try),
        (eq, "$character_gender", tf_male),
        (set_background_mesh, "mesh_pic_escape_1_fem"),
@@ -16725,7 +16733,7 @@ goods, and books will never be sold. ^^You can change some settings here freely.
           (eq, "$character_gender", tf_female),#<- added
           (set_background_mesh, "mesh_pic_escape_1_fem"),
         (else_try),
-          (set_background_mesh, "mesh_pic_escape_1"),
+          (set_background_mesh, "mesh_gekokujo_pic_escape"),
         (try_end),
           ##diplomacy end+
     ],
@@ -21658,30 +21666,30 @@ goods, and books will never be sold. ^^You can change some settings here freely.
       (call_script, "script_set_town_picture"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_looters"),
-      (set_background_mesh, "mesh_pic_bandits"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_mountain_bandits"),
-      (set_background_mesh, "mesh_pic_mountain_bandits"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_steppe_bandits"),
-      (set_background_mesh, "mesh_pic_steppe_bandits"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_taiga_bandits"),
-      (set_background_mesh, "mesh_pic_steppe_bandits"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_sea_raiders"),
-      (set_background_mesh, "mesh_pic_sea_raiders"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_forest_bandits"),
-      (set_background_mesh, "mesh_pic_forest_bandits"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_1"),
     (else_try),
       (this_or_next|eq, "$g_encountered_party_template", "pt_deserters"),
       (eq, "$g_encountered_party_template", "pt_routed_warriors"),
-      (set_background_mesh, "mesh_pic_deserters"),
+      (set_background_mesh, "mesh_gekokujo_pic_bandits_2"),
     #SB : dplmc party templates
     (else_try),
       (eq, "$g_encountered_party_template", "pt_center_reinforcements"),
-      (set_background_mesh, "mesh_pic_recruits"),
+      (set_background_mesh, "mesh_gekokujo_pic_recruits"),
     (else_try),
       (eq, "$g_encountered_party_template", "pt_kingdom_hero_party"),
       (party_stack_get_troop_id, ":leader_troop", "$g_encountered_party", 0),
@@ -23252,6 +23260,21 @@ choose_scene_template = Game_Menu_Template(
 )
 
 game_menus += choose_scene_template.generate_menus(sorted_scenes)
+# === MEIO 1493: 103个新场景测试台菜单注入 ===
+from meio1493_scene_testbench import meio1493_scene_testbench_menu
+game_menus.append(meio1493_scene_testbench_menu)
+# === END MEIO 1493 TESTBENCH ===
+
+# === KANTOU DOURAN 1.0 SCENE TESTBENCH MENUS ===
+from douran_game_menus import douran_game_menus
+game_menus.extend(douran_game_menus)
+# === END KANTOU DOURAN TESTBENCH ===
+
+# === BUSHI EDITION 0.1 SCENE TESTBENCH MENU ===
+from bushi_scene_testbench import bushi_scene_testbench_menu
+game_menus.append(bushi_scene_testbench_menu)
+# === END BUSHI EDITION TESTBENCH ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "game_menus"

@@ -1,4 +1,4 @@
-﻿
+
 trp_multiplayer_profile_troop_male|联 机 男 性 玩 家 角 色
 trp_multiplayer_profile_troop_male_pl|联 机 男 性 玩 家 角 色
 trp_multiplayer_profile_troop_female|联 机 女 性 玩 家 角 色
@@ -1332,24 +1332,32 @@ trp_bandit_leaders_end_pl|bandit leaders end
 trp_relative_of_merchant|商 人 的 兄 弟
 trp_relative_of_merchants_end|relative of merchants end
 trp_relative_of_merchants_end_pl|relative of merchants end
-trp_hosokawa_ashigaru_recruit|细 川 足 轻 新 兵
-trp_hosokawa_ashigaru_recruit_pl|细 川 足 轻 新 兵 们
-trp_hosokawa_ashigaru|细 川 足 轻
-trp_hosokawa_ashigaru_pl|细 川 足 轻 们
-trp_hosokawa_yari_ashigaru|细 川 枪 足 轻
-trp_hosokawa_yari_ashigaru_pl|细 川 枪 足 轻 们
-trp_hosokawa_yumi_ashigaru|细 川 弓 足 轻
-trp_hosokawa_yumi_ashigaru_pl|细 川 弓 足 轻 们
-trp_hosokawa_samurai_retainer|细 川 武 士 侍 从
-trp_hosokawa_samurai_retainer_pl|细 川 武 士 侍 从 们
-trp_hosokawa_yumi_samurai|细 川 弓 武 士
-trp_hosokawa_yumi_samurai_pl|细 川 弓 武 士 们
-trp_hosokawa_samurai|细 川 武 士
-trp_hosokawa_samurai_pl|细 川 武 士 们
-trp_hosokawa_master_bowman|细 川 弓 名 人
-trp_hosokawa_master_bowman_pl|细 川 弓 名 人 们
-trp_hosokawa_hatamoto_cavalry|细 川 旗 本 骑 兵
-trp_hosokawa_hatamoto_cavalry_pl|细 川 旗 本 骑 兵 们
+trp_hosokawa_ashigaru_recruit|細 川 新 募 足 輕
+trp_hosokawa_ashigaru_recruit_pl|細 川 新 募 足 輕 們
+trp_hosokawa_ashigaru|細 川 足 輕
+trp_hosokawa_ashigaru_pl|細 川 足 輕 們
+trp_hosokawa_yari_ashigaru|細 川 槍 足 輕
+trp_hosokawa_yari_ashigaru_pl|細 川 槍 足 輕 們
+trp_hosokawa_veteran_yari_ashigaru|細 川 熟 練 槍 足 輕
+trp_hosokawa_veteran_yari_ashigaru_pl|細 川 熟 練 槍 足 輕 們
+trp_hosokawa_elite_yari_ashigaru|細 川 精 銳 槍 足 輕
+trp_hosokawa_elite_yari_ashigaru_pl|細 川 精 銳 槍 足 輕 們
+trp_hosokawa_yumi_ashigaru|細 川 弓 足 輕
+trp_hosokawa_yumi_ashigaru_pl|細 川 弓 足 輕 們
+trp_hosokawa_veteran_yumi_ashigaru|細 川 熟 練 弓 足 輕
+trp_hosokawa_veteran_yumi_ashigaru_pl|細 川 熟 練 弓 足 輕 們
+trp_hosokawa_master_bowman|細 川 精 銳 弓 足 輕
+trp_hosokawa_master_bowman_pl|細 川 精 銳 弓 足 輕 們
+trp_hosokawa_samurai_retainer|細 川 被 官 武 士
+trp_hosokawa_samurai_retainer_pl|細 川 被 官 武 士 們
+trp_hosokawa_yumi_samurai|細 川 徒 武 者
+trp_hosokawa_yumi_samurai_pl|細 川 徒 武 者 們
+trp_hosokawa_elite_foot_samurai|細 川 精 銳 徒 武 者
+trp_hosokawa_elite_foot_samurai_pl|細 川 精 銳 徒 武 者 們
+trp_hosokawa_samurai|細 川 騎 馬 武 者
+trp_hosokawa_samurai_pl|細 川 騎 馬 武 者 們
+trp_hosokawa_hatamoto_cavalry|細 川 精 銳 騎 馬 武 者
+trp_hosokawa_hatamoto_cavalry_pl|細 川 精 銳 騎 馬 武 者 們
 trp_kingdom_7_lord|细 川 政 元
 trp_kingdom_7_lord_pl|细 川 政 元
 trp_swadian_sergeant_multiplayer_ai|六 角 军 士
