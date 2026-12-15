@@ -123,12 +123,12 @@ party_templates = [
   ("kingdom_5_reinforcements_c", "{!}kingdom_5_reinforcements_c", 0, 0, fac_commoners, 0, [(trp_rhodok_veteran_spearman,2,3),(trp_rhodok_veteran_crossbowman,1,2)]), 
 
   ("kingdom_6_reinforcements_a", "{!}kingdom_6_reinforcements_a", 0, 0, fac_commoners, 0, [(trp_sarranid_recruit,5,10),(trp_sarranid_footman,2,4)]),
-  ("kingdom_6_reinforcements_b", "{!}kingdom_6_reinforcements_b", 0, 0, fac_commoners, 0, [(trp_sarranid_skirmisher,2,4),(trp_sarranid_veteran_footman,2,3),(trp_sarranid_footman,1,3)]),
-  ("kingdom_6_reinforcements_c", "{!}kingdom_6_reinforcements_c", 0, 0, fac_commoners, 0, [(trp_sarranid_horseman,3,5)]),
+  ("kingdom_6_reinforcements_b", "{!}kingdom_6_reinforcements_b", 0, 0, fac_commoners, 0, [(trp_sarranid_veteran_footman,3,6),(trp_sarranid_guard,1,3)]),
+  ("kingdom_6_reinforcements_c", "{!}kingdom_6_reinforcements_c", 0, 0, fac_commoners, 0, [(trp_sarranid_horseman,2,4),(trp_sarranid_mamluke,1,2)]),
 
   ("kingdom_7_reinforcements_a", "{!}kingdom_7_reinforcements_a", 0, 0, fac_commoners, 0, [("trp_hosokawa_ashigaru_recruit",5,10),("trp_hosokawa_ashigaru",2,4)]),
-  ("kingdom_7_reinforcements_b", "{!}kingdom_7_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_hosokawa_yari_ashigaru",3,6),("trp_hosokawa_yumi_ashigaru",2,4)]),
-  ("kingdom_7_reinforcements_c", "{!}kingdom_7_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_hosokawa_samurai_retainer",2,4),("trp_hosokawa_samurai",1,3)]),
+  ("kingdom_7_reinforcements_b", "{!}kingdom_7_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_hosokawa_yari_ashigaru",3,6),("trp_hosokawa_samurai_retainer",2,4)]),
+  ("kingdom_7_reinforcements_c", "{!}kingdom_7_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_hosokawa_samurai",2,4),("trp_hosokawa_hatamoto_cavalry",1,2)]),
   ("kingdom_8_reinforcements_a", "{!}kingdom_8_reinforcements_a", 0, 0, fac_commoners, 0, [("trp_hatakeyama_recruit",5,10),("trp_hatakeyama_ashigaru",2,4)]),
   ("kingdom_8_reinforcements_b", "{!}kingdom_8_reinforcements_b", 0, 0, fac_commoners, 0, [("trp_hatakeyama_ashigaru",3,6),("trp_hatakeyama_samurai",2,4)]),
   ("kingdom_8_reinforcements_c", "{!}kingdom_8_reinforcements_c", 0, 0, fac_commoners, 0, [("trp_hatakeyama_ashigaru",2,4),("trp_hatakeyama_samurai",1,3)]),

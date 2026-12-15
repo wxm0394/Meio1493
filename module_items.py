@@ -2293,6 +2293,16 @@ else:
     items.extend(incoming_items)
 # === END INCOMING INJECTION ===
 
+
+# === MEIO1493 salvage batch1: Yamana/Hosokawa referenced items ===
+try:
+    from salvage_s5_items import salvage_s5_items
+    _existing = set(it[0] for it in items)
+    items.extend([it for it in salvage_s5_items if it[0] not in _existing])
+except Exception:
+    raise
+# === END salvage batch1 items ===
+
 # modmerger_start version=201 type=2
 try:
     component_name = "items"
