@@ -3,7 +3,27 @@
 ## 项目
 1493 明应政变 mod，基于 Dickplomacy Reloaded（《Onin no Ran 重铸版》）。
 
-## 当前状态
+## 当前状态（2026-12-15 更新，main @ `85ed42b`）
+
+### 2026-12-14 / 12-15 进展
+- **2026-12-14 main 四提交（Antigravity 直推 main）**：`8c2c87a` P0-P2 稳定性、K8 畠山总州家/K9 尼子兵种与援军模板、简中本地化、战国陆战/海战 AI（`sengoku_ai_mission_templates.py` / `sengoku_naval_mission_templates.py` 经 modmerger 注入）；`4f71bec` 京都 town_6 场景与建筑物件表、樱花粒子；`fce014d` choose_scenes 菜单保留与 ID 重生成；`f3d2506` 52 个据点坐标修复。
+- **2026-12-15 s5 分支分批 salvage（禁止整分支直合）**：`antigravity/s5-yamana-troops` 共 75 提交，与 main 分叉后只按主题分批搬终态。第1批 `05b1f26` 山名 6 + 细川 13 兵种终态、双根兵种树、kingdom_6/7 援军模板与配装引用的 49 件物品；第2批 `60e3798` 动作终态（animations 第 503~514 条与原 main 逐条一致）；第3批 `b8a31e0` 物品目录全量导入与去重、本地化；第4批 `f53d9d0` 场景测试台/UI/音乐/工具（PR #13）。Antigravity 本地最小修复 `c179f83`（补回 town_26..28 共 18 个城镇 NPC、拆开山名 Lv21 大太刀众配装误写元组），用户本地 merge 并提交编译重生成的 ID 文件 `85ed42b` 推 main，PR #13 已 merged。main head 为 `85ed42b`。
+- **本地验证（Antigravity，2026-12-15，Kali）**：整目录备份 `Meio1493_source_bak_20261215`；修复后 `python2 compile.py` 三轮成功、0 错误、0 ghost id，`item_kinds1.txt` 共 2802 件、0 重复物品定义（scene_props 23 条 duplicate 警告为 main 既有）；397 个 BRF 0 缺失，K6~K9 配装 131 件 mesh/材质/DDS 全齐，场景测试台与京都 town_6 的 .sco 全齐，675 条动作、87 首音乐全齐。
+- **山名 Lv14 黑甲：没有**。Lv14 全部 4 件胴甲经 BRF 网格 + DDS 贴图渲染确认是朱漆红甲（`yamana_lv14_armor_proof.png`），非实机截图。2026-10-20 停工令所指问题已定位解决，但**用户未正式宣布解令**，本文件不替用户解令。
+- **阶段口径**：S5 换装主体（山名/细川兵种终态、动作、物品、测试台）已合入 main 且本地编译通过；实机冒烟未做，**不标全部完成**。
+
+### 未完成 / 待办（均为未验或未合，不要当已完成）
+1. **实机 10 项全部未验**：本机正运行 SnS_remake，未抢占启动。待退出后新开档冒烟：启动进主菜单、山名/细川升级链、双根兵种树渲染、援军模板、动作（和弓/刀枪/骑乘/坐姿/箭迹）、camp 测试台 + choose_scenes + 京都 town_6、音乐/UI/脸部、战国 AI 回归、新档存读档。旧存档因物品/兵种 ID 移位预计不兼容，须新开档。
+2. **第5批地图未合**：s5 世界地图与据点坐标转 180°，与 main 的 52 据点坐标修复不在同一坐标帧；`module_parties.py` / `d2026_parties.py` 未动，待先定朝向再在该帧重做。
+3. **目录物品资产缺口**：14 件非配装目录物品缺材质/贴图——2 件缺材质（`gekokujo_white_rice`、`sg_china_weapon`）、11 件涉及 5 张缺失 DDS、1 件 lute 贴图大小写失配（引用 `lute_diff.dds`，本地实为 `Lute_diff.dds`）；另 `required_gde_textures_list.txt` 对照缺 10 张 DDS。不影响 K6~K9 配装，清理或补图待定。
+4. **incoming 二进制资产**（约 62.9MB BRF/DDS/tar.gz）不进 git，本地同步；`antigravity/s5-yamana-troops` 分支在 salvage 全部验完前不删。
+
+### 本地路径与推送流程
+- Kali 上 `Meio1493_source` 不是 git 仓库，GitHub 合并不会自动同步本地源码；本地推 main 用 `~/Meio1493-push` clone，把编译重生成的 `ID_*.py` 拷入后提交推送。
+- `Resource/`、`Textures/`、`SceneObj/`、`map.txt` 纯本地，不在仓库；仓库本身复现不了完整 mod。
+- `ID_*.py` 是生成物：本地编译重生成，不手 merge、不手写。
+
+### 以下为 2026-12-15 之前的历史状态记录（保留备查，部分已被上文取代）
 - **S4 第四轮稳步推进完成状态（稳健演进、随时可进游戏测试、零卡拉迪亚推进）**：
   - **D1~D13 硬性规则零违反**：D9作废（取消仓促交付阿尔法）；锁定 D2'（九家势力定稿，原文存 `docs/nine_factions.md`，kingdom_8、9 获批）、D11（零卡拉迪亚原则）、D12（真实脚本计算与静态/实机测试分开单列汇报）、D13（授权文件只记录用户提供事实与原文，禁止 agent 代写）。
   - **R0 修复与规范对齐**：提交点 `87f39eb`, `29e865c`, `978d986`。恢复 DECISIONS 原文引用；实现 `tools/gen_cns_names.py` 依据真实装备生成 63 兵种名与 `troops.csv`；查明称号君主与领主分级机制；逐行比对 CSV 确认 BOM 与有效行零丢失；流式解析 `onr_items1.brf` 确认网格与材质映射；贴行号证明细川刷六角新兵机理；查重确认港口零重复；修正色彩审计剥离主观结论。
@@ -30,7 +50,7 @@
   - **阶段 C（细川高雅紫色外观恢复与色彩审计）**：已完成并提交 (`54823ac`)。
   - **阶段 D（全势力兵种特色设计稿 v2）**：已完成并提交 (`d3e5f16`)。
   - **阶段 E（卡拉迪亚痕迹盘点、动作移植方案、大地图调研与授权凭证）**：已完成并提交 (`f0c4252`)。
-- **S5 零卡拉迪亚深度实装（动作移植、音乐替换、大地图/据点重算与场景日本化）**：后续阶段。
+- **S5 零卡拉迪亚深度实装（动作移植、音乐替换、大地图/据点重算与场景日本化）**：换装主体（山名/细川兵种终态、动作、物品目录、场景测试台）已于 2026-12-15 分批 salvage 合入 main 并本地编译通过；大地图朝向（第5批）未合，实机冒烟未做，未全部完成。详见文首 2026-12-15 更新。
 
 ## 外来资产登记表
 | 前缀 / 资源项 | 来源 mod | 授权状态 | 备注与许可原文路径 |
@@ -69,3 +89,7 @@
 | `module_mission_templates.py` | **禁改脱衣/退场逻辑** | 严禁触动成人触发器内的 `type += 2` 与 `type -= 2` 算术块 |
 | `module_scripts.py` | **禁改性别判断函数** | 严禁改动 `script_cf_dplmc_troop_is_female` 等奇偶模除逻辑 |
 | `module_troops.py` | **兵种类型严格受控** | 所有日式兵种与领主一律使用 `tf_male` (0) 或 `tf_female` (1)，绝不分配其它数值 |
+
+## 红线 boundary bend 记录（2026-12-15）
+- 经用户 2026-12-15 授权，s5 改动已进入 `module_animations.py`、`module_mission_templates.py`、`module_scripts.py`（动作/测试台/脚本终态）；上表红线逻辑（成人触发器 `type += 2` / `type -= 2`、性别判断函数）未被触动，今后改动仍须避开。
+- `module_troops.py`、`header_troops.py`、`module_skins.py` 本次未碰；animations 第 503~514 条与合入前 main 逐条一致。
