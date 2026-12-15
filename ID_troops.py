@@ -1757,3 +1757,7 @@ trp_town_28_tavernkeeper = 1755
 trp_town_28_merchant = 1756
 trp_town_28_horse_merchant = 1757
 trp_town_28_mayor = 1758
+trp_hosokawa_veteran_yari_ashigaru = 1759
+trp_hosokawa_elite_yari_ashigaru = 1760
+trp_hosokawa_veteran_yumi_ashigaru = 1761
+trp_hosokawa_elite_foot_samurai = 1762
