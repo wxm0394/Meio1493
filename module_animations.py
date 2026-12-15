@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from header_common import *
 from header_animations import *
 from compiler import *
@@ -118,16 +119,26 @@ animations = [
    [8, "noweapon_cstance", 0, 100, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
  ["stand_single", 0, amf_client_prediction,
-   [9.0, "sword_loop01", 0, 200, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [10.0, "new_stand_man_jh", 0, 314, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [8.0, "stand_1hlooped", 0, 115, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
  ["stand_greatsword", 0, amf_client_prediction,
-   [6.0, "greatsword_cstance", 0, 91, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],  
+   [6.0, "twohanded_01", 0, 100, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [9.0, "twohanded_02", 0, 200, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
  ["stand_staff", 0, amf_client_prediction,
-   [2.0, "staff_cstance", 0, 60, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],  
+   [8.0, "pike_loop01", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop02", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop04", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop05", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [7.0, "pike_loop_brow", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
  ],
  ["stand_crossbow", 0, amf_client_prediction,
-   [2.0, "staff_cstance", 0, 60, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],  
+   [8.0, "pike_loop01", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop02", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop04", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [8.0, "pike_loop05", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+   [7.0, "pike_loop_brow", 0, 99, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
  ],
  ["turn_right", acf_enforce_lowerbody, amf_play|amf_client_prediction,
    [0.95, "stand_man", 0, 30, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25], #TODO
@@ -182,10 +193,10 @@ animations = [
 #   [0.8, "run_normal", 0, 12, arf_use_walk_progress|arf_cyclic|blend_in_walk,pack2f(0.4,0.9)], 
    [0.8, "run_man_forward_onehanded", 0, 24, arf_use_walk_progress|arf_cyclic|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.4], 
  ],
- ["run_forward_staff", acf_enforce_lowerbody, amf_use_cycle_period|amf_client_prediction,
-#   [0.8, "anim_human", 7100, 7140, arf_use_walk_progress|arf_cyclic|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0], 
-##   [0.8, "run_greatsword", 0, 22, arf_use_walk_progress|arf_cyclic|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0], 
-   [0.8, "run_forward_staff", 0, 24, arf_use_walk_progress|arf_cyclic|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.4], 
+ ["run_forward_staff", acf_enforce_lowerbody, amf_use_weapon_speed|amf_client_prediction,
+   [0.8, "run_pike_1", 0, 24, arf_use_walk_progress|arf_cyclic, pack2f(0.4,0.4)],
+   [0.8, "run_pike_3", 0, 24, arf_use_walk_progress|arf_cyclic, pack2f(0.4,0.4)],
+   [0.8, "run_pike_3a", 0, 24, arf_use_walk_progress|arf_cyclic, pack2f(0.4,0.4)],
  ],
  ["run_forward_greatsword", acf_enforce_lowerbody, amf_use_cycle_period|amf_client_prediction,
 #   [0.8, "anim_human", 7200, 7240, arf_use_walk_progress|arf_cyclic|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0], 
@@ -371,9 +382,9 @@ animations = [
 #   [1.0, "anim_human", 6000, 6020, arf_walk,pack2f(0.4,0.9)],
    [1.0, "man_walk", 0, 32, arf_use_walk_progress|arf_cyclic|blend_in_walk|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0],
  ],
- ["walk_forward_staff", acf_enforce_lowerbody, amf_use_cycle_period|amf_client_prediction,
-##   [1.0, "anim_human", 6100, 6120, arf_use_walk_progress|arf_cyclic|blend_in_walk|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0],
-   [1.0, "man_walk_staff", 0, 32, arf_use_walk_progress|arf_cyclic|blend_in_walk|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0],
+ ["walk_forward_staff", acf_enforce_lowerbody, amf_use_weapon_speed|amf_client_prediction,
+   [1.0, "run_pike_2", 0, 24, arf_use_walk_progress|arf_cyclic, pack2f(0.4,0.4)],
+   [1.0, "run_pike_4", 0, 24, arf_use_walk_progress|arf_cyclic, pack2f(0.4,0.4)],
  ],
  ["walk_forward_greatsword", acf_enforce_lowerbody, amf_use_cycle_period|amf_client_prediction,
 ##   [1.0, "anim_human", 6200, 6220, arf_use_walk_progress|arf_cyclic|blend_in_walk|arf_make_walk_sound,pack2f(0.4,0.9), (0, 0, 0), 0.0],
@@ -527,14 +538,10 @@ animations = [
    [1.0, "crouch_down", 56, 91,  arf_blend_in_1, 0, (0.0,0,0.0)],
  ],
  ["ride_0", acf_enforce_lowerbody, amf_client_prediction,
-  ## [10.0, "anim_human", horse_move+2000, horse_move+2100, arf_cyclic],
-  # [3.0, "anim_human_02", 600, 644, arf_cyclic],
-##   [37.0, "stand_onhorse", 0, 1110, arf_cyclic],
-##   [22.0, "stand_onhorse_sword", 0, 671, arf_cyclic],
    [15.0, "stand_onhorse", 0, 456, arf_cyclic],
   ],
  ["ride_1", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [1.0, "anim_human_02", 0, 31, arf_cyclic],
+   [1.0, "new_ride_1", 0, 31, arf_cyclic],
  ],
  ["lancer_ride_1", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction|amf_priority_ride|amf_play,
 ##   [0.8, "anim_human", horse_move+210, horse_move+250, arf_cyclic |  arf_blend_in_16],
@@ -544,13 +551,16 @@ animations = [
    [1.0, "anim_human", horse_move+210, horse_move+220, arf_blend_in_32],
  ],
  ["ride_2", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.8, "anim_human_02", 50, 69, arf_cyclic], 
+   [0.8, "new_ride_2", 0, 19, arf_cyclic], 
  ],
  ["ride_3", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.6, "anim_human_02", 100, 116, arf_cyclic], 
+   [0.6, "new_ride_3", 0, 16, arf_cyclic], 
  ],
  ["ride_4", acf_enforce_lowerbody | acf_synch_with_horse, amf_client_prediction,
-   [0.5, "anim_human_02", 150, 165, arf_cyclic|arf_blend_in_32], 
+   [2.0, "new_ride_4a", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4b", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4d", 0, 15, arf_cyclic],
+   [2.0, "new_ride_4e", 0, 15, arf_cyclic],
  ],
 # ["lancer_ride_4",  acf_enforce_lowerbody | acf_synch_with_horse | acf_rot_vertical_sword|acf_anim_length(100), 0,
 #   [0.5, "anim_human", horse_move+610, horse_move+650, arf_cyclic | arf_blend_in_128], 
@@ -705,10 +715,10 @@ animations = [
 #TODO: ready bow, release javelin and reload crossbow should have the same time 
 # duration and controlled via weapon speed.
  ["ready_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
-   [1.5, "anim_human", combat+500, combat+530, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
+   [2.1, "shcherbyna_yumi", 0, 53, blend_in_ready|arf_make_custom_sound, pack2f(0.14, 0.44)],
  ],
  ["release_bow", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_client_owner_prediction|amf_rider_rot_bow,
-   [0.3, "anim_human", combat+530, combat+532, arf_blend_in_2],
+   [0.3, "shcherbyna_yumi", 54, 71, arf_blend_in_2],
  ],
  #not used
  ["ready_bow_mounted", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_keep|amf_client_owner_prediction|amf_rider_rot_bow,
@@ -845,20 +855,13 @@ animations = [
  ],
 
  ["ready_slashright_twohanded", acf_right_cut|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-##   [ready_durn, "anim_human", combat+5700, combat+5710, blend_in_ready], 
-##   [ready_durn, "slashright_twohanded", 5, 20, blend_in_ready], 
-##   [ready_durn, "slashright_twohanded", 10, 16, blend_in_ready], 
-   [ready_durn, "slashright_twohanded", 10, 18, blend_in_ready], 
+   [0.40, "katana_slashright_a", 60, 70, blend_in_ready], 
  ],
  ["release_slashright_twohanded", acf_right_cut|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-##   [0.62, "anim_human", combat+5710, combat+5740, blend_in_release], 
-##   [0.62, "slashright_twohanded", 20, 51, blend_in_release], 
-##   [0.62, "slashright_twohanded", 16, 40, blend_in_release], 
-   [0.61, "slashright_twohanded", 18, 38, blend_in_release], 
+   [0.39, "katana_slashright_a", 70, 98, blend_in_release], 
  ],
  ["release_slashright_twohanded_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-##   [0.3, "slashright_twohanded", 45, 61, blend_in_continue], 
-   [0.5, "slashright_twohanded", 38, 61, blend_in_continue], 
+   [3.50, "katana_slashright_a", 98, 0, blend_in_continue|48], 
  ],
  ["blocked_slashright_twohanded",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_blocked|amf_use_weapon_speed|amf_play,
    [attack_blocked_duration, "anim_human", combat+5725, combat+5720, blend_in_parry], 
@@ -867,13 +870,13 @@ animations = [
    [attack_parried_duration, "anim_human", combat+5725, combat+5720, blend_in_parry], 
  ],
  ["ready_slashleft_twohanded", acf_right_cut|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-   [ready_durn, "slashleft_twohanded", 12, 16, blend_in_ready], 
+   [0.40, "katana_slashleft_current", 0, 7, blend_in_ready], 
  ],
  ["release_slashleft_twohanded", acf_right_cut|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-   [0.61, "slashleft_twohanded", 16, 38, blend_in_release], 
+   [0.50, "katana_slashleft_current", 7, 26, blend_in_release], 
  ],
  ["release_slashleft_twohanded_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-   [0.5, "slashleft_twohanded", 38, 52, blend_in_continue], 
+   [5.50, "katana_slashleft_current", 26, 129, blend_in_continue|8], 
  ],
  ["blocked_slashleft_twohanded",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_blocked|amf_use_weapon_speed|amf_play,
    [attack_blocked_duration, "anim_human", combat+6425, combat+6420, blend_in_parry], 
@@ -897,19 +900,19 @@ animations = [
    [attack_parried_duration_thrust, "anim_human", combat+6015, combat+6016, blend_in_parry], 
  ],
  ["ready_overswing_twohanded", acf_overswing, amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-   [ready_durn, "attacks_twohanded_overswing", 11, 26, blend_in_ready],
+   [0.38, "katana_overswing_version3", 4, 10, blend_in_ready],
  ],
  ["release_overswing_twohanded", acf_overswing, amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-   [0.61, "attacks_twohanded_overswing", 26, 55, blend_in_release],
+   [0.44, "katana_overswing_version3", 10, 21, blend_in_release],
  ],
  ["release_overswing_twohanded_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-   [0.5, "attacks_twohanded_overswing", 55, 66, blend_in_continue],
+   [0.25, "katana_overswing_version3", 21, 24, blend_in_continue],
  ],
  ["blocked_overswing_twohanded", 0, amf_priority_blocked|amf_use_weapon_speed|amf_play,
-   [attack_blocked_duration, "anim_human", combat+6215, combat+6212, blend_in_parry], 
+   [0.30, "katana_overswing_version3", 7, 9, blend_in_parry|4], 
  ],
  ["parried_overswing_twohanded", 0, amf_priority_parried|amf_use_weapon_speed|amf_play,
-   [attack_parried_duration, "anim_human", combat+6215, combat+6212, blend_in_parry], 
+   [0.60, "katana_overswing_version3", 7, 11, blend_in_parry|4], 
  ],
  ["ready_thrust_onehanded",   acf_thrust|acf_rot_vertical_sword|acf_anim_length(100)|acf_enforce_rightside, amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction|amf_rider_rot_thrust,
 ##   [ready_durn, "anim_human", combat+8500, combat+8510, blend_in_ready], 
@@ -1141,21 +1144,19 @@ animations = [
    [attack_parried_duration, "anim_human", combat+7017, combat+7014, arf_blend_in_2], 
  ],
  ["ready_thrust_staff", acf_thrust|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-   [ready_durn, "attacks_staff_thrust", 14, 21, blend_in_ready],
+   [0.35, "attacks_staff_thrust", 14, 21, blend_in_ready],
  ],
  ["release_thrust_staff", acf_thrust|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play,
-   [0.6, "attacks_staff_thrust", 21, 40, blend_in_release], 
+   [0.45, "attacks_staff_thrust", 21, 40, blend_in_release], 
  ],
  ["release_thrust_staff_continue", acf_thrust|acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
    [0.6, "attacks_staff_thrust", 40, 58, blend_in_release], 
  ],
  ["blocked_thrust_staff", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_blocked|amf_use_weapon_speed|amf_play,
-   [attack_blocked_duration_thrust, "anim_human", combat+7316, combat+7313, arf_blend_in_2], 
-#   [attack_blocked_duration, "thrust_staff", 102, 97, arf_blend_in_2], 
+   [0.6, "anim_human", combat+7316, combat+7313, arf_blend_in_2], 
  ],
  ["parried_thrust_staff", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_parried|amf_use_weapon_speed|amf_play,
-   [attack_parried_duration_thrust, "anim_human", combat+7316, combat+7313, arf_blend_in_2], 
-#   [attack_parried_duration, "thrust_staff", 102, 97, arf_blend_in_2], 
+   [0.7, "anim_human", combat+7316, combat+7313, arf_blend_in_2], 
  ],
 ##                            
 ## ["ready_overswing_staff_overhead", acf_overswing, amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
@@ -1190,42 +1191,34 @@ animations = [
 ## ],
 
  ["ready_slashleft_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-##   [ready_durn, "anim_human", combat+7600, combat+7610, blend_in_ready], 
-##   [ready_durn, "attacks_staff_lefttoright", 6, 20, blend_in_ready], 
-   [ready_durn, "attacks_staff_lefttoright", 10, 16, blend_in_ready], 
+   [0.46, "swing_ltr_pole", 12, 5, blend_in_ready], 
  ],
  ["release_slashleft_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-##   [0.6, "anim_human", combat+7610, combat+7640, arf_blend_in_0], 
-##   [0.6, "attacks_staff_lefttoright", 20, 48, arf_blend_in_0], 
-   [0.6, "attacks_staff_lefttoright", 16, 44, blend_in_release], 
+   [0.42, "swing_ltr_pole", 6, 18, blend_in_release], 
  ],
  ["release_slashleft_staff_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-   [0.3, "attacks_staff_lefttoright", 44, 55, blend_in_continue], 
+   [0.45, "swing_ltr_pole", 19, 24, blend_in_continue], 
  ],
  ["blocked_slashleft_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_blocked|amf_use_weapon_speed|amf_play,
-   [attack_blocked_duration, "anim_human", combat+7615, combat+7613, arf_blend_in_2], 
+   [0.3, "swing_ltr_pole", 13, 10, arf_blend_in_2], 
  ],
  ["parried_slashleft_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_parried|amf_use_weapon_speed|amf_play,
-   [attack_parried_duration, "anim_human", combat+7615, combat+7613, arf_blend_in_2], 
+   [0.6, "swing_ltr_pole", 13, 10, arf_blend_in_2], 
  ],
  ["ready_slashright_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-##   [ready_durn, "anim_human", combat+7900, combat+7910, blend_in_ready], 
-##   [ready_durn, "attacks_staff_righttoleft", 3, 18, blend_in_ready], 
-   [ready_durn, "attacks_staff_righttoleft", 6, 16, blend_in_ready], 
+   [0.50, "swing_rtl_pole", 10, 4, blend_in_ready], 
  ],
  ["release_slashright_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-##   [0.6, "anim_human", combat+7910, combat+7940, arf_blend_in_0], 
-##   [0.6, "attacks_staff_righttoleft", 18, 48, arf_blend_in_0], 
-   [0.6, "attacks_staff_righttoleft", 16, 40, blend_in_release], 
+   [0.45, "swing_rtl_pole", 6, 17, blend_in_release], 
  ],
  ["release_slashright_staff_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-   [0.4, "attacks_staff_righttoleft", 40, 48, blend_in_continue],  
+   [0.50, "swing_rtl_pole", 18, 21, blend_in_continue],  
  ],
  ["blocked_slashright_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_blocked|amf_use_weapon_speed|amf_play,
-   [attack_blocked_duration, "anim_human", combat+7915, combat+7913, arf_blend_in_2], 
+   [0.3, "swing_rtl_pole", 11, 8, arf_blend_in_2], 
  ],
  ["parried_slashright_staff",acf_rot_vertical_bow|acf_anim_length(100), amf_priority_parried|amf_use_weapon_speed|amf_play,
-   [attack_parried_duration, "anim_human", combat+7915, combat+7913, arf_blend_in_2], 
+   [0.6, "swing_rtl_pole", 11, 8, arf_blend_in_2], 
  ],
 
 
@@ -1277,69 +1270,64 @@ animations = [
    [defend_parry_duration_3, "anim_human", defend+121, defend+130, arf_blend_in_1], 
  ],
  ["defend_forward_greatsword", 0, amf_play|amf_restart|amf_priority_defend|amf_use_defend_speed|amf_use_inertia|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-#   [defend_duration, "anim_human", defend+310, defend+320, blend_in_defense], 
-   [defend_duration, "defend_twohanded", 0, 20, blend_in_defense], 
+   [0.75, "2h_low_beat_12.11.10", 0, 5, blend_in_defense], 
  ],
  ["defend_forward_greatsword_keep", 0, amf_priority_defend|amf_use_defend_speed|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-#   [2.0, "anim_human", defend+320, defend+320, arf_blend_in_3|arf_cyclic], 
-   [defend_keep_duration, "defend_twohanded", 170, 170, arf_blend_in_3|arf_cyclic], 
+   [2.0, "2h_low_beat_12.11.10", 0, 5, arf_blend_in_4|arf_cyclic], 
  ],
  ["defend_forward_greatsword_parry_1", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-#   [0.3, "anim_human", defend+320, defend+330, arf_blend_in_1], 
-   [0.6, "defend_twohanded", 350, 367, arf_blend_in_1], 
+   [0.30, "2h_low_beat_12.11.10", 5, 13, arf_blend_in_2], 
  ],
  ["defend_forward_greatsword_parry_2", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-#   [0.3, "anim_human", defend+320, defend+330, arf_blend_in_1], 
-   [0.6, "defend_twohanded", 350, 367, arf_blend_in_1], 
+   [0.30, "2h_low_beat_12.11.10", 5, 13, arf_blend_in_2], 
  ],
  ["defend_forward_greatsword_parry_3", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-#   [0.3, "anim_human", defend+320, defend+330, arf_blend_in_1], 
-   [0.6, "defend_twohanded", 350, 367, arf_blend_in_1], 
+   [0.30, "2h_low_beat_12.11.10", 5, 13, arf_blend_in_2], 
  ],
  ["defend_up_twohanded", 0, amf_play|amf_restart|amf_priority_defend|amf_use_defend_speed|amf_use_inertia|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_duration, "anim_human", defend+403, defend+410, blend_in_defense], 
+   [0.75, "2h_highblock_26.9.10", 0, 5, blend_in_defense], 
  ],
  ["defend_up_twohanded_keep", 0, amf_priority_defend|amf_use_defend_speed|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_keep_duration, "anim_human", defend+410, defend+410, arf_blend_in_3|arf_cyclic], 
+   [2.0, "2h_highblock_26.9.10", 0, 5, arf_blend_in_4|arf_cyclic], 
  ],
  ["defend_up_twohanded_parry_1", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_1, "anim_human", defend+411, defend+418, arf_blend_in_1], 
+   [0.60, "2h_highblock_26.9.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_up_twohanded_parry_2", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_2, "anim_human", defend+411, defend+418, arf_blend_in_1], 
+   [0.60, "2h_highblock_26.9.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_up_twohanded_parry_3", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_3, "anim_human", defend+411, defend+418, arf_blend_in_1], 
+   [0.80, "2h_highblock_26.9.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_right_twohanded", 0, amf_play|amf_restart|amf_priority_defend|amf_use_defend_speed|amf_use_inertia|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_duration, "anim_human", defend+510, defend+520, blend_in_defense], 
+   [0.75, "2h_right_left_blocks_3.11.10", 0, 5, blend_in_defense], 
  ],
  ["defend_right_twohanded_keep", 0, amf_priority_defend|amf_use_defend_speed|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_keep_duration, "anim_human", defend+520, defend+520, arf_blend_in_3|arf_cyclic], 
+   [2.0, "2h_right_left_blocks_3.11.10", 0, 5, arf_blend_in_4|arf_cyclic], 
  ],
  ["defend_right_twohanded_parry_1", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_1, "anim_human", defend+521, defend+528, arf_blend_in_1], 
+   [0.60, "2h_right_left_blocks_3.11.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_right_twohanded_parry_2", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_2, "anim_human", defend+521, defend+528, arf_blend_in_1], 
+   [0.60, "2h_right_left_blocks_3.11.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_right_twohanded_parry_3", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_3, "anim_human", defend+521, defend+528, arf_blend_in_1], 
+   [0.80, "2h_right_left_blocks_3.11.10", 0, 5, arf_blend_in_2], 
  ],
  ["defend_left_twohanded", 0, amf_play|amf_restart|amf_priority_defend|amf_use_defend_speed|amf_use_inertia|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_duration, "anim_human", defend+610, defend+620, blend_in_defense], 
+   [0.75, "2h_right_left_blocks_3.11.10", 10, 15, blend_in_defense], 
  ],
  ["defend_left_twohanded_keep", 0, amf_priority_defend|amf_use_defend_speed|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
-   [defend_keep_duration, "anim_human", defend+620, defend+620, arf_blend_in_3|arf_cyclic], 
+   [2.0, "2h_right_left_blocks_3.11.10", 10, 15, arf_blend_in_4|arf_cyclic], 
  ],
  ["defend_left_twohanded_parry_1", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_1, "anim_human", defend+620, defend+630, arf_blend_in_1], 
+   [0.60, "2h_right_left_blocks_3.11.10", 10, 15, arf_blend_in_2], 
  ],
  ["defend_left_twohanded_parry_2", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_2, "anim_human", defend+620, defend+630, arf_blend_in_1], 
+   [0.60, "2h_right_left_blocks_3.11.10", 10, 15, arf_blend_in_2], 
  ],
  ["defend_left_twohanded_parry_3", 0, amf_priority_defend_parry|amf_play|amf_restart|amf_rider_rot_defend,
-   [defend_parry_duration_3, "anim_human", defend+620, defend+630, arf_blend_in_1], 
+   [0.80, "2h_right_left_blocks_3.11.10", 10, 15, arf_blend_in_2], 
  ],
  ["defend_forward_onehanded", 0, amf_play|amf_restart|amf_priority_defend|amf_use_defend_speed|amf_use_inertia|amf_keep|amf_rider_rot_defend|amf_client_owner_prediction,
 ##   [defend_duration, "defend_onehanded", 8, 15, blend_in_defense], 
@@ -1724,10 +1712,12 @@ animations = [
    [79.0, "stand_guardsman", 0, 2397, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
  ["stand_lady", 0, 0,
-   [29.0, "lady_stand", 0, 863, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [20.0, "sitting_woman_aguraR", 0, 315, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [20.0, "sitting_woman_seiza", 0, 315, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
  ["stand_lord", 0, 0,
-   [10.0, "lord_stand", 0, 111, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [15.0, "sitting_man_agura", 0, 315, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
+   [15.0, "sitting_man_seiza", 0, 315, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.25],
  ],
 
  ["dance", 0, 0,
@@ -1869,19 +1859,19 @@ animations = [
  ],
  
  ["ready_thrust_musket", acf_overswing, amf_priority_attack|amf_use_weapon_speed|amf_use_inertia|amf_keep|amf_client_owner_prediction,
-  [ready_durn, "musket_thrust_forward", 1, 19, blend_in_ready],
+   [0.40, "swing_thrust_pole", 8, 0, blend_in_ready],
  ],
  ["release_thrust_musket", acf_overswing, amf_priority_attack|amf_use_weapon_speed|amf_play|amf_continue_to_next,
-  [0.9, "musket_thrust_forward", 19, 50, blend_in_release],
+   [0.525, "swing_thrust_pole", 1, 17, blend_in_release],
  ],
  ["release_thrust_musket_continue", 0, amf_priority_continue|amf_use_weapon_speed|amf_play|amf_client_owner_prediction,
-  [0.2, "musket_thrust_forward", 50, 54, arf_blend_in_2],
+   [0.60, "swing_thrust_pole", 18, 35, blend_in_release],
  ],
  ["parried_thrust_musket", 0, amf_priority_parried|amf_use_weapon_speed|amf_play,
-   [attack_parried_duration, "musket_thrust_forward_parry", 1, 9, arf_blend_in_2],
+   [0.60, "swing_thrust_pole", 11, 8, blend_in_release],
  ],
  ["blocked_thrust_musket", 0, amf_priority_blocked|amf_use_weapon_speed|amf_play,
-  [attack_blocked_duration, "musket_thrust_forward_parry", 1, 9, arf_blend_in_2],
+   [0.50, "swing_thrust_pole", 11, 8, blend_in_release],
  ],
  ["equip_pistol_melee", 0, amf_priority_equip|amf_play|amf_restart|amf_client_prediction,
    [0.3, "equip_pistol", 0, 10, arf_blend_in_0],
@@ -2168,3 +2158,67 @@ try:
 except:
     raise
 # modmerger_end
+
+# 必改 1 & 必改 2: 白名单制动作一致性断言 (成组校验)
+# 弓动作成对
+assert animations[178][0] == "ready_bow", "Slot 178 mismatch: " + animations[178][0]
+assert animations[179][0] == "release_bow", "Slot 179 mismatch: " + animations[179][0]
+# 刀攻击三件套成组 (220-222, 225-227, 235-239)
+assert animations[220][0] == "ready_slashright_twohanded", "Slot 220 mismatch: " + animations[220][0]
+assert animations[221][0] == "release_slashright_twohanded", "Slot 221 mismatch: " + animations[221][0]
+assert animations[222][0] == "release_slashright_twohanded_continue", "Slot 222 mismatch: " + animations[222][0]
+assert animations[225][0] == "ready_slashleft_twohanded", "Slot 225 mismatch: " + animations[225][0]
+assert animations[226][0] == "release_slashleft_twohanded", "Slot 226 mismatch: " + animations[226][0]
+assert animations[227][0] == "release_slashleft_twohanded_continue", "Slot 227 mismatch: " + animations[227][0]
+assert animations[235][0] == "ready_overswing_twohanded", "Slot 235 mismatch: " + animations[235][0]
+assert animations[236][0] == "release_overswing_twohanded", "Slot 236 mismatch: " + animations[236][0]
+assert animations[237][0] == "release_overswing_twohanded_continue", "Slot 237 mismatch: " + animations[237][0]
+assert animations[238][0] == "blocked_overswing_twohanded", "Slot 238 mismatch: " + animations[238][0]
+assert animations[239][0] == "parried_overswing_twohanded", "Slot 239 mismatch: " + animations[239][0]
+# 双手防御整段 (324-343)
+assert animations[324][0] == "defend_forward_greatsword", "Slot 324 mismatch: " + animations[324][0]
+assert animations[329][0] == "defend_up_twohanded", "Slot 329 mismatch: " + animations[329][0]
+assert animations[334][0] == "defend_right_twohanded", "Slot 334 mismatch: " + animations[334][0]
+assert animations[339][0] == "defend_left_twohanded", "Slot 339 mismatch: " + animations[339][0]
+# 枪刺整段 (489-493)
+assert animations[489][0] == "ready_thrust_musket", "Slot 489 mismatch: " + animations[489][0]
+assert animations[490][0] == "release_thrust_musket", "Slot 490 mismatch: " + animations[490][0]
+assert animations[491][0] == "release_thrust_musket_continue", "Slot 491 mismatch: " + animations[491][0]
+assert animations[492][0] == "parried_thrust_musket", "Slot 492 mismatch: " + animations[492][0]
+assert animations[493][0] == "blocked_thrust_musket", "Slot 493 mismatch: " + animations[493][0]
+
+# 必改 3: 骑乘（骑手）动作一致性断言 (125, 126, 129, 130, 131; 127/128 与马匹 553-569 不动)
+assert animations[125][0] == "ride_0", "Slot 125 mismatch: " + animations[125][0]
+assert animations[126][0] == "ride_1", "Slot 126 mismatch: " + animations[126][0]
+assert animations[127][0] == "lancer_ride_1", "Slot 127 mismatch: " + animations[127][0]
+assert animations[128][0] == "lancer_charge_parried", "Slot 128 mismatch: " + animations[128][0]
+assert animations[129][0] == "ride_2", "Slot 129 mismatch: " + animations[129][0]
+assert animations[130][0] == "ride_3", "Slot 130 mismatch: " + animations[130][0]
+assert animations[131][0] == "ride_4", "Slot 131 mismatch: " + animations[131][0]
+
+# 必改 7: 尾部追加日本坐姿动作（绝不插队，编译器自动附加 anim_ 前缀，Slot 670+）
+animations.extend([
+    ["sitting_man_seiza", 0, 67108866, [11.0, "sitting_man_seiza", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_man_agura", 0, 67108866, [11.0, "sitting_man_agura", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_woman_seiza", 0, 67108866, [11.0, "sitting_woman_seiza", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["sitting_woman_aguraR", 0, 67108866, [11.0, "sitting_woman_aguraR", 0, 315, 268435467, 0, (0.0, 0.0, 0.0), 0.25]],
+    ["stand_up", 256, 50331650, [1.0, "stand_man", 0, 1, 11, 0, (0.0, 0.0, 0.0), 0.0]],
+])
+
+# 阶段5: 长枪/薙刀与领主/贵妇坐姿动作断言
+assert animations[10][0] == "stand_staff", "Slot 10 mismatch: " + animations[10][0]
+assert animations[11][0] == "stand_crossbow", "Slot 11 mismatch: " + animations[11][0]
+assert animations[28][0] == "run_forward_staff", "Slot 28 mismatch: " + animations[28][0]
+assert animations[76][0] == "walk_forward_staff", "Slot 76 mismatch: " + animations[76][0]
+assert animations[295][0] == "ready_thrust_staff", "Slot 295 mismatch: " + animations[295][0]
+assert animations[296][0] == "release_thrust_staff", "Slot 296 mismatch: " + animations[296][0]
+assert animations[300][0] == "ready_slashleft_staff", "Slot 300 mismatch: " + animations[300][0]
+assert animations[301][0] == "release_slashleft_staff", "Slot 301 mismatch: " + animations[301][0]
+assert animations[305][0] == "ready_slashright_staff", "Slot 305 mismatch: " + animations[305][0]
+assert animations[306][0] == "release_slashright_staff", "Slot 306 mismatch: " + animations[306][0]
+assert animations[445][0] == "stand_lady", "Slot 445 mismatch: " + animations[445][0]
+assert animations[446][0] == "stand_lord", "Slot 446 mismatch: " + animations[446][0]
+assert animations[670][0] == "sitting_man_seiza", "Slot 670 mismatch: " + animations[670][0]
+assert animations[674][0] == "stand_up", "Slot 674 mismatch: " + animations[674][0]
+
+
