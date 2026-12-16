@@ -1,4 +1,4 @@
-﻿
+
 p_zendar|禅 达　
 p_town_1|一 乘 谷 城
 p_town_2|敦 贺 港
@@ -7,77 +7,77 @@ p_town_4|芥 川 山 城
 p_town_5|山 口 城
 p_town_6|京 都·室 町 第
 p_town_7|观 音 寺 城
-p_town_8|放 生 津 城
-p_town_9|富 山 城
+p_town_8|置 盐 城
+p_town_9|姬 路 城
 p_town_10|和 歌 山 城
-p_town_11|增 山 城
-p_town_12|金 崎 城
-p_town_13|松 仓 城
-p_town_14|高 屋 城
+p_town_11|冈 山 城
+p_town_12|冈 丰 城
+p_town_13|院 庄 城
+p_town_14|胜 瑞 城
 p_town_15|下 关 港
 p_town_16|水 口 城
-p_town_17|饭 盛 山 城
+p_town_17|博 多 港
 p_town_18|根 来 寺
 p_town_19|此 隅 山 城
-p_town_20|出 石 城
+p_town_20|尾 道 港
 p_town_21|鸟 取 城
 p_town_22|米 子 城
-p_castle_1|车 折 城
-p_castle_2|根 来 山 砦
-p_castle_3|鱼 津 城
-p_castle_4|宫 崎 城
+p_castle_1|吉 田 郡 山 城
+p_castle_2|高 屋 城
+p_castle_3|白 旗 城
+p_castle_4|三 木 城
 p_castle_5|敦 贺 砦
 p_castle_6|永 原 城
-p_castle_7|岸 和 田 城
-p_castle_8|砺 波 城
-p_castle_9|大 分 砦
-p_castle_10|三 隈 野 城
+p_castle_7|洲 本 城
+p_castle_8|天 神 山 城
+p_castle_9|丰 后 府 内 城
+p_castle_10|板 岛 城
 p_castle_11|越 前 府 中 城
 p_castle_12|杣 山 城
 p_castle_13|浅 井 城
-p_castle_14|指 月 城
+p_castle_14|镜 山 城
 p_castle_15|小 仓 城
 p_castle_16|益 田 城
 p_castle_17|杂 贺 砦
-p_castle_18|黑 部 砦
-p_castle_19|亲 不 知 关
+p_castle_18|备 前 福 冈 城
+p_castle_19|美 作 高 田 城
 p_castle_20|淀 城
 p_castle_21|萩 城
-p_castle_22|汤 川 城
+p_castle_22|天 雾 城
 p_castle_23|濑 田 城
 p_castle_24|八 幡 山 城
 p_castle_25|佐 佐 木 城
 p_castle_26|越 水 城
 p_castle_27|茨 木 城
-p_castle_28|赤 间 关 砦
-p_castle_29|犬 山 城
-p_castle_30|田 边 城
+p_castle_28|立 花 山 城
+p_castle_29|龙 野 城
+p_castle_30|引 田 城
 p_castle_31|守 山 城
 p_castle_32|国 吉 城
-p_castle_33|川 棚 砦
-p_castle_34|熊 川 城
-p_castle_35|伊 丹 城
-p_castle_36|犬 山 砦
-p_castle_37|森 山 砦
+p_castle_33|太 宰 府 砦
+p_castle_34|中 村 城
+p_castle_35|丹 波 八 木 城
+p_castle_36|汤 筑 城
+p_castle_37|备 中 松 山 城
 p_castle_38|新 宫 城
-p_castle_39|冰 见 砦
+p_castle_39|儿 岛 城
 p_castle_40|熊 野 砦
 p_castle_41|竹 田 城
-p_castle_42|八 木 城
-p_castle_43|岩 井 城
+p_castle_42|神 边 城
+p_castle_43|三 次 城
 p_castle_44|鹿 野 城
 p_castle_45|若 樱 城
-p_castle_46|养 父 砦
+p_castle_46|出 石 城
 p_castle_47|香 住 砦
 p_castle_48|大 山 砦
 p_village_1|嵯 峨 庄
 p_village_2|宇 治 庄
 p_village_3|伏 见 庄
 p_village_4|淀 村
-p_village_5|西 冈 庄
+p_village_5|龟 冈 庄
 p_village_6|尼 崎 庄
 p_village_7|堺 港 庄
-p_village_8|胜 龙 寺 庄
+p_village_8|筱 山 庄
 p_village_9|茨 木 庄
 p_village_10|伊 丹 庄
 p_village_11|坂 本 庄
@@ -89,97 +89,97 @@ p_village_16|八 幡 庄
 p_village_17|日 野 庄
 p_village_18|甲 贺 庄
 p_village_19|信 乐 庄
-p_village_20|膳 所 庄
+p_village_20|长 滨 庄
 p_village_21|三 国 港 庄
 p_village_22|芦 原 庄
-p_village_23|金 津 庄
-p_village_24|丸 冈 庄
-p_village_25|府 中 庄
-p_village_26|武 生 庄
-p_village_27|今 立 庄
-p_village_28|池 田 庄
-p_village_29|大 野 庄
-p_village_30|胜 山 庄
-p_village_31|敦 贺 村
-p_village_32|美 滨 庄
-p_village_33|若 狭 庄
-p_village_34|小 浜 庄
-p_village_35|高 滨 庄
-p_village_36|大 饭 庄
-p_village_37|放 生 津 村
-p_village_38|小 杉 庄
-p_village_39|大 门 庄
-p_village_40|新 凑 庄
-p_village_41|高 冈 庄
-p_village_42|伏 木 庄
-p_village_43|冰 见 村
-p_village_44|砺 波 村
-p_village_45|福 光 庄
-p_village_46|城 端 庄
-p_village_47|井 波 庄
-p_village_48|小 矢 部 庄
-p_village_49|富 山 村
-p_village_50|水 桥 庄
-p_village_51|滑 川 庄
-p_village_52|鱼 津 村
-p_village_53|黑 部 村
-p_village_54|入 善 庄
-p_village_55|朝 日 庄
-p_village_56|立 山 庄
-p_village_57|和 歌 浦 庄
-p_village_58|杂 贺 庄
-p_village_59|纪 三 井 寺 庄
-p_village_60|海 南 庄
-p_village_61|下 津 庄
-p_village_62|有 田 庄
-p_village_63|汤 浅 庄
-p_village_64|广 川 庄
-p_village_65|由 良 庄
-p_village_66|日 高 庄
-p_village_67|御 坊 庄
-p_village_68|印 南 庄
-p_village_69|南 部 庄
-p_village_70|田 边 村
-p_village_71|白 滨 庄
-p_village_72|上 富 田 庄
-p_village_73|周 参 见 庄
-p_village_74|串 本 庄
-p_village_75|古 座 庄
-p_village_76|太 地 庄
-p_village_77|那 智 胜 浦 庄
-p_village_78|新 宫 村
-p_village_79|古 座 川 庄
-p_village_80|龙 神 庄
+p_village_23|丸 冈 庄
+p_village_24|武 生 庄
+p_village_25|大 野 庄
+p_village_26|胜 山 庄
+p_village_27|敦 贺 村
+p_village_28|美 滨 庄
+p_village_29|小 浜 庄
+p_village_30|高 滨 庄
+p_village_31|高 松 庄
+p_village_32|丸 龟 庄
+p_village_33|善 通 寺 庄
+p_village_34|观 音 寺 庄
+p_village_35|志 度 庄
+p_village_36|淡 路 由 良 庄
+p_village_37|明 石 庄
+p_village_38|加 古 川 庄
+p_village_39|高 砂 庄
+p_village_40|小 野 庄
+p_village_41|加 西 庄
+p_village_42|山 崎 庄
+p_village_43|赤 穗 庄
+p_village_44|相 生 庄
+p_village_45|佐 用 庄
+p_village_46|牛 窗 庄
+p_village_47|和 气 庄
+p_village_48|濑 户 庄
+p_village_49|仓 敷 庄
+p_village_50|总 社 庄
+p_village_51|玉 岛 庄
+p_village_52|笠 冈 庄
+p_village_53|新 见 庄
+p_village_54|津 山 庄
+p_village_55|美 作 胜 山 庄
+p_village_56|美 作 庄
+p_village_57|德 岛 庄
+p_village_58|鸣 门 庄
+p_village_59|阿 南 庄
+p_village_60|胁 町 庄
+p_village_61|浦 户 庄
+p_village_62|安 艺 庄
+p_village_63|室 户 庄
+p_village_64|须 崎 庄
+p_village_65|今 治 庄
+p_village_66|伊 予 西 条 庄
+p_village_67|大 洲 庄
+p_village_68|八 幡 滨 庄
+p_village_69|岸 和 田 庄
+p_village_70|和 歌 浦 庄
+p_village_71|海 南 庄
+p_village_72|有 田 庄
+p_village_73|御 坊 庄
+p_village_74|田 边 村
+p_village_75|串 本 庄
+p_village_76|那 智 胜 浦 庄
+p_village_77|新 宫 村
+p_village_78|桥 本 庄
+p_village_79|八 尾 庄
+p_village_80|枚 方 庄
 p_village_81|山 口 村
-p_village_82|汤 田 庄
-p_village_83|小 郡 庄
-p_village_84|阿 知 须 庄
-p_village_85|防 府 庄
-p_village_86|三 田 尻 庄
-p_village_87|德 地 庄
-p_village_88|秋 穗 庄
-p_village_89|下 关 村
+p_village_82|防 府 庄
+p_village_83|岩 国 庄
+p_village_84|柳 井 庄
+p_village_85|严 岛 庄
+p_village_86|佐 东 庄
+p_village_87|竹 原 庄
+p_village_88|石 见 银 山 庄
+p_village_89|滨 田 庄
 p_village_90|长 府 庄
-p_village_91|小 月 庄
-p_village_92|丰 浦 庄
-p_village_93|川 棚 庄
-p_village_94|长 门 庄
-p_village_95|仙 崎 庄
-p_village_96|萩 村
-p_village_97|门 司 村
-p_village_98|小 仓 村
-p_village_99|户 畑 庄
-p_village_100|八 幡 村
-p_village_101|若 松 庄
-p_village_102|折 尾 庄
-p_village_103|苅 田 庄
-p_village_104|行 桥 庄
-p_village_105|此 隅 村
-p_village_106|丰 冈 庄
-p_village_107|城 崎 庄
-p_village_108|香 住 村
-p_village_109|滨 坂 庄
-p_village_110|新 温 泉 庄
+p_village_91|川 棚 庄
+p_village_92|萩 村
+p_village_93|门 司 村
+p_village_94|小 仓 村
+p_village_95|若 松 庄
+p_village_96|芦 屋 庄
+p_village_97|宗 像 庄
+p_village_98|箱 崎 庄
+p_village_99|糸 岛 庄
+p_village_100|秋 月 庄
+p_village_101|行 桥 庄
+p_village_102|中 津 庄
+p_village_103|宇 佐 庄
+p_village_104|别 府 庄
+p_village_105|松 江 庄
+p_village_106|杵 筑 庄
+p_village_107|丰 冈 庄
+p_village_108|滨 坂 庄
+p_village_109|三 原 庄
+p_village_110|鞆 之 浦 庄
 p_salt_mine|盐 矿　
 p_four_ways_inn|四 方 客 栈　
 p_test_scene|测 试 场 景　
@@ -201,3 +201,10 @@ p_desert_bandit_spawn_point|沙 漠　
 p_town_26|若 江 城
 p_town_27|月 山 富 田 城
 p_town_28|堺
+p_port_1|三 国 港
+p_port_2|敦 贺 海 口
+p_port_6|堺 海 口
+p_port_12|德 岛 港
+p_port_13|牛 窗 港
+p_port_15|关 门 海 峡 港
+p_port_19|博 多 海 口
