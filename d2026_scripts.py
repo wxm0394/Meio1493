@@ -20971,15 +20971,28 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
       (try_end),
     (try_end),
 
-    # 4. 港口槽位重映射与内陆港剥离
-    # 京都御所 p_town_6 为内陆城镇，解除假港绑定
-    (party_set_slot, "p_town_6", slot_town_port, 0),
-    # 松仓城 p_town_13 为内陆要塞，解除港口绑定
+    # 4. 1493 七大海港重映射与内陆城解绑
+    # 内陆城镇解除旧港口槽位（京都、冈丰、院庄、此隅山）
+    (party_set_slot, "p_town_6",  slot_town_port, 0),
+    (party_set_slot, "p_town_12", slot_town_port, 0),
     (party_set_slot, "p_town_13", slot_town_port, 0),
-    (party_set_slot, "p_port_13", slot_port_town, 0),
-    # 堺港 p_town_28 为真正沿海繁华贸易港，绑定至大阪湾/浪速水面港口 p_port_6
+    (party_set_slot, "p_town_19", slot_town_port, 0),
+    # 七大沿海贸易/军港一一绑定：
+    # 三国港 <-> 一乘谷、敦贺海口 <-> 敦贺、堺海口 <-> 堺、德岛港 <-> 胜瑞、牛窗港 <-> 冈山、关门海峡港 <-> 下关、博多海口 <-> 博多
+    (party_set_slot, "p_town_1",  slot_town_port, "p_port_1"),
+    (party_set_slot, "p_port_1",  slot_port_town, "p_town_1"),
+    (party_set_slot, "p_town_2",  slot_town_port, "p_port_2"),
+    (party_set_slot, "p_port_2",  slot_port_town, "p_town_2"),
     (party_set_slot, "p_town_28", slot_town_port, "p_port_6"),
-    (party_set_slot, "p_port_6", slot_port_town, "p_town_28"),
+    (party_set_slot, "p_port_6",  slot_port_town, "p_town_28"),
+    (party_set_slot, "p_town_14", slot_town_port, "p_port_12"),
+    (party_set_slot, "p_port_12", slot_port_town, "p_town_14"),
+    (party_set_slot, "p_town_11", slot_town_port, "p_port_13"),
+    (party_set_slot, "p_port_13", slot_port_town, "p_town_11"),
+    (party_set_slot, "p_town_15", slot_town_port, "p_port_15"),
+    (party_set_slot, "p_port_15", slot_port_town, "p_town_15"),
+    (party_set_slot, "p_town_17", slot_town_port, "p_port_19"),
+    (party_set_slot, "p_port_19", slot_port_town, "p_town_17"),
 
     # 5. 京都室町第专属写实场景挂载
     (party_set_slot, "p_town_6", slot_town_center, "scn_town_6_center"),
