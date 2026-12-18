@@ -411,8 +411,8 @@ trp_npc16|克 雷 斯
 trp_npc16_pl|克 雷 斯
 trp_kingdom_1_lord|六 角 高 赖
 trp_kingdom_1_lord_pl|六 角 高 赖
-trp_kingdom_2_lord|足 利 义 材
-trp_kingdom_2_lord_pl|足 利 义 材
+trp_kingdom_2_lord|赤 松 政 则
+trp_kingdom_2_lord_pl|赤 松 政 则
 trp_kingdom_3_lord|畠 山 尚 顺
 trp_kingdom_3_lord_pl|畠 山 尚 顺
 trp_kingdom_4_lord|朝 仓 贞 景
@@ -461,46 +461,46 @@ trp_knight_1_19|朽 木 元 纲
 trp_knight_1_19_pl|朽 木 元 纲
 trp_knight_1_20|驹 井 秀 胜
 trp_knight_1_20_pl|驹 井 秀 胜
-trp_knight_2_1|神 保 长 诚
-trp_knight_2_1_pl|神 保 长 诚
-trp_knight_2_2|椎 名 庆 胤
-trp_knight_2_2_pl|椎 名 庆 胤
-trp_knight_2_3|石 黑 光 义
-trp_knight_2_3_pl|石 黑 光 义
-trp_knight_2_4|细 川 政 春
-trp_knight_2_4_pl|细 川 政 春
-trp_knight_2_5|粟 屋 元 贞
-trp_knight_2_5_pl|粟 屋 元 贞
-trp_knight_2_6|鞍 川 清 房
-trp_knight_2_6_pl|鞍 川 清 房
-trp_knight_2_7|杉 原 盛 重
-trp_knight_2_7_pl|杉 原 盛 重
-trp_knight_2_8|寺 岛 武 盛
-trp_knight_2_8_pl|寺 岛 武 盛
-trp_knight_2_9|土 肥 政 繁
-trp_knight_2_9_pl|土 肥 政 繁
-trp_knight_2_10|井 上 恒 秀
-trp_knight_2_10_pl|井 上 恒 秀
-trp_knight_2_11|斋 藤 信 利
-trp_knight_2_11_pl|斋 藤 信 利
-trp_knight_2_12|小 岛 职 镇
-trp_knight_2_12_pl|小 岛 职 镇
-trp_knight_2_13|轡 田 肥 前
-trp_knight_2_13_pl|轡 田 肥 前
-trp_knight_2_14|饭 田 义 久
-trp_knight_2_14_pl|饭 田 义 久
-trp_knight_2_15|唐 人 式 部
-trp_knight_2_15_pl|唐 人 式 部
-trp_knight_2_16|光 胜 寺 莲 悟
-trp_knight_2_16_pl|光 胜 寺 莲 悟
-trp_knight_2_17|瑞 泉 寺 莲 乘
-trp_knight_2_17_pl|瑞 泉 寺 莲 乘
-trp_knight_2_18|本 乡 酒 长
-trp_knight_2_18_pl|本 乡 酒 长
-trp_knight_2_19|堀 江 景 忠
-trp_knight_2_19_pl|堀 江 景 忠
-trp_knight_2_20|鱼 津 长 种
-trp_knight_2_20_pl|鱼 津 长 种
+trp_knight_2_1|浦 上 则 宗
+trp_knight_2_1_pl|浦 上 则 宗
+trp_knight_2_2|别 所 则 治
+trp_knight_2_2_pl|别 所 则 治
+trp_knight_2_3|小 寺 则 职
+trp_knight_2_3_pl|小 寺 则 职
+trp_knight_2_4|宇 野 政 秀
+trp_knight_2_4_pl|宇 野 政 秀
+trp_knight_2_5|浦 上 村 宗
+trp_knight_2_5_pl|浦 上 村 宗
+trp_knight_2_6|赤 松 义 村
+trp_knight_2_6_pl|赤 松 义 村
+trp_knight_2_7|赤 松 政 资
+trp_knight_2_7_pl|赤 松 政 资
+trp_knight_2_8|宇 喜 多 能 家
+trp_knight_2_8_pl|宇 喜 多 能 家
+trp_knight_2_9|岛 村 贵 则
+trp_knight_2_9_pl|岛 村 贵 则
+trp_knight_2_10|栉 桥 则 伊
+trp_knight_2_10_pl|栉 桥 则 伊
+trp_knight_2_11|井 口 则 康
+trp_knight_2_11_pl|井 口 则 康
+trp_knight_2_12|中 山 则 忠
+trp_knight_2_12_pl|中 山 则 忠
+trp_knight_2_13|柏 木 则 久
+trp_knight_2_13_pl|柏 木 则 久
+trp_knight_2_14|广 濑 则 重
+trp_knight_2_14_pl|广 濑 则 重
+trp_knight_2_15|中 村 则 久
+trp_knight_2_15_pl|中 村 则 久
+trp_knight_2_16|有 马 则 秀
+trp_knight_2_16_pl|有 马 则 秀
+trp_knight_2_17|后 藤 则 基
+trp_knight_2_17_pl|后 藤 则 基
+trp_knight_2_18|三 浦 贞 连
+trp_knight_2_18_pl|三 浦 贞 连
+trp_knight_2_19|石 川 久 经
+trp_knight_2_19_pl|石 川 久 经
+trp_knight_2_20|三 村 家 亲
+trp_knight_2_20_pl|三 村 家 亲
 trp_knight_3_1|游 佐 长 直
 trp_knight_3_1_pl|游 佐 长 直
 trp_knight_3_2|汤 川 直 春
@@ -677,18 +677,18 @@ trp_knight_1_1_wife|阿 绫 夫 人
 trp_knight_1_1_wife_pl|阿 绫 夫 人
 trp_kingdom_1_lady_1|千 代 夫 人
 trp_kingdom_1_lady_1_pl|千 代 夫 人
-trp_kingdom_1_lady_2|千 姬 夫 人
-trp_kingdom_1_lady_2_pl|千 姬 夫 人
-trp_knight_1_lady_3|淀 姬 夫 人
-trp_knight_1_lady_3_pl|淀 姬 夫 人
+trp_kingdom_1_lady_2|富 子 夫 人
+trp_kingdom_1_lady_2_pl|富 子 夫 人
+trp_knight_1_lady_3|雅 子 夫 人
+trp_knight_1_lady_3_pl|雅 子 夫 人
 trp_knight_1_lady_4|市 姬 夫 人
 trp_knight_1_lady_4_pl|市 姬 夫 人
 trp_kingdom_l_lady_5|康 丝 坦 斯 女 士
 trp_kingdom_l_lady_5_pl|康 丝 坦 斯
-trp_kingdom_1_lady_6|松 夫 人
-trp_kingdom_1_lady_6_pl|松 夫 人
-trp_kingdom_1_lady_7|宁 宁 夫 人
-trp_kingdom_1_lady_7_pl|宁 宁 夫 人
+trp_kingdom_1_lady_6|藤 子 夫 人
+trp_kingdom_1_lady_6_pl|藤 子 夫 人
+trp_kingdom_1_lady_7|绫 子 夫 人
+trp_kingdom_1_lady_7_pl|绫 子 夫 人
 trp_kingdom_1_lady_8|驹 姬 夫 人
 trp_kingdom_1_lady_8_pl|驹 姬 夫 人
 trp_kingdom_1_lady_9|江 姬 夫 人
@@ -705,10 +705,10 @@ trp_kingdom_1_lady_14|朝 日 姬
 trp_kingdom_1_lady_14_pl|朝 日 姬
 trp_kingdom_1_lady_15|妙 林 尼
 trp_kingdom_1_lady_15_pl|妙 林 尼
-trp_kingdom_1_lady_16|甲 斐 姬
-trp_kingdom_1_lady_16_pl|甲 斐 姬
-trp_kingdom_1_lady_17|訚 千 代 夫 人
-trp_kingdom_1_lady_17_pl|訚 千 代 夫 人
+trp_kingdom_1_lady_16|和 子 夫 人
+trp_kingdom_1_lady_16_pl|和 子 夫 人
+trp_kingdom_1_lady_17|久 子 夫 人
+trp_kingdom_1_lady_17_pl|久 子 夫 人
 trp_kingdom_1_lady_18|雪 姬 夫 人
 trp_kingdom_1_lady_18_pl|雪 姬 夫 人
 trp_kingdom_1_lady_19|恒 夫 人
@@ -721,14 +721,14 @@ trp_kingdom_2_lady_2|龟 姬 夫 人
 trp_kingdom_2_lady_2_pl|龟 姬 夫 人
 trp_kingdom_2_lady_3|冬 姬 夫 人
 trp_kingdom_2_lady_3_pl|冬 姬 夫 人
-trp_kingdom_2_lady_4|鹤 姬 夫 人
-trp_kingdom_2_lady_4_pl|鹤 姬 夫 人
-trp_kingdom_2_lady_5|濑 名 夫 人
-trp_kingdom_2_lady_5_pl|濑 名 夫 人
+trp_kingdom_2_lady_4|春 子 夫 人
+trp_kingdom_2_lady_4_pl|春 子 夫 人
+trp_kingdom_2_lady_5|静 子 夫 人
+trp_kingdom_2_lady_5_pl|静 子 夫 人
 trp_kingdom_2_lady_6|稻 姬 夫 人
 trp_kingdom_2_lady_6_pl|稻 姬 夫 人
-trp_kingdom_2_lady_7|茶 茶 夫 人
-trp_kingdom_2_lady_7_pl|茶 茶 夫 人
+trp_kingdom_2_lady_7|政 子 夫 人
+trp_kingdom_2_lady_7_pl|政 子 夫 人
 trp_kingdom_2_lady_8|小 江 夫 人
 trp_kingdom_2_lady_8_pl|小 江 夫 人
 trp_kingdom_2_lady_9|志 乃 夫 人
@@ -781,16 +781,16 @@ trp_kingdom_3_lady_12|阿 绫 夫 人
 trp_kingdom_3_lady_12_pl|阿 绫 夫 人
 trp_kingdom_3_lady_13|千 代 夫 人
 trp_kingdom_3_lady_13_pl|千 代 夫 人
-trp_kingdom_3_lady_14|千 姬 夫 人
-trp_kingdom_3_lady_14_pl|千 姬 夫 人
-trp_kingdom_3_lady_15|淀 姬 夫 人
-trp_kingdom_3_lady_15_pl|淀 姬 夫 人
-trp_kingdom_3_lady_16|市 姬 夫 人
-trp_kingdom_3_lady_16_pl|市 姬 夫 人
-trp_kingdom_3_lady_17|松 夫 人
-trp_kingdom_3_lady_17_pl|松 夫 人
-trp_kingdom_3_lady_18|宁 宁 夫 人
-trp_kingdom_3_lady_18_pl|宁 宁 夫 人
+trp_kingdom_3_lady_14|常 子 夫 人
+trp_kingdom_3_lady_14_pl|常 子 夫 人
+trp_kingdom_3_lady_15|幸 子 夫 人
+trp_kingdom_3_lady_15_pl|幸 子 夫 人
+trp_kingdom_3_lady_16|信 子 夫 人
+trp_kingdom_3_lady_16_pl|信 子 夫 人
+trp_kingdom_3_lady_17|文 子 夫 人
+trp_kingdom_3_lady_17_pl|文 子 夫 人
+trp_kingdom_3_lady_18|清 子 夫 人
+trp_kingdom_3_lady_18_pl|清 子 夫 人
 trp_kingdom_3_lady_19|驹 姬 夫 人
 trp_kingdom_3_lady_19_pl|驹 姬 夫 人
 trp_kingdom_3_lady_20|江 姬 夫 人
@@ -805,10 +805,10 @@ trp_kingdom_4_lady_4|朝 日 姬
 trp_kingdom_4_lady_4_pl|朝 日 姬
 trp_kingdom_4_lady_5|妙 林 尼
 trp_kingdom_4_lady_5_pl|妙 林 尼
-trp_kingdom_4_lady_6|甲 斐 姬
-trp_kingdom_4_lady_6_pl|甲 斐 姬
-trp_kingdom_4_lady_7|訚 千 代 夫 人
-trp_kingdom_4_lady_7_pl|訚 千 代 夫 人
+trp_kingdom_4_lady_6|珠 子 夫 人
+trp_kingdom_4_lady_6_pl|珠 子 夫 人
+trp_kingdom_4_lady_7|光 子 夫 人
+trp_kingdom_4_lady_7_pl|光 子 夫 人
 trp_knight_4_2b_daughter_1|特 拉 女 士
 trp_knight_4_2b_daughter_1_pl|特 拉
 trp_kingdom_4_lady_9|雪 姬 夫 人
@@ -837,10 +837,10 @@ trp_kingdom_4_lady_20|龟 姬 夫 人
 trp_kingdom_4_lady_20_pl|龟 姬 夫 人
 trp_kingdom_5_lady_1|冬 姬 夫 人
 trp_kingdom_5_lady_1_pl|冬 姬 夫 人
-trp_kingdom_5_lady_2|鹤 姬 夫 人
-trp_kingdom_5_lady_2_pl|鹤 姬 夫 人
-trp_kingdom_5_lady_3|濑 名 夫 人
-trp_kingdom_5_lady_3_pl|濑 名 夫 人
+trp_kingdom_5_lady_2|义 子 夫 人
+trp_kingdom_5_lady_2_pl|义 子 夫 人
+trp_kingdom_5_lady_3|照 子 夫 人
+trp_kingdom_5_lady_3_pl|照 子 夫 人
 trp_kingdom_5_lady_4|稻 姬 夫 人
 trp_kingdom_5_lady_4_pl|稻 姬 夫 人
 trp_kingdom_5_5_wife|萨 拉 藤 女 士
@@ -865,8 +865,8 @@ trp_kingdom_5_2b_wife_2|密 瑞 雅 女 士
 trp_kingdom_5_2b_wife_2_pl|密 瑞 雅
 trp_kingdom_5_1c_daughter_3|安 格 萨 女 士
 trp_kingdom_5_1c_daughter_3_pl|安 格 萨
-trp_kingdom_5_lady_16|茶 茶 夫 人
-trp_kingdom_5_lady_16_pl|茶 茶 夫 人
+trp_kingdom_5_lady_16|贞 子 夫 人
+trp_kingdom_5_lady_16_pl|贞 子 夫 人
 trp_kingdom_5_1c_wife_2|戈 雯 艾 女 士
 trp_kingdom_5_1c_wife_2_pl|戈 雯 艾
 trp_kingdom_5_2c_wife_2|依 苏 特 女 士
