@@ -3,7 +3,7 @@
 ## 项目
 1493 明应政变 mod，基于 Dickplomacy Reloaded（《Onin no Ran 重铸版》）。
 
-## 当前状态（2026-12-18 更新，main @ `dfd11f2`）
+## 当前状态（2026-12-18 更新，main @ `00880f4` / 分支 `feat/s5-s6-wrapup` @ `5ea3ae5`）
 
 ### 2026-12-14 / 12-15 进展
 - **2026-12-14 main 四提交（Antigravity 直推 main）**：`8c2c87a` P0-P2 稳定性、K8 畠山总州家/K9 尼子兵种与援军模板、简中本地化、战国陆战/海战 AI（`sengoku_ai_mission_templates.py` / `sengoku_naval_mission_templates.py` 经 modmerger 注入）；`4f71bec` 京都 town_6 场景与建筑物件表、樱花粒子；`fce014d` choose_scenes 菜单保留与 ID 重生成；`f3d2506` 52 个据点坐标修复。
@@ -16,11 +16,15 @@
   - 补齐**四国全岛 + 淡路岛**（胜瑞、冈丰、洲本、引田、天雾、汤筑、板岛、中村 + 18 村，归细川京兆家）、**北九州**（博多港、门司、小仓、立花山、太宰府、丰后府内 + 12 村，归大内家）与**山阳道中段**（尾道、神边、三次、吉田郡山、镜山等）。
   - 在 `d2026_troops.py` 与 `d2026_scripts.py` 中为**细川京兆家 (`kingdom_7`)** 新增 13 名 1493 史实家臣（`trp_knight_7_1..13`：细川义春、细川胜益、细川成之、细川尚春、香川元明、河野通直、西园寺公广、一条房家、内藤元贞、上原元秀、瓦林正赖、赤泽朝经、长宗我部兼序）及开局直封领地，领主总数扩充至 **21 人满编**，与大内家（21 人）并列双雄。
   - 本地 WRECK (`python2 compile.py`) 编译通过，12 项 `tools/guard_adult_system.py` 红线守卫与 20,682 行 D16 中文间距校验 100% 通过。
-- **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做代码均已合入 `main` 且本地编译通过；实机新档冒烟未做，**不标全部完成**。
+- **2026-12-18 `feat/s5-s6-wrapup`（`1e25b88` → `91ee61f` → `5ea3ae5`，S5-S6 代码收尾）**：
+  - `1e25b88`：赤松家 (`kingdom_2`) 21 名 1493 史实领主（赤松政则 + 20 家臣）换血，以及 18 名错代女性名媛史实校订（`module_troops.py` + `languages/cns/troops.csv`）。
+  - `91ee61f`：`d2026_parties.py` 屏蔽 23 个卡拉迪亚幽灵据点（`town_23` + `castle_49..70`，加 `pf_disabled` 保留 ID 兼容测试台）；`d2026_scripts.py` 绑定 1493 七大海港（`port_1/2/6/12/13/15/19` ↔ `town_1/2/28/14/11/15/17`）并清除内陆城旧港口绑定。
+  - `5ea3ae5`：清扫 7 个 `languages/cns/*.csv` 共 315 处卡拉迪亚中文残余至 `0` 命中（D16 中文间距 10,341 行 0 违规）；移除 `module_items_shogunrp.py` 中 `srp_lute` 的 `itp_merchandise` 标志避免缺贴图刷进商店。
+- **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做及代码收尾均已完成（收尾提交在 `feat/s5-s6-wrapup` 待合入 `main` 并本地 `python2 compile.py` 编译）；实机新档冒烟未做，**不标全部完成**。
 
 ### 未完成 / 待办（均为未验或未合，不要当已完成）
 1. **实机 10 项全部未验**：本机正运行 SnS_remake，未抢占启动。待退出后新开档冒烟：启动进主菜单、山名/细川升级链、双根兵种树渲染、援军模板、动作（和弓/刀枪/骑乘/坐姿/箭迹）、camp 测试台 + choose_scenes + 京都 town_6、音乐/UI/脸部、战国 AI 回归、新档存读档。旧存档因物品/兵种 ID 移位预计不兼容，须新开档。
-2. **地图残余清理**：S6 主体已在 `dfd11f2` 基于现行 `map.txt` 坐标帧完成；仍待清理 `d2026_parties.py` 中 26 个残余卡拉迪亚幽灵据点（`town_23` Zendar + `castle_49..`）与遗留桥/旧卡拉迪亚注释，并实机开新档验收九家领地分布与寻路。
+2. **地图与收尾分支合入**：`feat/s5-s6-wrapup` 已完成幽灵据点屏蔽、七大海港绑定、赤松 21 领主换血与 315 处中文残余清扫，待合入 `main` 后在 Kali 本地执行 `python2 compile.py` 与 `guard_adult_system.py` 并实机开新档验收九家领地分布与寻路。
 3. **目录物品资产缺口**：14 件非配装目录物品缺材质/贴图——2 件缺材质（`gekokujo_white_rice`、`sg_china_weapon`）、11 件涉及 5 张缺失 DDS、1 件 lute 贴图大小写失配（引用 `lute_diff.dds`，本地实为 `Lute_diff.dds`）；另 `required_gde_textures_list.txt` 对照缺 10 张 DDS。不影响 K6~K9 配装，清理或补图待定。
 4. **incoming 二进制资产**（约 62.9MB BRF/DDS/tar.gz）不进 git，本地同步；`antigravity/s5-yamana-troops` 分支在 salvage 全部验完前不删。
 
