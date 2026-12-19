@@ -39,7 +39,8 @@ mods_active = [
 	"d2026",
 	"recruit",
 	"sengoku_ai",
-	"sengoku_naval"
+	"sengoku_naval",
+	"tp_bath"
 ]
 
 

@@ -20,6 +20,11 @@
   - `1e25b88`：赤松家 (`kingdom_2`) 21 名 1493 史实领主（赤松政则 + 20 家臣）换血，以及 18 名错代女性名媛史实校订（`module_troops.py` + `languages/cns/troops.csv`）。
   - `91ee61f`：`d2026_parties.py` 屏蔽 23 个卡拉迪亚幽灵据点（`town_23` + `castle_49..70`，加 `pf_disabled` 保留 ID 兼容测试台）；`d2026_scripts.py` 绑定 1493 七大海港（`port_1/2/6/12/13/15/19` ↔ `town_1/2/28/14/11/15/17`）并清除内陆城旧港口绑定。
   - `5ea3ae5`：清扫 7 个 `languages/cns/*.csv` 共 315 处卡拉迪亚中文残余至 `0` 命中（D16 中文间距 10,341 行 0 违规）；移除 `module_items_shogunrp.py` 中 `srp_lute` 的 `itp_merchandise` 标志避免缺贴图刷进商店。
+- **2026-12-18 `feat/s7-public-bathhouse`（S7 场景一：Tainted Paths 公共浴场/钱汤移植框架）**：
+  - 新增零红线 ModMerger 模块 `tp_bath`（`tp_bath_scene_props.py`、`tp_bath_scenes.py`、`tp_bath_mission_templates.py`、`tp_bath_game_menus.py`），在 `modmerger_options.py` 注册。
+  - 确认 S1 盘点的 9 个自定义 prop 中 5 个已在 `module_scene_props.py` 存在，补齐剩余 4 个（`5_stand_cloth`、`5_grate`、`5_mill_flour_sack_desk_a`、`0_3_h_2`）；注册 `scn_public_bath` 与原生安全任务模板 `mt_tp_public_bath_visit`（EP 0..31，TAB 正常退场，仅刷成年町人，严禁 `trp_kidnapped_girl`）。
+  - 在所有城镇菜单注入「前往钱汤（公共浴场）」入口并在营地测试台增加直传按钮，补齐 D16 合规中文翻译。
+  - 新增 Kali 一键资产提取与 Linux 着色器降级工具 `tools/import_tp_bathhouse.py`：自动从本地 Tainted Paths 提取 `scn_public_bath.sco`、同步 `scenes.txt`/`scene_props.txt` 参数、复制配套 BRF/DDS 并降级 `cwe_*` 着色器。
 - **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做及代码收尾均已完成（收尾提交在 `feat/s5-s6-wrapup` 待合入 `main` 并本地 `python2 compile.py` 编译）；实机新档冒烟未做，**不标全部完成**。
 
 ### 未完成 / 待办（均为未验或未合，不要当已完成）

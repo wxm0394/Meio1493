@@ -509,3 +509,6 @@ menu_lost_tavern_duel|{s11}
 menu_establish_court|要 将 {s4}建 为 你 的 都 城 需 要 重 新 翻 修 一 番 。 具 体 来 说 ， 你 需 要 一 套 工 具 以 及 一 卷 天 鹅 绒 。 也 许 还 需 要 花 点 时 间 来 让 你 的 一 些 部 下 重 新 部 署 一 下 这 里 。 你 要 继 续 … … 吗 ？ 
 mno_establish|将 {s4}建 为 你 的 都 城 
 menu_notification_relieved_as_marshal|{s4}想 要 通 知 你 不 再 需 要 你 继 续 … … 担 当 元 帅 之 职 了 。 不 过 ， 在 过 去 的 {reg4} 天 里 你 为 了 国 家 的 利 益 表 现 英 勇 ， 为 了 表 示 对 你 的 敬 意 ， {reg8?她 :他 } 赏 赐 给 你 {reg5}第 纳 尔 。 
+mno_town_public_bath|前 往 钱 汤 （ 公 共 浴 场 ） 。 
+mno_town_public_bath_door|进 入 钱 汤 浴 场 。 
+mno_tb_jump_public_bath|【 S7 钱 汤 浴 场 直 传 】 进 入 公 共 浴 场 (scn_public_bath)
