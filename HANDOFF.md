@@ -28,6 +28,10 @@
 - **2026-12-19 `feat/s8-regional-japanese-scenes`（S8 场景二：15世纪末西日本五大地域文化全图城町与居馆挂载）**：
   - 在 `d2026_scripts.py` 开局初始化中按五大地域文化（畿内室町寝殿造、西国大内贸易港町、濑户内守护平城馆、山阴土垒山城、纪伊僧兵伽蓝）为全图 **25 座城町**（保留京都 `p_town_6` 专属室町第）绑定 25 座零重复日式居馆/殿堂、15 座城町街景、14 座旅笼、5 档商铺、23 座道场与 5 档牢狱，并为全部 **48 座山城** 绑定 22 座地域化日式内殿与牢狱。
   - 新增本地校验脚本 `tools/verify_s8_scenes.py`，一键核对所有 S8 绑定场景在源码注册与本地 `../SceneObj/*.sco` 物理存在及大小写一致性。
+- **2026-12-19 `feat/s9-adult-scene-redirect`（S9 成人交互场景重定向与日式本土化）**：
+  - 在 `tp_bath_game_menus.py` 通过 ModMerger 将玩家自营产业 `town_brothel`（原 `scn_tavern`）安全重定向至 S7 公共浴场 `scn_public_bath`，保留 `script_start_fucking` / `mt_fucking` 原生校准床面 EP 1..5 零破坏。
+  - 补齐 `game_menus.csv` / `quick_strings.csv` / `troops.csv` 共 24 条汤屋、钱汤、游女与成人总开关 1493 日式中文译名（D16 间距 0 违规）。
+  - 新增 `tools/verify_s9_adult_scenes.py` 校验重定向逻辑、中文键值与本地 `.sco` 物理存在。
 - **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做及代码收尾均已完成（收尾提交在 `feat/s5-s6-wrapup` 待合入 `main` 并本地 `python2 compile.py` 编译）；实机新档冒烟未做，**不标全部完成**。
 
 ### 未完成 / 待办（均为未验或未合，不要当已完成）

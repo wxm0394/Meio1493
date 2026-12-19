@@ -95,7 +95,45 @@ def _insert_option_into_menu(menus, menu_id, new_opt, before_opt_id=None, after_
         return
 
 
+
+
+def _redirect_town_brothel_to_public_bath(orig_game_menus):
+    """S9: Redirect player-owned town_brothel enterprise venue from European scn_tavern to S7 scn_public_bath.
+    Leaves mt_fucking / script_start_fucking bed scenes intact so calibrated EP 1..5 Z-heights never break.
+    """
+    for idx, m in enumerate(orig_game_menus):
+        if m[0] != "town":
+            continue
+        opts = list(m[5])
+        changed = False
+        for j, opt in enumerate(opts):
+            if opt[0] != "town_brothel":
+                continue
+            conseq = list(opt[3])
+            new_conseq = []
+            for op in conseq:
+                if (
+                    isinstance(op, tuple)
+                    and len(op) == 2
+                    and op[0] in (modify_visitors_at_site, jump_to_scene)
+                    and op[1] == "scn_tavern"
+                ):
+                    new_conseq.append((op[0], "scn_public_bath"))
+                    changed = True
+                else:
+                    new_conseq.append(op)
+            if changed:
+                if len(opt) >= 5:
+                    opts[j] = (opt[0], opt[1], opt[2], new_conseq, opt[4])
+                else:
+                    opts[j] = (opt[0], opt[1], opt[2], new_conseq)
+            break
+        if changed:
+            orig_game_menus[idx] = (m[0], m[1], m[2], m[3], m[4], opts)
+        return
+
 def modmerge_game_menus(orig_game_menus):
+    _redirect_town_brothel_to_public_bath(orig_game_menus)
     _insert_option_into_menu(
         orig_game_menus,
         "town",
