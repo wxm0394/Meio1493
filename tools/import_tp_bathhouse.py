@@ -139,70 +139,95 @@ def parse_tp_scene_props_txt(tp_dir):
     return props
 
 
-def parse_sco_file(sco_path):
-    """Parse Warband binary .sco file to extract referenced scene_prop names and entry points."""
-    with open(sco_path, "rb") as f:
-        data = f.read()
-
-    pos = 0
+def _try_parse_sco_objects(data, start_pos, version, num_objects, header_ints):
+    pos = start_pos
     props_found = {}
     entry_points = []
-
-    if len(data) < 16:
-        return props_found, entry_points
-
-    magic, = struct.unpack_from("<i", data, pos)
-    pos += 4
-    if magic == -4:
-        version, = struct.unpack_from("<i", data, pos)
-        pos += 4
-        num_objects, = struct.unpack_from("<i", data, pos)
-        pos += 4
-    else:
-        version = 0
-        num_objects = magic
+    parsed = 0
+    hdr_bytes = 4 * header_ints
 
     for _ in range(num_objects):
-        if pos + 8 > len(data):
-            break
-        obj_type, = struct.unpack_from("<i", data, pos)
-        pos += 4
-        sub_kind, = struct.unpack_from("<i", data, pos)
-        pos += 4
-        # 4x3 matrix (12 floats = 48 bytes): rot (9 floats) + origin (3 floats)
-        if pos + 48 > len(data):
-            break
+        if pos + hdr_bytes + 48 + 4 > len(data):
+            return None
+        hdr = struct.unpack_from("<%di" % header_ints, data, pos)
+        pos += hdr_bytes
+        obj_type = hdr[0]
+        sub_kind = hdr[1]
+        if obj_type < 0 or obj_type > 10:
+            return None
+
         mat = struct.unpack_from("<12f", data, pos)
         pos += 48
         ox, oy, oz = mat[9], mat[10], mat[11]
 
-        if pos + 4 > len(data):
-            break
         name_len, = struct.unpack_from("<i", data, pos)
         pos += 4
-        if name_len < 0 or name_len > 256 or pos + name_len > len(data):
-            break
-        name = data[pos : pos + name_len].decode("latin1", errors="ignore")
+        if name_len < 0 or name_len > 256 or pos + name_len + 8 > len(data):
+            return None
+        raw_name = data[pos : pos + name_len]
+        if name_len > 0 and not all(32 <= b < 127 for b in raw_name):
+            return None
+        name = raw_name.decode("ascii", errors="ignore")
         pos += name_len
 
-        if pos + 8 > len(data):
-            break
-        var1, var2 = struct.unpack_from("<ii", data, pos)
-        pos += 8
-
+        pos += 8  # var1, var2
         if version >= 2:
             if pos + 12 > len(data):
-                break
+                return None
             pos += 12  # scale (3 floats)
 
-        if obj_type == 0:  # scene_prop
+        parsed += 1
+        if obj_type == 0 and name:
             props_found[name] = props_found.get(name, 0) + 1
-        elif obj_type == 1:  # entry_point
+        elif obj_type == 1:
             entry_points.append((sub_kind, round(ox, 2), round(oy, 2), round(oz, 2)))
 
+    if parsed != num_objects:
+        return None
     entry_points.sort(key=lambda x: x[0])
     return props_found, entry_points
 
+
+def parse_sco_file(sco_path, known_tp_props=None):
+    """Parse Warband binary .sco file (v1-v4) with automatic header detection and string fallback."""
+    with open(sco_path, "rb") as f:
+        data = f.read()
+
+    if len(data) < 16:
+        return {}, []
+
+    magic, = struct.unpack_from("<i", data, 0)
+    if magic == -4:
+        version, num_objects = struct.unpack_from("<ii", data, 4)
+        start_pos = 12
+    else:
+        version = 0
+        num_objects = magic
+        start_pos = 4
+
+    # Try standard Warband layouts: 3-int (meta_type, sub_kind, unused) then 2-int
+    for header_ints in (3, 2):
+        res = _try_parse_sco_objects(data, start_pos, version, num_objects, header_ints)
+        if res is not None:
+            return res
+
+    # Fallback: scan length-prefixed ASCII strings against Tainted Paths scene_props.txt
+    props_found = {}
+    if known_tp_props:
+        i = 0
+        n = len(data)
+        while i + 6 < n:
+            slen, = struct.unpack_from("<I", data, i)
+            if 2 <= slen <= 80 and i + 4 + slen <= n:
+                raw = data[i + 4 : i + 4 + slen]
+                if all(32 <= b < 127 for b in raw):
+                    s = raw.decode("ascii")
+                    if s in known_tp_props:
+                        props_found[s] = props_found.get(s, 0) + 1
+                        i += 4 + slen
+                        continue
+            i += 1
+    return props_found, []
 
 def collect_existing_meio_prop_ids():
     existing = set()
@@ -350,19 +375,21 @@ def main():
         scn_info["water_level"], scn_info["terrain_code"]
     ))
 
-    # 2. Parse scn_public_bath.sco
+    # 2. Parse scene_props.txt & scn_public_bath.sco
+    tp_props_map = parse_tp_scene_props_txt(tp_dir)
     sco_src = os.path.join(tp_dir, "SceneObj", "scn_public_bath.sco")
-    props_in_sco, entry_points = parse_sco_file(sco_src)
+    props_in_sco, entry_points = parse_sco_file(sco_src, known_tp_props=tp_props_map)
     print("[2/5] scn_public_bath.sco -> 共 %d 种道具 (%d 个实例), %d 个入口点:" % (
         len(props_in_sco), sum(props_in_sco.values()), len(entry_points)
     ))
     for ep_id, ox, oy, oz in entry_points:
         print("      EP %2d: (%.2f, %.2f, %.2f)" % (ep_id, ox, oy, oz))
 
-    # 3. Compare props against Meio1493 existing scene_props
+    # 3. Compare props against Meio1493 existing scene_props (always keep 4 known S7 props as floor)
     existing_meio_props = collect_existing_meio_prop_ids()
-    tp_props_map = parse_tp_scene_props_txt(tp_dir)
-    missing_prop_names = sorted([p for p in props_in_sco if p not in existing_meio_props])
+    required_floor = {"0_3_h_2", "5_stand_cloth", "5_grate", "5_mill_flour_sack_desk_a"}
+    candidate_props = set(props_in_sco.keys()) | required_floor
+    missing_prop_names = sorted([p for p in candidate_props if p not in existing_meio_props])
     print("[3/5] 缺失需补齐的自定义道具 (%d 个): %s" % (len(missing_prop_names), ", ".join(missing_prop_names)))
 
     needed_meshes = set()
