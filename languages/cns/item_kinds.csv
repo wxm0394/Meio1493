@@ -1,4 +1,4 @@
-﻿
+
 itm_no_item|INVALID ITEM 
 itm_no_item_pl|INVALID ITEM 
 itm_tutorial_spear|矛 
@@ -265,8 +265,8 @@ itm_arabian_horse_a|沙 漠 马
 itm_arabian_horse_a_pl|沙 漠 马 
 itm_courser|骏 马 
 itm_courser_pl|骏 马 
-itm_arabian_horse_b|萨 兰 德 马 
-itm_arabian_horse_b_pl|萨 兰 德 马 
+itm_arabian_horse_b|山 名 马 
+itm_arabian_horse_b_pl|山 名 马 
 itm_hunter|猎 马 
 itm_hunter_pl|猎 马 
 itm_warhorse|军 马 
@@ -275,8 +275,8 @@ itm_charger|战 马
 itm_charger_pl|战 马 
 itm_arrows|箭 
 itm_arrows_pl|箭 
-itm_khergit_arrows|库 吉 特 箭 
-itm_khergit_arrows_pl|库 吉 特 箭 
+itm_khergit_arrows|畠 山 家 箭 
+itm_khergit_arrows_pl|畠 山 家 箭 
 itm_barbed_arrows|倒 刺 箭 
 itm_barbed_arrows_pl|倒 刺 箭 
 itm_bodkin_arrows|锥 头 箭 
@@ -329,16 +329,16 @@ itm_iron_greaves|铁 护 腿
 itm_iron_greaves_pl|铁 护 腿 
 itm_black_greaves|黑 护 腿 
 itm_black_greaves_pl|黑 护 腿 
-itm_khergit_leather_boots|库 吉 特 皮 靴 
-itm_khergit_leather_boots_pl|库 吉 特 皮 靴 
-itm_sarranid_boots_a|萨 兰 德 鞋 
-itm_sarranid_boots_a_pl|萨 兰 德 鞋 
-itm_sarranid_boots_b|萨 兰 德 皮 靴 
-itm_sarranid_boots_b_pl|萨 兰 德 皮 靴 
+itm_khergit_leather_boots|畠 山 家 皮 靴 
+itm_khergit_leather_boots_pl|畠 山 家 皮 靴 
+itm_sarranid_boots_a|山 名 鞋 
+itm_sarranid_boots_a_pl|山 名 鞋 
+itm_sarranid_boots_b|山 名 皮 靴 
+itm_sarranid_boots_b_pl|山 名 皮 靴 
 itm_sarranid_boots_c|覆 板 靴 
 itm_sarranid_boots_c_pl|覆 板 靴 
-itm_sarranid_boots_d|萨 兰 德 链 甲 靴 
-itm_sarranid_boots_d_pl|萨 兰 德 链 甲 靴 
+itm_sarranid_boots_d|山 名 链 甲 靴 
+itm_sarranid_boots_d_pl|山 名 链 甲 靴 
 itm_sarranid_head_cloth|女 式 头 布 
 itm_sarranid_head_cloth_pl|女 式 头 布 
 itm_sarranid_head_cloth_b|女 式 头 布 
@@ -359,26 +359,26 @@ itm_brown_dress|棕 色 连 衣 裙
 itm_brown_dress_pl|棕 色 连 衣 裙 
 itm_green_dress|绿 色 连 衣 裙 
 itm_green_dress_pl|绿 色 连 衣 裙 
-itm_khergit_lady_dress|库 吉 特 连 衣 裙 
-itm_khergit_lady_dress_pl|库 吉 特 连 衣 裙 
-itm_khergit_lady_dress_b|库 吉 特 女 式 皮 裙 
-itm_khergit_lady_dress_b_pl|库 吉 特 女 式 皮 裙 
-itm_sarranid_lady_dress|萨 兰 德 连 衣 裙 
-itm_sarranid_lady_dress_pl|萨 兰 德 连 衣 裙 
-itm_sarranid_lady_dress_b|萨 兰 德 连 衣 裙 
-itm_sarranid_lady_dress_b_pl|萨 兰 德 连 衣 裙 
-itm_sarranid_common_dress|萨 兰 德 裙 
-itm_sarranid_common_dress_pl|萨 兰 德 裙 
-itm_sarranid_common_dress_b|萨 兰 德 裙 
-itm_sarranid_common_dress_b_pl|萨 兰 德 裙 
+itm_khergit_lady_dress|畠 山 家 连 衣 裙 
+itm_khergit_lady_dress_pl|畠 山 家 连 衣 裙 
+itm_khergit_lady_dress_b|畠 山 家 女 式 皮 裙 
+itm_khergit_lady_dress_b_pl|畠 山 家 女 式 皮 裙 
+itm_sarranid_lady_dress|山 名 连 衣 裙 
+itm_sarranid_lady_dress_pl|山 名 连 衣 裙 
+itm_sarranid_lady_dress_b|山 名 连 衣 裙 
+itm_sarranid_lady_dress_b_pl|山 名 连 衣 裙 
+itm_sarranid_common_dress|山 名 裙 
+itm_sarranid_common_dress_pl|山 名 裙 
+itm_sarranid_common_dress_b|山 名 裙 
+itm_sarranid_common_dress_b_pl|山 名 裙 
 itm_courtly_outfit|宫 廷 服 
 itm_courtly_outfit_pl|宫 廷 服 
 itm_nobleman_outfit|贵 族 服 
 itm_nobleman_outfit_pl|贵 族 服 
 itm_nomad_armor|游 牧 甲 
 itm_nomad_armor_pl|游 牧 甲 
-itm_khergit_armor|库 吉 特 甲 
-itm_khergit_armor_pl|库 吉 特 甲 
+itm_khergit_armor|畠 山 家 甲 
+itm_khergit_armor_pl|畠 山 家 甲 
 itm_leather_jacket|皮 夹 克 
 itm_leather_jacket_pl|皮 夹 克 
 itm_rawhide_coat|生 皮 外 套 
@@ -491,8 +491,8 @@ itm_haubergeon|短 链 甲
 itm_haubergeon_pl|短 链 甲 
 itm_lamellar_vest|鳞 甲 背 心 
 itm_lamellar_vest_pl|鳞 甲 背 心 
-itm_lamellar_vest_khergit|库 吉 特 鳞 甲 背 心 
-itm_lamellar_vest_khergit_pl|库 吉 特 鳞 甲 背 心 
+itm_lamellar_vest_khergit|畠 山 家 鳞 甲 背 心 
+itm_lamellar_vest_khergit_pl|畠 山 家 鳞 甲 背 心 
 itm_mail_shirt|链 甲 衫 
 itm_mail_shirt_pl|链 甲 衫 
 itm_mail_hauberk|长 摆 链 甲 
@@ -521,12 +521,12 @@ itm_black_armor|黑 甲
 itm_black_armor_pl|黑 甲 
 itm_pelt_coat|毛 皮 外 套 
 itm_pelt_coat_pl|毛 皮 外 套 
-itm_khergit_elite_armor|库 吉 特 精 锐 甲 
-itm_khergit_elite_armor_pl|库 吉 特 精 锐 甲 
+itm_khergit_elite_armor|畠 山 家 精 锐 甲 
+itm_khergit_elite_armor_pl|畠 山 家 精 锐 甲 
 itm_vaegir_elite_armor|维 基 亚 精 锐 甲 
 itm_vaegir_elite_armor_pl|维 基 亚 精 锐 甲 
-itm_sarranid_elite_armor|萨 兰 德 精 锐 甲 
-itm_sarranid_elite_armor_pl|萨 兰 德 精 锐 甲 
+itm_sarranid_elite_armor|山 名 精 锐 甲 
+itm_sarranid_elite_armor_pl|山 名 精 锐 甲 
 itm_sarranid_dress_a|连 衣 裙 
 itm_sarranid_dress_a_pl|连 衣 裙 
 itm_sarranid_dress_b|连 衣 裙 
@@ -539,14 +539,14 @@ itm_skirmisher_armor|游 击 射 手 甲
 itm_skirmisher_armor_pl|游 击 射 手 甲 
 itm_archers_vest|射 手 棉 背 心 
 itm_archers_vest_pl|射 手 棉 背 心 
-itm_sarranid_leather_armor|萨 兰 德 皮 甲 
-itm_sarranid_leather_armor_pl|萨 兰 德 皮 甲 
+itm_sarranid_leather_armor|山 名 皮 甲 
+itm_sarranid_leather_armor_pl|山 名 皮 甲 
 itm_sarranid_cavalry_robe|骑 兵 长 袍 
 itm_sarranid_cavalry_robe_pl|骑 兵 长 袍 
-itm_arabian_armor_b|萨 兰 德 卫 士 甲 
-itm_arabian_armor_b_pl|萨 兰 德 卫 士 甲 
-itm_sarranid_mail_shirt|萨 兰 德 链 甲 衫 
-itm_sarranid_mail_shirt_pl|萨 兰 德 链 甲 衫 
+itm_arabian_armor_b|山 名 卫 士 甲 
+itm_arabian_armor_b_pl|山 名 卫 士 甲 
+itm_sarranid_mail_shirt|山 名 链 甲 衫 
+itm_sarranid_mail_shirt_pl|山 名 链 甲 衫 
 itm_mamluke_mail|马 穆 鲁 克 链 甲 
 itm_mamluke_mail_pl|马 穆 鲁 克 链 甲 
 itm_burlap_tunic|麻 布 短 袍 
@@ -639,26 +639,26 @@ itm_spiked_helmet|锥 顶 头 盔
 itm_spiked_helmet_pl|锥 顶 头 盔 
 itm_nordic_helmet|日 尔 曼 盔 
 itm_nordic_helmet_pl|日 尔 曼 盔 
-itm_khergit_lady_hat|库 吉 特 女 式 帽 
-itm_khergit_lady_hat_pl|库 吉 特 女 式 帽 
-itm_khergit_lady_hat_b|库 吉 特 女 式 皮 帽 
-itm_khergit_lady_hat_b_pl|库 吉 特 女 式 皮 帽 
-itm_sarranid_felt_hat|萨 兰 德 毡 帽 
-itm_sarranid_felt_hat_pl|萨 兰 德 毡 帽 
+itm_khergit_lady_hat|畠 山 家 女 式 帽 
+itm_khergit_lady_hat_pl|畠 山 家 女 式 帽 
+itm_khergit_lady_hat_b|畠 山 家 女 式 皮 帽 
+itm_khergit_lady_hat_b_pl|畠 山 家 女 式 皮 帽 
+itm_sarranid_felt_hat|山 名 毡 帽 
+itm_sarranid_felt_hat_pl|山 名 毡 帽 
 itm_turban|头 巾 
 itm_turban_pl|头 巾 
 itm_desert_turban|沙 漠 头 巾 
 itm_desert_turban_pl|沙 漠 头 巾 
-itm_sarranid_warrior_cap|萨 兰 德 勇 士 帽 
-itm_sarranid_warrior_cap_pl|萨 兰 德 勇 士 帽 
+itm_sarranid_warrior_cap|山 名 勇 士 帽 
+itm_sarranid_warrior_cap_pl|山 名 勇 士 帽 
 itm_sarranid_horseman_helmet|骑 手 盔 
 itm_sarranid_horseman_helmet_pl|骑 手 盔 
-itm_sarranid_helmet1|萨 兰 德 头 巾 盔 
-itm_sarranid_helmet1_pl|萨 兰 德 头 巾 盔 
-itm_sarranid_mail_coif|萨 兰 德 链 甲 头 肩 巾 
-itm_sarranid_mail_coif_pl|萨 兰 德 链 甲 头 肩 巾 
-itm_sarranid_veiled_helmet|萨 兰 德 遮 面 盔 
-itm_sarranid_veiled_helmet_pl|萨 兰 德 遮 面 盔 
+itm_sarranid_helmet1|山 名 头 巾 盔 
+itm_sarranid_helmet1_pl|山 名 头 巾 盔 
+itm_sarranid_mail_coif|山 名 链 甲 头 肩 巾 
+itm_sarranid_mail_coif_pl|山 名 链 甲 头 肩 巾 
+itm_sarranid_veiled_helmet|山 名 遮 面 盔 
+itm_sarranid_veiled_helmet_pl|山 名 遮 面 盔 
 itm_nordic_archer_helmet|日 耳 曼 皮 盔 
 itm_nordic_archer_helmet_pl|日 耳 曼 皮 盔 
 itm_nordic_veteran_archer_helmet|日 耳 曼 皮 盔 
@@ -747,14 +747,14 @@ itm_scimitar|弯 刀
 itm_scimitar_pl|弯 刀 
 itm_scimitar_b|精 锐 弯 刀 
 itm_scimitar_b_pl|精 锐 弯 刀 
-itm_arabian_sword_a|萨 兰 德 剑 
-itm_arabian_sword_a_pl|萨 兰 德 剑 
-itm_arabian_sword_b|萨 兰 德 战 士 剑 
-itm_arabian_sword_b_pl|萨 兰 德 战 士 剑 
-itm_sarranid_cavalry_sword|萨 兰 德 骑 兵 剑 
-itm_sarranid_cavalry_sword_pl|萨 兰 德 骑 兵 剑 
-itm_arabian_sword_d|萨 兰 德 卫 士 剑 
-itm_arabian_sword_d_pl|萨 兰 德 卫 士 剑 
+itm_arabian_sword_a|山 名 剑 
+itm_arabian_sword_a_pl|山 名 剑 
+itm_arabian_sword_b|山 名 战 士 剑 
+itm_arabian_sword_b_pl|山 名 战 士 剑 
+itm_sarranid_cavalry_sword|山 名 骑 兵 剑 
+itm_sarranid_cavalry_sword_pl|山 名 骑 兵 剑 
+itm_arabian_sword_d|山 名 卫 士 剑 
+itm_arabian_sword_d_pl|山 名 卫 士 剑 
 itm_great_sword|巨 剑 
 itm_great_sword_pl|巨 剑 
 itm_sword_of_war|战 争 之 剑 
@@ -893,10 +893,10 @@ itm_sarranid_axe_a|铁 战 斗 斧
 itm_sarranid_axe_a_pl|铁 战 斗 斧 
 itm_sarranid_axe_b|铁 战 斧 
 itm_sarranid_axe_b_pl|铁 战 斧 
-itm_sarranid_two_handed_axe_a|萨 兰 德 战 斗 斧 
-itm_sarranid_two_handed_axe_a_pl|萨 兰 德 战 斗 斧 
-itm_sarranid_two_handed_axe_b|萨 兰 德 战 斧 
-itm_sarranid_two_handed_axe_b_pl|萨 兰 德 战 斧 
+itm_sarranid_two_handed_axe_a|山 名 战 斗 斧 
+itm_sarranid_two_handed_axe_a_pl|山 名 战 斗 斧 
+itm_sarranid_two_handed_axe_b|山 名 战 斧 
+itm_sarranid_two_handed_axe_b_pl|山 名 战 斧 
 itm_scythe|长 柄 镰 刀 
 itm_scythe_pl|长 柄 镰 刀 
 itm_pitch_fork|耙 子 
@@ -1073,8 +1073,8 @@ itm_nomad_bow|游 牧 弓
 itm_nomad_bow_pl|游 牧 弓 
 itm_long_bow|长 弓 
 itm_long_bow_pl|长 弓 
-itm_khergit_bow|库 吉 特 弓 
-itm_khergit_bow_pl|库 吉 特 弓 
+itm_khergit_bow|畠 山 家 弓 
+itm_khergit_bow_pl|畠 山 家 弓 
 itm_strong_bow|硬 弓 
 itm_strong_bow_pl|硬 弓 
 itm_war_bow|战 弓 
@@ -1113,20 +1113,20 @@ itm_court_dress|侍 女 裙
 itm_court_dress_pl|侍 女 裙 
 itm_rich_outfit|华 服 
 itm_rich_outfit_pl|华 服 
-itm_khergit_guard_armor|库 吉 特 护 甲 
-itm_khergit_guard_armor_pl|库 吉 特 护 甲 
+itm_khergit_guard_armor|畠 山 家 护 甲 
+itm_khergit_guard_armor_pl|畠 山 家 护 甲 
 itm_felt_steppe_cap|草 原 带 沿 帽 
 itm_felt_steppe_cap_pl|草 原 带 沿 帽 
-itm_khergit_war_helmet|库 吉 特 战 盔 
-itm_khergit_war_helmet_pl|库 吉 特 战 盔 
-itm_khergit_helmet|库 吉 特 盔 
-itm_khergit_helmet_pl|库 吉 特 盔 
-itm_khergit_guard_boots|库 吉 特 护 靴 
-itm_khergit_guard_boots_pl|库 吉 特 护 靴 
-itm_khergit_guard_helmet|库 吉 特 护 盔 
-itm_khergit_guard_helmet_pl|库 吉 特 护 盔 
-itm_khergit_cavalry_helmet|库 吉 特 骑 盔 
-itm_khergit_cavalry_helmet_pl|库 吉 特 骑 盔 
+itm_khergit_war_helmet|畠 山 家 战 盔 
+itm_khergit_war_helmet_pl|畠 山 家 战 盔 
+itm_khergit_helmet|畠 山 家 盔 
+itm_khergit_helmet_pl|畠 山 家 盔 
+itm_khergit_guard_boots|畠 山 家 护 靴 
+itm_khergit_guard_boots_pl|畠 山 家 护 靴 
+itm_khergit_guard_helmet|畠 山 家 护 盔 
+itm_khergit_guard_helmet_pl|畠 山 家 护 盔 
+itm_khergit_cavalry_helmet|畠 山 家 骑 盔 
+itm_khergit_cavalry_helmet_pl|畠 山 家 骑 盔 
 itm_black_hood|黑 风 帽 
 itm_black_hood_pl|黑 风 帽 
 itm_light_leather|轻 皮 甲 
@@ -1167,8 +1167,8 @@ itm_plate_boots|板 甲 靴
 itm_plate_boots_pl|板 甲 靴 
 itm_mail_boots_for_tableau|链 甲 靴 
 itm_mail_boots_for_tableau_pl|链 甲 靴 
-itm_warhorse_sarranid|萨 兰 德 军 马 
-itm_warhorse_sarranid_pl|萨 兰 德 军 马 
+itm_warhorse_sarranid|山 名 军 马 
+itm_warhorse_sarranid_pl|山 名 军 马 
 itm_warhorse_steppe|草 原 战 马 
 itm_warhorse_steppe_pl|草 原 战 马 
 itm_items_end|Items End 

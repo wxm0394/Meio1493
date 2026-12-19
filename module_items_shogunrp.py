@@ -62,7 +62,7 @@ shogunrp_t0_3_items = [
   ["srp_book_f", "Sacred Book 1", [('pw_book_f', 0)], 541081602, 2415919108, 46400, weight(2.0)|speed_rating(80)|weapon_length(50), 0],
   ["srp_book_f_open", "Sacred Book 2", [('pw_book_f_held', 0), ('pw_book_f_open', 3458764513820540928), ('pw_book_f', 1152921504606846976)], 6307843, 2415919105, 46400, weight(2.0)|speed_rating(80)|weapon_length(50), 0],
   ["srp_lyre", "Lyre 2", [('pw_lyre', 0), ('pw_lyre_carry', 3458764513820540928)], 274743300, 4294967296, 659, weight(1.75)|weapon_length(80), 0],
-  ["srp_lute", "Lute 2", [('pw_lute', 0), ('pw_lute_carry', 3458764513820540928)], 274743300, 4294967296, 850, weight(2.5)|weapon_length(85), 0],
+  ["srp_lute", "Lute 2", [('pw_lute', 0), ('pw_lute_carry', 3458764513820540928)], 274677764, 4294967296, 850, weight(2.5)|weapon_length(85), 0],
   ["srp_dart", "Dart", [('pw_dart', 0)], 4194314, 1879310336, 35, weight(1.0)|speed_rating(90)|shoot_speed(21)|weapon_length(32)|max_ammo(3)|thrust_damage(0, 2), 4398046781448],
   ["srp_die", "Die", [('pw_die', 0), ('pw_die_inv', 1152921504606846976)], 4210690, 2684354560, 120, weight(0.25)|weapon_length(30), 0],
   ["srp_sowing_rice", "Sowing Rice Sack", [('pw_throwing_wheat', 0), ('pw_thrown_wheat', 2305843009213693952), ('hand_rice', 3458764513820540928), ('hand_rice', 1152921504606846976)], 272629770, 36238852096, 75, weight(0.25)|speed_rating(90)|shoot_speed(10)|weapon_length(20)|max_ammo(10), 0],
