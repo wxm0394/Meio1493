@@ -25,6 +25,9 @@
   - 确认 S1 盘点的 9 个自定义 prop 中 5 个已在 `module_scene_props.py` 存在，补齐剩余 4 个（`5_stand_cloth`、`5_grate`、`5_mill_flour_sack_desk_a`、`0_3_h_2`）；注册 `scn_public_bath` 与原生安全任务模板 `mt_tp_public_bath_visit`（EP 0..31，TAB 正常退场，仅刷成年町人，严禁 `trp_kidnapped_girl`）。
   - 在所有城镇菜单注入「前往钱汤（公共浴场）」入口并在营地测试台增加直传按钮，补齐 D16 合规中文翻译。
   - 新增 Kali 一键资产提取与 Linux 着色器降级工具 `tools/import_tp_bathhouse.py`：自动从本地 Tainted Paths 提取 `scn_public_bath.sco`、同步 `scenes.txt`/`scene_props.txt` 参数、复制配套 BRF/DDS 并降级 `cwe_*` 着色器。
+- **2026-12-19 `feat/s8-regional-japanese-scenes`（S8 场景二：15世纪末西日本五大地域文化全图城町与居馆挂载）**：
+  - 在 `d2026_scripts.py` 开局初始化中按五大地域文化（畿内室町寝殿造、西国大内贸易港町、濑户内守护平城馆、山阴土垒山城、纪伊僧兵伽蓝）为全图 **25 座城町**（保留京都 `p_town_6` 专属室町第）绑定 25 座零重复日式居馆/殿堂、15 座城町街景、14 座旅笼、5 档商铺、23 座道场与 5 档牢狱，并为全部 **48 座山城** 绑定 22 座地域化日式内殿与牢狱。
+  - 新增本地校验脚本 `tools/verify_s8_scenes.py`，一键核对所有 S8 绑定场景在源码注册与本地 `../SceneObj/*.sco` 物理存在及大小写一致性。
 - **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做及代码收尾均已完成（收尾提交在 `feat/s5-s6-wrapup` 待合入 `main` 并本地 `python2 compile.py` 编译）；实机新档冒烟未做，**不标全部完成**。
 
 ### 未完成 / 待办（均为未验或未合，不要当已完成）
