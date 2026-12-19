@@ -1414,7 +1414,7 @@ troops = [
   ["kingdom_1_pretender",  "Rokkaku Jiro",  "Jiro",  tf_hero|tf_female|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_1,[itm_charger,   itm_rich_outfit,  itm_blue_hose,      itm_iron_greaves,         itm_mail_shirt,      itm_sword_medieval_c_small,      itm_tab_shield_small_round_c,       itm_bascinet],          lord_attrib,wp(220),knight_skills_5, 0x00000000ef00004237dc71b90c31631200000000001e371b0000000000000000],
 #claims pre-salic descent
 
-  ["kingdom_2_pretender",  "Ashikaga Yoshizumi",  "Yoshizumi",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_2,[itm_hunter,    itm_courtly_outfit,      itm_leather_boots,              itm_mail_chausses,              itm_lamellar_armor,       itm_military_pick,      itm_tab_shield_heater_b,      itm_flat_topped_helmet],    lord_attrib,wp(220),knight_skills_5,
+  ["kingdom_2_pretender",  "Akamatsu Masahide",  "Masahide",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_2,[itm_hunter,    itm_courtly_outfit,      itm_leather_boots,              itm_mail_chausses,              itm_lamellar_armor,       itm_military_pick,      itm_tab_shield_heater_b,      itm_flat_topped_helmet],    lord_attrib,wp(220),knight_skills_5,
 #  0x00000000200412142452ed631b30365c00000000001c94e80000000000000000, vaegir_face_middle_2],
   0x00000000130512142452ed631b30365c00000000001c94e80000000000000000, vaegir_face_middle_2],
 #had his patrimony falsified

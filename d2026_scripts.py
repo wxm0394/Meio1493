@@ -21278,6 +21278,35 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
     (party_set_slot, "p_castle_40", slot_town_castle, "scn_osp_u20_castle_74_interior"),
     (party_set_slot, "p_castle_40", slot_town_prison, "scn_osp_u05_castle_68_prison"),
     # === S8 REGIONAL JAPANESE SCENES END ===
+    # === S10 1493 MEIO COUP DIPLOMACY & PRETENDER START ===
+    # 1. 流亡将军足利义材 (trp_kingdom_7_pretender) 落位大内氏山口馆 (p_town_5)，并校准其余僭称者归属
+    (troop_set_faction, "trp_kingdom_7_pretender", "fac_kingdom_7"),
+    (troop_set_slot, "trp_kingdom_7_pretender", slot_troop_original_faction, "fac_kingdom_7"),
+    (troop_set_slot, "trp_kingdom_7_pretender", slot_troop_occupation, slto_inactive_pretender),
+    (troop_set_slot, "trp_kingdom_7_pretender", slot_troop_home, "p_town_6"),
+    (troop_set_slot, "trp_kingdom_7_pretender", slot_troop_cur_center, "p_town_5"),
+    (troop_set_faction, "trp_kingdom_2_pretender", "fac_kingdom_2"),
+    (troop_set_slot, "trp_kingdom_2_pretender", slot_troop_original_faction, "fac_kingdom_2"),
+    (troop_set_slot, "trp_kingdom_2_pretender", slot_troop_occupation, slto_inactive_pretender),
+    (troop_set_faction, "trp_kingdom_8_pretender", "fac_kingdom_8"),
+    (troop_set_slot, "trp_kingdom_8_pretender", slot_troop_original_faction, "fac_kingdom_8"),
+    (troop_set_slot, "trp_kingdom_8_pretender", slot_troop_occupation, slto_inactive_pretender),
+    (troop_set_faction, "trp_kingdom_9_pretender", "fac_kingdom_9"),
+    (troop_set_slot, "trp_kingdom_9_pretender", slot_troop_original_faction, "fac_kingdom_9"),
+    (troop_set_slot, "trp_kingdom_9_pretender", slot_troop_occupation, slto_inactive_pretender),
+    # 2. 1493 年 4 月明应政变开局外交格局：
+    # 开战：细川京兆家 (K7) & 畠山总州家 (K8) vs 畠山尾州家 (K3)；赤松家 (K2) vs 山名家 (K6)
+    (call_script, "script_diplomacy_start_war_between_kingdoms", "fac_kingdom_7", "fac_kingdom_3", 0),
+    (call_script, "script_diplomacy_start_war_between_kingdoms", "fac_kingdom_8", "fac_kingdom_3", 0),
+    (call_script, "script_diplomacy_start_war_between_kingdoms", "fac_kingdom_2", "fac_kingdom_6", 0),
+    # 同盟：细川政元政变同盟 (K7-K8, K7-K2) 与义材庇护同盟 (K5 大内 - K3 畠山尾州)
+    (call_script, "script_dplmc_start_alliance_between_kingdoms", "fac_kingdom_7", "fac_kingdom_8", 0),
+    (call_script, "script_dplmc_start_alliance_between_kingdoms", "fac_kingdom_7", "fac_kingdom_2", 0),
+    (call_script, "script_dplmc_start_alliance_between_kingdoms", "fac_kingdom_5", "fac_kingdom_3", 0),
+    # 紧张对峙：大内家 (K5) 与细川家 (K7)、尼子家 (K9) 保持 -25 敌视
+    (set_relation, "fac_kingdom_5", "fac_kingdom_7", -25),
+    (set_relation, "fac_kingdom_5", "fac_kingdom_9", -25),
+    # === S10 1493 MEIO COUP DIPLOMACY & PRETENDER END ===
 ]
 # === END MEIO1493 行人与港口初始化 ===
 

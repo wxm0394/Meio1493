@@ -32,6 +32,10 @@
   - 在 `tp_bath_game_menus.py` 通过 ModMerger 将玩家自营产业 `town_brothel`（原 `scn_tavern`）安全重定向至 S7 公共浴场 `scn_public_bath`，保留 `script_start_fucking` / `mt_fucking` 原生校准床面 EP 1..5 零破坏。
   - 补齐 `game_menus.csv` / `quick_strings.csv` / `troops.csv` 共 24 条汤屋、钱汤、游女与成人总开关 1493 日式中文译名（D16 间距 0 违规）。
   - 新增 `tools/verify_s9_adult_scenes.py` 校验重定向逻辑、中文键值与本地 `.sco` 物理存在。
+- **2026-12-19 `feat/s10-meio-coup-event`（S10 1493 明应政变开局剧本与足利义材复国线）**：
+  - 修正僭称者史实身份：`d2026_troops.py` 中 `trp_kingdom_7_pretender` 改为流亡十代将军 **足利义材 (`Ashikaga Yoshiki`)**，`module_troops.py` 中 `trp_kingdom_2_pretender` 改为 **赤松政秀 (`Akamatsu Masahide`)**，同步更新 `languages/cns/troops.csv`。
+  - 在 `d2026_scripts.py` 注入 1493 年 4 月明应政变开局外交格局（细川/畠山总州 vs 畠山尾州、赤松 vs 山名开战；细川-畠山总州/赤松、大内-畠山尾州结盟；大内与细川/尼子 -25 对峙），并将足利义材固定落位周防山口 (`p_town_5`)。
+  - 新增零红线 ModMerger 模块 `meio1493_coup`（`meio1493_coup_game_menus.py`、`meio1493_coup_simple_triggers.py`），首日大地图弹出明应政变开局抉择（辅佐义材复国 / 拥护细川政元 / 中立 +500 文），配套 D16 中文翻译与 `tools/verify_s10_meio_coup.py`。
 - **阶段口径**：S5 换装/领主主体与 S6 1493 大地图重做及代码收尾均已完成（收尾提交在 `feat/s5-s6-wrapup` 待合入 `main` 并本地 `python2 compile.py` 编译）；实机新档冒烟未做，**不标全部完成**。
 
 ### 未完成 / 待办（均为未验或未合，不要当已完成）
