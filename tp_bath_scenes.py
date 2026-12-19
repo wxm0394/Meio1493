@@ -12,13 +12,13 @@ from module_constants import *
 tp_bath_scenes = [
     (
         "public_bath",
-        sf_indoors,
+        256,
         "none",
         "none",
         (-100.0, -100.0),
         (100.0, 100.0),
-        -100.0,
-        "0",
+        -0.5,
+        "0x000000003a07b232000258960000013c00001fe100006dff",
         [],
         [],
         "0",
