@@ -522,3 +522,7 @@ mno_camp_nohomobro|{reg0?关 闭 :启 用 } 同 性 剧 情 场 景
 mno_camp_realistic_wounding|{reg0?关 闭 :启 用 } 写 实 伤 亡 模 式 
 mno_camp_dark_hunters|{reg0?关 闭 :启 用 } 浪 人 盗 匪 扩 展 刷 兵 
 mno_camp_remove_dark_hunters|清 除 地 图 上 额 外 盗 匪 部 队 
+menu_meio1493_coup_opening|明 应 二 年 四 月 （1493 年 4 月 ）——明 应 政 变 ！^管 领 细 川 政 元 突 袭 京 都 ， 废 黜 第 十 代 将 军 足 利 义 材 ， 另 立 傀 儡 足 利 义 澄 为 新 将 军 。 细 川 军 与 畠 山 总 州 家 （ 畠 山 义 丰 ） 、 赤 松 家 结 盟 ， 向 河 内 、 纪 伊 的 畠 山 尾 州 家 （ 畠 山 政 长 ） 悍 然 宣 战 。^遭 废 黜 的 将 军 足 利 义 材 逃 离 京 都 ， 避 难 于 周 防 山 口 大 内 义 兴 门 下 ， 号 召 西 日 本 忠 义 武 士 起 兵 复 国 ， 匡 正 幕 府 正 统 。^面 对 这 场 席 卷 畿 内 与 西 国 的 政 变 ， 你 将 如 何 抉 择 ？
+mno_meio1493_coup_back_yoshiki|誓 死 辅 佐 流 亡 将 军 足 利 义 材 复 国 （ 前 往 山 口 大 内 馆 面 见 义 材 ） 。
+mno_meio1493_coup_back_hosokawa|拥 护 管 领 细 川 政 元 与 京 都 新 幕 府 。
+mno_meio1493_coup_stay_neutral|静 观 九 家 争 锋 ， 暂 不 站 队 （ 获 得 500 文 盘 缠 ） 。

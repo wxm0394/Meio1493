@@ -40,7 +40,8 @@ mods_active = [
 	"recruit",
 	"sengoku_ai",
 	"sengoku_naval",
-	"tp_bath"
+	"tp_bath",
+	"meio1493_coup"
 ]
 
 
