@@ -512,3 +512,13 @@ menu_notification_relieved_as_marshal|{s4}想 要 通 知 你 不 再 需 要 �
 mno_town_public_bath|前 往 钱 汤 （ 公 共 浴 场 ） 。 
 mno_town_public_bath_door|进 入 钱 汤 浴 场 。 
 mno_tb_jump_public_bath|【 S7 钱 汤 浴 场 直 传 】 进 入 公 共 浴 场 (scn_public_bath)
+mno_town_brothel|前 往 你 经 营 的 旅 笼 汤 屋 。 
+mno_town_brothel_door|进 入 旅 笼 汤 屋 。 
+menu_content_options|明 应 1493 扩 展 内 容 与 成 人 选 项 
+mno_camp_same_sex_on|启 用 同 性 婚 姻 
+mno_camp_same_sex_off|关 闭 同 性 婚 姻 
+mno_camp_polygamy|{reg0?关 闭 :启 用 } 多 妻 / 侧 室 制 度 
+mno_camp_nohomobro|{reg0?关 闭 :启 用 } 同 性 剧 情 场 景 
+mno_camp_realistic_wounding|{reg0?关 闭 :启 用 } 写 实 伤 亡 模 式 
+mno_camp_dark_hunters|{reg0?关 闭 :启 用 } 浪 人 盗 匪 扩 展 刷 兵 
+mno_camp_remove_dark_hunters|清 除 地 图 上 额 外 盗 匪 部 队 

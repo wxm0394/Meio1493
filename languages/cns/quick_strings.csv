@@ -464,3 +464,11 @@ qstr_{s6}_Our_{reg4?town:|{s6}我 们 {reg4?镇 :村 }及 周 围 的 土 地 �
 qstr_{s6}_Our_{reg4?town:v|{s6}我 们 {reg4?镇 :村 }及 周 围 的 土 地 属 于 {s8}的 {s7}。 
 qstr_{s3}_and_{s5}|{s3}和 {s5}
 qstr_{reg20?We_mostly_pro|{reg20?我 们 这 里 主 要 是 出 产 {s5}:这 些 天 我 们 这 里 几 乎 什 么 都 没 有 出 产 }。 如 果 你 想 了 解 更 多 的 情 况 ， 你 可 以 去 问 我 们 的 {reg4?镇 长 :村 长 }。 他 就 在 附 近 ， 看 ， 就 在 那 边 。 
+qstr_Tavern_and_Bath-house|旅 笼 与 钱 汤 汤 屋 
+qstr_Tavern_and_Bath-house_at_{s0}|{s0} 的 旅 笼 汤 屋 
+qstr_Leave_your_brothel.|离 开 你 的 旅 笼 汤 屋 。 
+qstr_Leave_the_tavern.|离 开 旅 笼 。 
+qstr_Consensual_sex_is_enabled|成 人 内 容 ： 仅 启 用 两 情 相 悦 剧 情 
+qstr_Consensual_and_non-consensual_sex_are_enabled|成 人 内 容 ： 全 部 启 用 
+qstr_Sexual_content_is_disabled|成 人 内 容 ： 已 关 闭 
+qstr_You_step_into_the_steaming_bathhouse._Press_TAB_to_leave.|你 踏 入 热 气 腾 腾 的 钱 汤 浴 场 。 按 TAB 键 离 开 。 
