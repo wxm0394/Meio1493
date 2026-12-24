@@ -21016,14 +21016,14 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
     # p_town_4: 芥川山 (细川・摄津)
     (party_set_slot, "p_town_4", slot_town_center, "scn_city_south_ward"),
     (party_set_slot, "p_town_4", slot_town_castle, "scn_shinden_east_hall"),
-    (party_set_slot, "p_town_4", slot_town_tavern, "scn_onr_tatami_room"),
+    (party_set_slot, "p_town_4", slot_town_tavern, "scn_osp_u57_town_6_tavern"),
     (party_set_slot, "p_town_4", slot_town_store,  "scn_store"),
     (party_set_slot, "p_town_4", slot_town_arena,  "scn_yodo_dojo"),
     (party_set_slot, "p_town_4", slot_town_prison, "scn_osp_u01_castle_1_prison"),
     # p_town_26: 若江 (畠山总州・河内)
     (party_set_slot, "p_town_26", slot_town_center, "scn_city_west_ward"),
     (party_set_slot, "p_town_26", slot_town_castle, "scn_shinden_west_hall"),
-    (party_set_slot, "p_town_26", slot_town_tavern, "scn_guest_room"),
+    (party_set_slot, "p_town_26", slot_town_tavern, "scn_osp_u34_town_10_tavern"),
     (party_set_slot, "p_town_26", slot_town_store,  "scn_store"),
     (party_set_slot, "p_town_26", slot_town_arena,  "scn_onr_city_dojo"),
     (party_set_slot, "p_town_26", slot_town_prison, "scn_osp_u01_castle_1_prison"),
@@ -21093,14 +21093,14 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
     # p_town_9: 姬路 (赤松・播磨)
     (party_set_slot, "p_town_9", slot_town_center, "scn_town"),
     (party_set_slot, "p_town_9", slot_town_castle, "scn_osp_u31_town_10_castle"),
-    (party_set_slot, "p_town_9", slot_town_tavern, "scn_osp_u32_town_10_room"),
+    (party_set_slot, "p_town_9", slot_town_tavern, "scn_osp_u35_town_12_tavern"),
     (party_set_slot, "p_town_9", slot_town_store,  "scn_smithy"),
     (party_set_slot, "p_town_9", slot_town_arena,  "scn_osp_u36_town_13_arena"),
     (party_set_slot, "p_town_9", slot_town_prison, "scn_osp_u03_castle_20_prison"),
     # p_town_11: 冈山 (赤松・备前)
     (party_set_slot, "p_town_11", slot_town_center, "scn_dou_edo_center"),
     (party_set_slot, "p_town_11", slot_town_castle, "scn_dou_edo_castle"),
-    (party_set_slot, "p_town_11", slot_town_tavern, "scn_osp_u44_town_1_room"),
+    (party_set_slot, "p_town_11", slot_town_tavern, "scn_osp_u38_town_13_tavern"),
     (party_set_slot, "p_town_11", slot_town_store,  "scn_osp_u33_town_10_store"),
     (party_set_slot, "p_town_11", slot_town_arena,  "scn_osp_u42_town_18_arena"),
     (party_set_slot, "p_town_11", slot_town_prison, "scn_osp_u03_castle_20_prison"),
@@ -21170,7 +21170,7 @@ _NPC_WALKER_REFRESH_AND_PORT_OPS = [
     # p_town_18: 根来寺 (畠山尾州・僧兵伽蓝)
     (party_set_slot, "p_town_18", slot_town_center, "scn_city_west_ward"),
     (party_set_slot, "p_town_18", slot_town_castle, "scn_temple"),
-    (party_set_slot, "p_town_18", slot_town_tavern, "scn_onr_tatami_room"),
+    (party_set_slot, "p_town_18", slot_town_tavern, "scn_bushi_town_23_tavern"),
     (party_set_slot, "p_town_18", slot_town_store,  "scn_smithy"),
     (party_set_slot, "p_town_18", slot_town_arena,  "scn_iga_dojo"),
     (party_set_slot, "p_town_18", slot_town_prison, "scn_osp_u05_castle_68_prison"),

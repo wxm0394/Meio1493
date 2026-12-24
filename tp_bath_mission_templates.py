@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# MEIO 1493 S7: Public Bathhouse (Sento) Visit Mission Template (ModMerger module)
+# MEIO 1493 S7/S11: Public Bathhouse (Sento) Visit Mission Template (ModMerger module)
 # - Zero edits to redline module_mission_templates.py / module_scripts.py (D4)
 # - 100% pure native Linux Warband opcodes (< 3000, zero WSE, D18)
-# - Provides clean entry points 0..31 for player + adult bathhouse patrons/attendants,
-#   NPC initialization via script_init_town_agent, and TAB exit back to town/testbench menu.
+# - Uses af_override_everything on all entry points 0..31 so player & all bathers are unclothed,
+#   and restores original troop skin types cleanly when leaving via TAB.
 
 from header_common import *
 from header_operations import *
@@ -12,10 +12,8 @@ from header_triggers import *
 from module_constants import *
 
 _tp_bath_spawn_records = [
-    (0, mtef_visitor_source | mtef_team_0, af_override_horse | af_override_weapons | af_override_head, 0, 1, []),
-] + [
-    (ep, mtef_visitor_source | mtef_team_0, af_override_horse | af_override_weapons, 0, 1, [])
-    for ep in range(1, 32)
+    (ep, mtef_visitor_source | mtef_team_0, af_override_everything, 0, 1, [])
+    for ep in range(0, 32)
 ]
 
 tp_bath_mission_templates = [
@@ -62,6 +60,19 @@ tp_bath_mission_templates = [
                     (set_trigger_result, 1),
                 ],
                 [
+                    (try_begin),
+                        (eq, "$g_tp_bath_skin_swapped", 1),
+                        (assign, "$g_tp_bath_skin_swapped", 0),
+                        (troop_set_type, "trp_player", "$g_tp_bath_player_orig_type"),
+                        (try_begin),
+                            (gt, "$g_tp_bath_male_troop", 0),
+                            (troop_set_type, "$g_tp_bath_male_troop", "$g_tp_bath_male_orig_type"),
+                        (try_end),
+                        (try_begin),
+                            (gt, "$g_tp_bath_female_troop", 0),
+                            (troop_set_type, "$g_tp_bath_female_troop", "$g_tp_bath_female_orig_type"),
+                        (try_end),
+                    (try_end),
                     (finish_mission, 0),
                 ],
             ),
