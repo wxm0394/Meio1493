@@ -1,121 +1,83 @@
-# 京都设计稿
+# Kyoto Design Notes
 
-> 以下内容由用户提供，一字不改存入。
+> The following content was provided by the user and archived as a faithful translation.
 
-京都设计的核心想法是：写实还原 1493 年前后的京都，把上京、下京做出不同的城市功能与气氛，同时让周边寺社成为独立的场景和政治节点，而不是把整片京都都做成细川的领地。
+The core idea of Kyoto design is to realistically depict Kyoto around 1493, giving Kamigyo and Shimogyo distinct urban functions and atmospheres, while keeping surrounding temples/shrines as independent scenes and political nodes rather than making all of Kyoto Hosokawa territory.
 
-下面依据当前可见的对话和检索到的往期记忆整理；没有找回的细节不补成"定稿"，我此前未经充分核对的历史判断也单独标出来。
+The notes below are organized from visible conversations and retrieved memories; unrecovered details are not backfilled as "finalized", and earlier insufficiently verified historical claims are flagged separately.
 
-一、已经明确的需求
-项目	之前的要求	状态
-时间背景	1493 年开局，世界可随之后十余年的局势动态演变	已明确
-还原方向	尽量依据历史资料还原布局、地标、道路、水道、防御设施、寺社和城区	已明确
-京都相关地点	上京、下京，加两个额外的标准地点，共四个京都相关场景／地点	已明确框架
-额外两处的归属	最好不属于细川，避免京都周边全部集中在一个势力手里	已明确偏好
-内部场景	银行、旅店可以有独立室内场景，同时共用所属地点的世界地图图标	已明确方向
-人物与年代	出场人物、建筑存在时间要逐项核对，不直接套用战国后期	已明确
-这里需要区分：四个京都相关地点，不等于整个京都只能有四个场景文件。街道、居馆、旅店、银行等内部场景，仍可以分别制作。
+## 1. Confirmed Requirements
 
-二、上京与下京：不是两份相同的城市换皮
-我们此前讨论的场景分工，可以整理为以下两种城市体验。这是设计方向，具体建筑清单还没有定稿。
+| Item | Prior Requirement | Status |
+|---|---|---|
+| Timeframe | 1493 start, world evolves dynamically over the next decade+ | Confirmed |
+| Fidelity direction | Restore layout, landmarks, roads, waterways, defenses, temples, and districts from historical sources where possible | Confirmed |
+| Kyoto-related locations | Kamigyo, Shimogyo, plus two additional standard locations (four Kyoto-related scenes/locations total) | Framework confirmed |
+| Ownership of extra two | Preferably NOT Hosokawa, to avoid concentrating all of Kyoto under one faction | Preference confirmed |
+| Interior scenes | Bank and inn may have separate interior scenes while sharing the parent location's overworld icon | Direction confirmed |
+| People & era | Verify presence dates of characters and buildings individually; do not copy late Sengoku directly | Confirmed |
 
-上京：政治、武家与大宅的京都
-此前的想法包括：
+Distinction: four Kyoto-related locations does not mean only four scene files. Streets, mansions, inns, banks, and other interiors can still be crafted separately.
 
-用武家、公家宅邸及政治活动场所突出上京的身份。
+## 2. Kamigyo vs. Shimogyo: Not Two Reskins of the Same City
+The planned division yields two distinct urban experiences. This is design direction; exact building lists are not yet finalized.
 
-大宅围墙、院落和门前道路，比连续商业街更重要。
+### Kamigyo: Political, Samurai & Great-Estate Kyoto
+- Highlight Kamigyo's identity with samurai/court residences and political venues.
+- Estate walls, courtyards, and front avenues matter more than continuous shopping streets.
+- Show post-war vacant lots, remaining foundations, or repair traces in selected former estate plots.
+- Verify per building whether a mansion/landmark is intact or under reconstruction; do not apply "under construction" uniformly.
+- Focus on "a functioning political district interspersed with unrecovered plots", not turning all of Kamigyo into ruins.
 
-在部分旧宅地表现战后留下的空地、残存宅基或修补痕迹。
+### Shimogyo: Commercial, Machiya & Everyday Kyoto
+- Emphasize commercial atmosphere through machiya townhouses, shops, artisans, and civic activity.
+- Separate bank and inn interiors connect to district entrances.
+- Compared with Kamigyo, expose players more to trade, lodging, and townsfolk life.
+- Repaired houses and localized vacant lots are fine; no need to make the city look brand new.
 
-居馆和重要建筑是否完整、是否在重建，要逐栋核对，不能统一套用"施工中"。
+Distinguish the two districts primarily via layout, building function, and activity—not mere color swaps.
 
-重点应是"仍在运作的政治城区，夹杂尚未恢复的地块"，而不是把上京整体做成废墟。
+## 3. The Two Additional Locations: Temples Are Top Candidates (Unnamed)
+The user specified "two more, preferably not Hosokawa", without finalizing which two. Later discussions focused on Yamashina Hongan-ji and Shokoku-ji, so they are reference candidates rather than locked 3rd and 4th locations.
 
-下京：商贸、町屋与日常生活的京都
-此前的想法包括：
+### Yamashina Hongan-ji: Combined Temple & Defensive Settlement
+Most concrete prior reference is a three-layer layout:
+- **Gohonji**: core halls such as Mieido and Amidado.
+- **Uchi-jinai**: residences of the abbot's family and temple officials (*bokan*).
+- **Soto-jinai**: residential zone for temple-affiliated artisans, merchants, and townsfolk.
 
-用町屋、商铺、工匠和居民活动突出商业气氛。
+Each zone and the outer perimeter are divided by earthworks and moats. This supports combining religious life, civic activity, and siege layers instead of just a temple plaza.
+- Peacetime: enterable temple, residential, and townsfolk quarters.
+- Siege: partitioned advancing layers using entries and moats.
+- Visuals: earthworks, moats, and timber structures—avoid later stone-wall castles.
 
-银行和旅店的独立室内场景，可以与街区入口衔接。
+This is a fleshed-out concept, not yet confirmed as one of the four Kyoto locations.
 
-相较上京，让玩家更多接触交易、住宿和町众生活。
+### Shokoku-ji: Representing Zen Temples & Historical Change
+- Do not copy today's modern temple buildings verbatim.
+- Verify which halls and layouts still existed in 1493.
+- Do not keep destroyed pagodas purely for spectacle.
+- Sources retrieved date the burning of Shokoku-ji's great seven-story pagoda to 1470, so the 1493 scene should NOT include an intact seven-story pagoda. Whether to show a ruined foundation, remnant walls, or partial rebuilds remains an unfinalized option.
 
-可以保留修补过的房屋与局部空地，不必做成整齐如新的城市。
+## 4. Recovery State of Kyoto: Prior Overstatements Cannot Serve as Spec
+The user previously asked: *"Shouldn't 1493 Kyoto have recovered—are there still ruins?"*
+Earlier overly absolute claims ("before recovery began", "Kamigyo basically burned flat") must NOT be used as confirmed design basis. In particular, do NOT produce:
+- Large areas of Kamigyo looking freshly burned down;
+- Muromachi-dono and Imperial Palace uniformly wrapped in scaffolding;
+- Only a single narrow road connecting districts across wasteland;
+- Back-porting later defensive layouts into 1493.
 
-两个城区的差异主要靠街区布局、建筑用途与活动内容，而不是只换建筑颜色。
+Corrected requirement: Kyoto must exhibit functioning political and commercial life; whether specific plots show ruins, open ground, or repairs must be checked per site and year, not decided wholesale by "post-Onin War".
 
-三、另外两个地点：寺社是重点候选，但没有定名
-你之前明确的是"再加两处，最好不属于细川"，没有明确确认这两处究竟是哪两个。
+## 5. Reference Materials & Asset Approach
+| Type | Purpose | Limitation |
+|---|---|---|
+| Excavation data, old maps, reconstructions | Determine terrain, districts, building positions, defenses | Must verify era/year |
+| Existing mod Kyoto/temple scenes | Reference scene organization or evaluate usable architectural assets | Never treat "Japanese-looking" as 1493-accurate |
 
-后续我们重点讨论了山科本愿寺和相国寺，因此它们属于参考候选，不能直接写成已定的第三、第四地点。
+Yamashina Hongan-ji has the most concrete references (Kyoto Prefecture cultural property records and Kyoto City historic park descriptions support its *jinaimachi* defensive zoning). Gekokujo and Onin no Ran were mentioned as potential references, pending local scene, license, and version checks.
 
-山科本愿寺：寺院与防御聚落结合
-此前最具体的参考是三层空间：
+## 6. Restored Summary Design Brief
+Build Kyoto as two distinct urban spaces: Kamigyo emphasizing politics, samurai, and great estates, and Shimogyo emphasizing machiya, commerce, and daily life. Add two more Kyoto-related locations, prioritizing non-Hosokawa temples or independent nodes (names TBD). Banks, inns, and similar interiors may be separate scenes sharing the parent overworld icon. Ground layouts, roads, waterways, temples, and defenses in historical sources; verify 1493 building states site by site—neither depicting the entire city as ruins nor copying modern Kyoto or late Sengoku scenes.
 
-御本寺：御影堂、阿弥陀堂等核心堂舍。
-
-内寺内：法主家族、坊官等人的宅邸。
-
-外寺内：与寺院相关的工匠、商人和町众居住区。
-
-这些区域及外周以土垒、壕沟分隔。这个结构适合把宗教活动、居民生活和攻防场景结合起来，而不只是做一个佛殿广场。
-
-我们提出过的游戏化处理是：
-
-平时可进入寺院、宅区和町众区域。
-
-攻防时利用分区、入口和壕沟形成推进层次。
-
-视觉重点采用土垒、壕沟与木构设施，避免直接套用后期石垣城。
-
-这是已经展开过的设计想法，但尚未确认它是否占四个京都相关地点中的一个。
-
-相国寺：用于表现禅寺与时代变迁
-此前讨论的重点是：
-
-不照搬今天的寺院建筑。
-
-先核对目标年份仍存在的堂舍与布局。
-
-已烧毁的高塔不能为了壮观而随意保留。
-
-我们查到的资料把相国寺大塔的烧毁时间记在 1470 年，因此此前提出"1493 年场景不放完整七重塔"的处理。
-
-至于是否制作废塔基、残存院墙或局部重建建筑，都还只是候选处理，没有定稿。
-
-四、京都恢复程度：此前的说法不能直接拿来当场景规格
-你曾指出："1493 的京都应该恢复了，还有废墟吗？"
-
-我随后给出了"复兴开始之前""上京基本烧光"等过于绝对的说法。这些不能当成已经确认的设计依据。尤其不能直接据此做出：
-
-上京大面积仍保持刚烧毁的样子；
-
-室町殿、内里统一摆满脚手架；
-
-城区之间只有一条窄路，其余全部是荒地；
-
-把后来形成的防御形态全部提前放到 1493 年。
-
-因此，整理后的需求应保留为：
-
-京都必须有正常运作的政治与商业生活；是否表现废墟、空地和重建，应按具体地点及年代核对，而不是用"应仁之乱后"这一句话决定全城状态。
-
-这是对前面讨论的纠偏，不是新增一套已获你确认的布局。
-
-五、参考资料与素材的使用思路
-此前讨论过两类参考，两者用途不同：
-
-类型	用途	限制
-发掘资料、旧图、复原图	确定地形、街区、建筑位置与防御结构	必须核对年代
-已有 mod 的京都、寺院场景	参考场景组织，或评估可用建筑素材	不能因为"日式"就直接当成 1493 年布局
-山科本愿寺是此前资料最具体的候选，京都府文化财资料和京都市史迹公园说明都能支持其寺内町、防御分区这一方向。
-
-我之前提到 Gekokujo、Onin no Ran 可参考，但没有完成本地场景、资源授权和版本核查，所以它们目前只是待审查的素材来源，不是已确认可直接移植的方案。
-
-六、当前可恢复的京都设计稿
-可以把已有要求归纳成这一段：
-
-京都按上京、下京两个不同的城市空间制作：上京突出政治、武家与大宅，下京突出町屋、商业与日常生活。另设两个京都相关地点，优先考虑非细川归属的寺社或独立节点，但地点尚未定名。银行、旅店等内部空间可单独制作，并共用所属地点的世界地图图标。布局、道路、水道、寺社和防御设施尽量依据史料；1493 年的建筑状态逐处核对，不把整座城市做成废墟，也不直接照搬现代京都或战国后期场景。
-
-尚未定稿的核心内容是：额外两处的名称与归属、四个地点各自的建筑清单、世界地图上的具体分布，以及每处需要多少街道和室内场景。
+Open items awaiting finalization: names and ownership of the extra two sites, per-site building lists, exact overworld placement, and number of street/interior scenes per site.

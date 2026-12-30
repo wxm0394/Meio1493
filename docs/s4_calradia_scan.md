@@ -1,25 +1,24 @@
-# S4 卡拉迪亚残留词全模组扫描报告
+# S4 Calradia Leftover Terms Full-Module Scan Report
 
-> **规范依据**：D11 零卡拉迪亚原则、D12 脚本真实测算验证原则。
+> **Basis**: D11 Zero-Calradia principle, D12 Script-verified measurement principle.
 
-## 1. 核心实体文件扫描结论 (势力/兵种/领主/据点)
+## 1. Core Entity Files Scan (Factions / Troops / Lords / Strongholds)
 
-| 检查文件 | 势力名残留 | 兵种名残留 | 领主名残留 | 据点名残留 | 判定结果 |
+| Checked File | Faction Leftovers | Troop Leftovers | Lord Leftovers | Stronghold Leftovers | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `factions.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0残留)** |
-| `parties.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0残留)** |
-| `troops.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0残留)** |
-| `party_templates.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0残留)** |
+| `factions.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0 leftovers)** |
+| `parties.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0 leftovers)** |
+| `troops.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0 leftovers)** |
+| `party_templates.csv` | 0 | 0 | 0 | 0 | **✅ PASS (0 leftovers)** |
 
-**核心结论**：本轮势力名、兵种名、领主名、据点名在核心映射文件中的**残留数量严格为 0**！
+**Conclusion**: Faction, troop, lord, and stronghold names have **strictly 0 leftovers** in core mapping files!
 
-## 2. 剧情/对话/任务待办清洗清单 (待后续阶段逐步替换)
+## 2. Story / Dialogue / Quest Cleanup Backlog (Subsequent Phases)
 
-| 文件 | 势力相关 | 领主相关 | 据点相关 | 卡拉迪亚总称 | 总待办数 | 处理优先级 |
+| File | Faction Refs | Lord Refs | Stronghold Refs | "Calradia" Refs | Total Pending | Priority |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `game_strings.csv` | 121 | 11 | 58 | 95 | 285 | 高 (UI/大地图) |
-| `dialogs.csv` | 1 | 0 | 6 | 36 | 43 | 中 (任务/对话) |
-| `game_menus.csv` | 6 | 0 | 6 | 3 | 15 | 高 (UI/大地图) |
-| `quests.csv` | 0 | 0 | 0 | 0 | 0 | 中 (任务/对话) |
-| `quick_strings.csv` | 0 | 0 | 0 | 1 | 1 | 中 (任务/对话) |
-
+| `game_strings.csv` | 121 | 11 | 58 | 95 | 285 | High (UI / Overworld) |
+| `dialogs.csv` | 1 | 0 | 6 | 36 | 43 | Medium (Quests / Dialogue) |
+| `game_menus.csv` | 6 | 0 | 6 | 3 | 15 | High (UI / Overworld) |
+| `quests.csv` | 0 | 0 | 0 | 0 | 0 | Medium (Quests / Dialogue) |
+| `quick_strings.csv` | 0 | 0 | 0 | 1 | 1 | Medium (Quests / Dialogue) |

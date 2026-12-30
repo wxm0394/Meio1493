@@ -1,8 +1,10 @@
-# 制作组授权记录 (Permission Record)
+# Production Team Authorization Record (Permission Record)
 
-> **规范**：遵循 D13，只记录用户提供的事实与原文，agent 不得代写条款、作者、许可类型。
+> **Rule**: Following D13, record only user-provided facts and verbatim text. Agents must not fabricate terms, authors, or license types.
 
-## 用户授权声明原文
+## Verbatim User Authorization Statement
 
-用户于 2026-10-09 提供事实原文：
+User provided the following factual statement on 2026-10-09:
 > "目前已经获得石锤部落和世纪风云制作组（人间五十年）的授权，可以借用任意mod内的模组"
+
+*English translation*: "Authorization has currently been obtained from Shichui Buluo (Stone Hammer Tribe) and Shiji Fengyun Production Team (Life50-Furinkazan) to borrow assets/modules from any of their mods."

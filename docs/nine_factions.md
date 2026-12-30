@@ -1,63 +1,54 @@
-# 九家势力定稿表（修订版）
+# Nine Factions Finalized Table (Revised)
 
-## 修订记录
-- 印地众移出大内、改为一揆类野怪装备；
-- 焙烙火矢取自其他 mod 的手榴弹类实现（具体来源待 R3-5 查明）；
-- 禁止马上拉弓，仅一名特殊同伴例外（该同伴待用户指定）；
-- 士兵辨识靠装备服装色系，不靠脸型发型，不做旗指物。
+## Revision Log
+- Moved Inji-shu out of Ouchi to ikki-type wild/bandit gear;
+- Horoku-hiya (incendiary grenades) sourced from another mod's grenade implementation (exact source TBD in R3-5);
+- No mounted archery allowed, except for one special companion (companion TBD by user);
+- Soldier identification relies on equipment/clothing color palettes, NOT face/hair presets or sashimono flags.
 
-兵线、弱点、阵营来自定稿；色系参考 Gemini 方案。畠山两家的色系为按明度拆分的建议，待确认。
+Troop lines, weaknesses, and camps come from finalized design; color palettes reference the Gemini proposal. The two Hatakeyama palettes are split by brightness (TBD confirmation).
 
-## 本次修订
+## Latest Revisions
+- Lifted the "no throwing troops" restriction.
+- Added two Ouchi units: Horoku-hiya-shu and Inji-shu.
+- Reverted soldier visual distinction to equipment/clothing colors plus tactical systems rather than face/hair.
+- Documented Asakura's kanabo unit source: inspired by Koei's *Nobunaga's Ambition* (game fiction, not historical fact).
 
-- 取消"不做投掷兵种"的设定。
-- 大内新增两支部队：焙烙火矢众、印地众。
-- 士兵外观改回以装备、服装的色系，以及战术系统来区分，不再主要靠脸型和发型。
-- 朝仓的金碎棒部队出处标明：来自光荣《信长之野望》，属游戏设定，不是史实。
+## Nine Factions Master Table
 
-## 九家总表
-
-| 势力 | 阵营 | 据点（参考） | 招牌类型 | 弱点 | 装备与服装剪影 | 色系 |
+| Faction | Camp | Strongholds (Ref) | Signature Type | Weakness | Gear & Silhouette | Color Palette |
 |---|---|---|---|---|---|---|
-| 细川·幕府 | A | 摄津、丹波、土佐、讃岐；京都 | 重装骑马武士（内众，如安富、上原、香西等家臣） | 步兵薄弱 | 全套大铠加兜，整齐划一 | 藤紫、紫绀 |
-| 大内 | B | 周防、长门，兼任丰前、筑前、安艺、石见守护；北九州飞地 | 水军、接舷战、弓手；新增焙烙火矢众| 野战平庸 | 腹卷加阵笠，轻装 | 翡翠绿、若草 |
-| 山名 | B | 但马、因幡（待核对） | 双手重武器步兵（野太刀） | 远程弱，无骑兵 | 无兜或头巾，大型武器 | 朱赤、绯红 |
-| 赤松 | A | 播磨、备前（待核对） | 单手太刀精锐，人少质高 | 数量少，招募贵 | 直垂加乌帽子，整洁 | 纯白、银灰 |
-| 畠山总州家 | A | 河内 | 长枪防线（袋枪、竹枪）守城 | 无骑兵，进攻力弱 | 黑漆腹卷，密集枪林 | 黑铁（待确认） |
-| 畠山尾州家 | B | 纪伊 | 山伏、僧兵薙刀（长柄机动步兵） | 重甲少，无骑兵 | 头巾和笠，薙刀轮廓 | 鼠灰（待确认） |
-| 六角 | A | 近江（待核对） | 精准弓手（日置流）加轻装游击 | 近战耐久差 | 茶褐布衣，轻装 | 茶褐、泥土黄 |
-| 尼子 | 摇摆 | 出云，月山富田城 | 轻甲奇袭近战 | 正面硬仗弱 | 绀青轻甲，额带 | 绀青、浅葱 |
-| 朝仓 | B | 越前，一乘谷 | 钝器破甲步兵（金碎棒部队） | 无骑兵 | 金黄，大型钝器 | 金黄、草木染 |
+| Hosokawa / Shogunate | A | Settsu, Tanba, Tosa, Sanuki; Kyoto | Heavy mounted samurai (inner retainers: Yasutomi, Uehara, Kozai, etc.) | Weak infantry | Full o-yoroi + kabuto, uniform | Wisteria purple, dark violet |
+| Ouchi | B | Suo, Nagato; shugo of Buzen, Chikuzen, Aki, Iwami; N. Kyushu enclave | Naval troops, boarding, archers; added Horoku-hiya-shu | Average field battle | Haramaki + jingasa, light | Emerald green, young grass |
+| Yamana | B | Tajima, Inaba (TBD verify) | Two-handed heavy infantry (nodachi) | Weak ranged, no cavalry | Helmetless or headband, large weapons | Vermilion, crimson |
+| Akamatsu | A | Harima, Bizen (TBD verify) | Elite one-handed tachi, small numbers, high quality | Low numbers, expensive | Hitatare + eboshi, neat | Pure white, silver gray |
+| Hatakeyama Soshu | A | Kawachi | Long-spear defense (fukuro-yari, bamboo spears), siege defense | No cavalry, weak offense | Black-lacquer haramaki, dense pike wall | Iron black (TBD confirm) |
+| Hatakeyama Bishu | B | Kii | Yamabushi, warrior-monk naginata (mobile polearm infantry) | Light armor, no cavalry | Headscarf & hat, naginata silhouette | Mouse gray (TBD confirm) |
+| Rokkaku | A | Omi (TBD verify) | Precision archers (Hioki-ryu) + light skirmishers | Poor melee durability | Tea-brown cloth, light | Tea brown, earth yellow |
+| Amago | Swing | Izumo, Gassantoda Castle | Light-armor ambush melee | Weak in pitched battle | Indigo light armor, forehead band | Dark indigo, pale blue |
+| Asakura | B | Echizen, Ichijodani | Armor-piercing blunt infantry (kanabo unit) | No cavalry | Golden yellow, large blunt weapons | Golden yellow, plant-dyed |
 
+## Rules
+- Each faction gets one specialty line capped at Lv 22 and one weakness line capped at Lv 16.
+- No mounted archery troop line; however, 1 of the 16 NPC companions is an overpowered horse archer with the sole horse bow. All other Japanese troops and the player are prohibited from drawing bows on horseback.
+- Soldier appearance is distinguished by armor/clothing color palettes plus tactical systems. Colors apply to armor, textiles, and banners.
 
-## 规则
+## Camps & Diplomacy
+- Camp A: Hosokawa, Akamatsu, Hatakeyama Soshu, Rokkaku.
+- Camp B: Ouchi, Yamana, Hatakeyama Bishu, Asakura.
+- Swing: Amago (side determined by events).
+- Rival pairings: Akamatsu vs. Yamana, Soshu vs. Bishu, Hosokawa vs. Ouchi, Rokkaku vs. Asakura.
+- Implementation: startup script sets diplomacy; events drive alliances/wars; daily trigger reopens wars between paired rivals when truces expire. AI can still drift—this is a tendency, not a guarantee.
 
-- 每家一条等级封顶 22 的专长线，一条封顶 16 的弱点线。
-- 取消骑射兵种；但是16NPC里面有个超模骑射手，装备唯一的骑弓，其余的日本兵包括玩家禁止马上拉弓。
-- 士兵外观靠装备和服装的色系，加上战术系统来区分。色系落在甲胄、织物、旗帜上。
+## Map
+- Main axis: Hokuriku line.
+- Kyushu: retain only Ouchi's N. Kyushu enclave (Chikuzen, Buzen, Hakata, plus 2–3 castles and a few villages; counts are draft).
+- All 9 kingdom slots are full; enclave holdings must belong to Ouchi. Shoni and Otomo are represented via raiding events and dialogue NPCs.
 
+## Ouchi Naval Combat Scene
+First have an agent inspect code to verify naval scene files, entry point assignment, and which side is defender. Then tune one parameter at a time (fixed 10v10 with side swap): spawn layout, obstacles, gangplank width, deck/bulwark height delta, triggers, troop mix (adding Horoku-hiya-shu and Inji-shu). Target win rates: home waters 60–65%, neutral ~50%, field battle ~45%.
 
-
-## 阵营与外交
-
-- A 阵营：细川、赤松、畠山总州家、六角。
-- B 阵营：大内、山名、畠山尾州家、朝仓。
-- 摇摆：尼子，站队由事件决定。
-- 配对：赤松对山名、总州家对尾州家、细川对大内、六角对朝仓。
-- 实现：开局脚本设定外交状态；事件推动结盟或开战；每日触发器让休战到期的配对国家重新开战。AI 仍会偏离设定，这是倾向，不是保证。
-
-## 地图
-
-- 主线：北陆线。
-- 九州：只保留大内在北九州的飞地（筑前、丰前、博多，加两三座城堡和几个村庄，数量为设计草案）。
-- 九个王国槽位已满，飞地据点只能归大内；少弐、大友用事件袭扰和可对话的人物保留。
-
-## 大内海战场景
-
-先让 agent 读代码，确认海战的场景文件、入口点怎么分配、哪一方算守方。再调参数：出生点布局、障碍物、跳板宽度、船楼和舷墙的高低差、触发条件、兵种匹配（加入焙烙火矢众和印地众）。目标胜率：本土水域 60–65%、中立约 50%、野战约 45%；一次只改一个参数，固定 10 对 10 并互换阵营。
-
-## 待确认
-
-- 畠山两家的色系（总州家黑铁、尾州家鼠灰）。
-- 尼子占绀青、浅葱的蓝色位。
-- 标"待核对"的据点。
+## Pending Confirmation
+- Hatakeyama pair palettes (Soshu iron black, Bishu mouse gray).
+- Amago taking the indigo/pale-blue slot.
+- Strongholds marked "TBD verify".

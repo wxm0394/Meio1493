@@ -1,23 +1,23 @@
-# S2 日式装备清单（Onin no Ran / 下克上直接来源）
+# S2 Japanese Equipment List (Direct Onin no Ran / Gekokujo Sources)
 
-生成时间: 2026-10-12
-总计: 81 件（`onr_items.py` 78 件：onr_ 44 + gk_ 34；`module_items.py` onr_ 马匹 3 件）
+Generated: 2026-10-12
+Total: 81 items (`onr_items.py` 78 items: onr_ 44 + gk_ 34; `module_items.py` onr_ horses 3 items)
 
-说明：本清单收录 S2 阶段直接来源的日式装备，与 `incoming_items_list.md`（288 件外部来源）区分。
-其中 `onr_` 来自 Onin no Ran，`gk_` 来自下克上（Gekokujo）。
+Note: Lists Japanese equipment sourced directly in S2, distinct from `incoming_items_list.md` (288 external-source items).
+Here `onr_` comes from Onin no Ran and `gk_` comes from Gekokujo.
 
 ---
 
-## ammo (2 件)
+## ammo (2 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 1 | `gk_arrows_1` | Target Arrows | gf_arrow_1 |
 | 2 | `gk_arrows_2` | Arrows | gf_arrow_2 |
 
-## body_armor (36 件)
+## body_armor (36 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 3 | `onr_o_yoroi_a` | O-Yoroi A | oyoroi_neutral_a |
 | 4 | `onr_o_yoroi_b` | O-Yoroi B | oyoroi_neutral_b |
@@ -56,18 +56,18 @@
 | 37 | `gk_kimono_3_2` | Women's Clothes | gekokujo_kimono_3_2 |
 | 38 | `gk_kimono_3_3` | Women's Clothes | gekokujo_kimono_3_3 |
 
-## bow (4 件)
+## bow (4 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 39 | `gk_yumi_1` | Yumi | gekokujo_yumi_1 |
 | 40 | `gk_yumi_2` | War Yumi | gekokujo_yumi_2 |
 | 41 | `gk_yumi_3` | Simple Yumi | gekokujo_yumi_3 |
 | 42 | `gk_yumi_4` | Short Yumi | gekokujo_yumi_4 |
 
-## foot_armor (8 件)
+## foot_armor (8 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 43 | `onr_waraji_a` | Waraji A | waraji_a |
 | 44 | `onr_waraji_b` | Waraji B | waraji_b |
@@ -78,9 +78,9 @@
 | 49 | `onr_shino_suneate_c` | Shino Suneate C | suneate_c |
 | 50 | `onr_shino_suneate_d` | Shino Suneate D | suneate_b |
 
-## head_armor (14 件)
+## head_armor (14 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 51 | `onr_samurai_eboshi` | Samurai Eboshi | samurai_eboshi |
 | 52 | `onr_ori_eboshi` | Ori-Eboshi | ori_eboshi |
@@ -97,17 +97,17 @@
 | 63 | `gk_jingasa_3` | Jingasa | gekokujo_jingasa_3 |
 | 64 | `gk_sugegasa_1` | Sugegasa | gekokujo_sugegasa |
 
-## horse (3 件)
+## horse (3 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 65 | `onr_samurai_horse` | Samurai Horse | samurai_horse |
 | 66 | `onr_dragon_warhorse` | Dragon War Horse | dragon_horse |
 | 67 | `onr_deer_warhorse` | Deer Horn War Horse | deer_horse |
 
-## weapon (14 件)
+## weapon (14 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 68 | `gk_tachi_1` | Tachi | gekokujo_tachi_1 |
 | 69 | `gk_tachi_2` | Tachi | gekokujo_tachi_2 |

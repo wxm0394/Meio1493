@@ -1,14 +1,14 @@
-# 288 件新增物品详细清单
+# 288 Added Items Detailed List
 
-生成时间: 2026-10-12
-总计: 288 件
+Generated: 2026-10-12
+Total: 288 items
 
 ---
 
 
-## body_armor (37 件)
+## body_armor (37 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 1 | `brown_samurai` | Brown Samurai Armor | brown_samurai |
 | 83 | `shoutujian` | Shoutujian | shoutujian |
@@ -48,9 +48,9 @@
 | 276 | `samurai_armor1c_2` | Samurai Armor1C | samurai_armor1c |
 | 277 | `ryuzsamurai_armor1` | Ryuzsamurai Armor1 | ryuzsamurai_armor1 |
 
-## bow (8 件)
+## bow (8 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 116 | `mtgong` | Mtgong | mtgong |
 | 117 | `mtgongc` | Mtgongc | mtgongc |
@@ -61,17 +61,17 @@
 | 122 | `yingong` | Yingong | yingong |
 | 123 | `yingongc` | Yingongc | yingongc |
 
-## foot_armor (3 件)
+## foot_armor (3 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 2 | `brown_samurai_boot` | Brown Samurai Boots | brown_samurai_boot |
 | 259 | `samurai_boots_o` | Samurai Boots O | samurai_boots_o |
 | 263 | `ronin_shoes1` | Ronin Shoes1 | ronin_shoes1 |
 
-## head_armor (74 件)
+## head_armor (74 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 3 | `brown_samuraihongjiankui` | Brown Samurai Helmet | brown_samuraihongjiankui |
 | 4 | `brown_samuraiheiyuankuia` | Brown Samurai Helmet | brown_samuraiheiyuankuia |
@@ -148,11 +148,11 @@
 | 287 | `foot_man_helmet_b_2` | Foot Man Helmet B | foot_man_helmet_B |
 | 288 | `foot_man_helmet_b_1` | Foot Man Helmet B.1 | foot_man_helmet_B.1 |
 
-## one_handed_wpn (121 件)
+## one_handed_wpn (121 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
-| 9 | `dao081401b` | 日本刀三号 | dao081401b |
+| 9 | `dao081401b` | Nihonto #3 | dao081401b |
 | 39 | `duantidao` | Duantidao | duantidao |
 | 40 | `tidao` | Tidao | tidao |
 | 41 | `wjtidao` | Wjtidao | wjtidao |
@@ -274,9 +274,9 @@
 | 256 | `1katana_scabbard_2` | 1Katana Scabbard | 1katana_scabbard |
 | 257 | `1wakizashi_scabbard_2` | 1Wakizashi Scabbard | 1wakizashi_scabbard |
 
-## pistol (10 件)
+## pistol (10 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 242 | `flintlock_pistol_niaoconv` | Flintlock Pistol Niaoconv | flintlock_pistol_niaoconv |
 | 243 | `flintlock_pistol_niaocongm` | Flintlock Pistol Niaocongm | flintlock_pistol_niaocongm |
@@ -289,9 +289,9 @@
 | 250 | `lui_arquebuseb` | Lui Arquebuseb | lui_arquebuseb |
 | 251 | `lui_arquebuse` | Lui Arquebuse | lui_arquebuse |
 
-## polearm (33 件)
+## polearm (33 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 10 | `jumonji_yari1` | Jumonji Yari1 | jumonji_yari1 |
 | 11 | `jumonji_yari2` | Jumonji Yari2 | jumonji_yari2 |
@@ -327,14 +327,14 @@
 | 114 | `zhqiang` | Zhqiang | zhqiang |
 | 115 | `xchqiang` | Xchqiang | xchqiang |
 
-## shield (1 件)
+## shield (1 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 98 | `mudun` | Mudun | mudun |
 
-## thrown (1 件)
+## thrown (1 items)
 
-| # | 物品 ID | 显示名 | Mesh |
+| # | Item ID | Display Name | Mesh |
 |---|---------|--------|------|
 | 132 | `szbiao` | Szbiao | szbiao |

@@ -1,71 +1,71 @@
-# S3 阶段 A：皮肤/发型/脸型资产原位追加只读核对报告 (docs/s3_audit.md)
+# S3 Phase A: In-Place Skin/Hair/Face Asset Read-Only Audit (docs/s3_audit.md)
 
-> **核对原则**：纯只读排查、零代码改动、零数据污染。
-> **核对目标**：完成 A1~A5 全部核验项，严密论证原位追加无损性，生成基线快照并等待放行。
+> **核对原则**: 纯只读排查, 零代码改动, 零数据污染.
+> **核对目标**: 完成 A1~A5 全部核验项, 严密论证原追加None损性, 生成基线快照并等待放行.
 
 ---
 
-## 一、A1：面部代码解码核对与口径剖析
+## 1. A1: Face Code Decode & Count Reconciliation
 
-### 1.1 独立方法验证布局（20 个样本兵种比对）
+### 1.1 Independent Layout Verification (20 Sample Troops)
 
-通过两套完全独立的算法对 20 个跨阶层代表性兵种（涵盖玩家、联机替身、NPC 英雄、大名领主、各国顶级战力与女平民）进行面部代码解码比对：
-* **方法一（底层数值位运算）**：按硬件布局直接读取 256 位整数高位字 `w3 = (val >> 192) & 0xFFFFFFFFFFFFFFFF`，以标准位掩码截取 `hair (bits 0~5)`、`beard (bits 6~11)`、`face_texture (bits 12~17)`、`hair_color (bits 24~29)`、`age (bits 30~35)`。
-* **方法二（官方/Swyter 十六进制二进制截取算法）**：将面部代码格式化为 64 位大端十六进制字符串，取前 16 位字符展开为 64 位二进制字符切片，严格按位切分转换十进制。
+通过两套完全独立的算法对 20 跨阶层代表性Troop (涵盖玩家, 联机替身, NPC 英雄, 大名领主, 各国顶级战力 & Female平民)进行面部代码解码比对: 
+* **方法一 (底层数值运算)**: 按硬件布局直接读取 256 整数高字 `w3 = (val >> 192) & 0xFFFFFFFFFFFFFFFF`, 以标准掩码截取 `hair (bits 0~5)`, `beard (bits 6~11)`, `face_texture (bits 12~17)`, `hair_color (bits 24~29)`, `age (bits 30~35)`.
+* **方法二 (官方/Swyter 十六进制二进制截取算法)**: 将面部代码格式化为 64 大端十六进制字符串, 取前 16 字符展开为 64 二进制字符切片, 严格按切分转换十进制.
 
-| 序号 | 兵种 ID | 兵种名称 | 性别 | 发型 (Hair) | 胡须/睫毛 (Beard) | 脸贴图 (Face) | 发色 (Color) | 年龄 (Age) | 双算法一致性 |
+| No. | Troop ID | Troop名称 | Gender | Hair (Hair) | Beard/睫毛 (Beard) | 脸贴图 (Face) | 发色 (Color) | 年龄 (Age) | 双算法Match性 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `player` | Player | 男 (Male) | 1 | 1 | 0 | 0 | 6 | **100% 一致** |
-| 2 | `multiplayer_profile_troop_male` | multiplayer_profile_troop_male | 男 (Male) | 1 | 0 | 0 | 0 | 6 | **100% 一致** |
-| 3 | `multiplayer_profile_troop_female` | multiplayer_profile_troop_female | 女 (Female) | 1 | 1 | 0 | 0 | 6 | **100% 一致** |
-| 4 | `npc1` | Borcha | 男 (Male) | 3 | 5 | 6 | 63 | 18 | **100% 一致** |
-| 5 | `npc2` | Marnid | 男 (Male) | 1 | 0 | 13 | 29 | 6 | **100% 一致** |
-| 6 | `npc3` | Ymira | 女 (Female) | 13 | 2 | 0 | 0 | 0 | **100% 一致** |
-| 7 | `npc4` | Rolf | 男 (Male) | 0 | 16 | 7 | 63 | 21 | **100% 一致** |
-| 8 | `npc5` | Baheshtur | 男 (Male) | 11 | 6 | 9 | 9 | 34 | **100% 一致** |
-| 9 | `npc6` | Firentis | 男 (Male) | 3 | 8 | 18 | 33 | 8 | **100% 一致** |
-| 10 | `npc9` | Alayen | 男 (Male) | 15 | 0 | 17 | 57 | 7 | **100% 一致** |
-| 11 | `swadian_knight` | Swadian Knight | 男 (Male) | 1 | 0 | 0 | 0 | 32 | **100% 一致** |
-| 12 | `vaegir_marksman` | Vaegir Marksman | 男 (Male) | 1 | 0 | 0 | 0 | 16 | **100% 一致** |
-| 13 | `khergit_veteran_horse_archer` | Khergit Veteran Horse Archer | 男 (Male) | 9 | 4 | 3 | 9 | 31 | **100% 一致** |
-| 14 | `nord_champion` | Nord Huscarl | 男 (Male) | 1 | 0 | 0 | 0 | 32 | **100% 一致** |
-| 15 | `rhodok_sergeant` | Rhodok Sergeant | 男 (Male) | 3 | 0 | 2 | 9 | 33 | **100% 一致** |
-| 16 | `sarranid_mamluke` | Sarranid Mamluke | 男 (Male) | 1 | 0 | 0 | 0 | 32 | **100% 一致** |
-| 17 | `kingdom_1_lord` | King Harlaus | 男 (Male) | 5 | 4 | 1 | 5 | 61 | **100% 一致** |
-| 18 | `kingdom_1_lady_1` | Lady Anna | 女 (Female) | 1 | 1 | 2 | 25 | 21 | **100% 一致** |
-| 19 | `refugee` | Refugee | 女 (Female) | 1 | 1 | 0 | 0 | 0 | **100% 一致** |
-| 20 | `peasant_woman` | Peasant Woman | 女 (Female) | 1 | 1 | 0 | 0 | 0 | **100% 一致** |
+| 1 | `player` | Player | Male (Male) | 1 | 1 | 0 | 0 | 6 | **100% Match** |
+| 2 | `multiplayer_profile_troop_male` | multiplayer_profile_troop_male | Male (Male) | 1 | 0 | 0 | 0 | 6 | **100% Match** |
+| 3 | `multiplayer_profile_troop_female` | multiplayer_profile_troop_female | Female (Female) | 1 | 1 | 0 | 0 | 6 | **100% Match** |
+| 4 | `npc1` | Borcha | Male (Male) | 3 | 5 | 6 | 63 | 18 | **100% Match** |
+| 5 | `npc2` | Marnid | Male (Male) | 1 | 0 | 13 | 29 | 6 | **100% Match** |
+| 6 | `npc3` | Ymira | Female (Female) | 13 | 2 | 0 | 0 | 0 | **100% Match** |
+| 7 | `npc4` | Rolf | Male (Male) | 0 | 16 | 7 | 63 | 21 | **100% Match** |
+| 8 | `npc5` | Baheshtur | Male (Male) | 11 | 6 | 9 | 9 | 34 | **100% Match** |
+| 9 | `npc6` | Firentis | Male (Male) | 3 | 8 | 18 | 33 | 8 | **100% Match** |
+| 10 | `npc9` | Alayen | Male (Male) | 15 | 0 | 17 | 57 | 7 | **100% Match** |
+| 11 | `swadian_knight` | Swadian Knight | Male (Male) | 1 | 0 | 0 | 0 | 32 | **100% Match** |
+| 12 | `vaegir_marksman` | Vaegir Marksman | Male (Male) | 1 | 0 | 0 | 0 | 16 | **100% Match** |
+| 13 | `khergit_veteran_horse_archer` | Khergit Veteran Horse Archer | Male (Male) | 9 | 4 | 3 | 9 | 31 | **100% Match** |
+| 14 | `nord_champion` | Nord Huscarl | Male (Male) | 1 | 0 | 0 | 0 | 32 | **100% Match** |
+| 15 | `rhodok_sergeant` | Rhodok Sergeant | Male (Male) | 3 | 0 | 2 | 9 | 33 | **100% Match** |
+| 16 | `sarranid_mamluke` | Sarranid Mamluke | Male (Male) | 1 | 0 | 0 | 0 | 32 | **100% Match** |
+| 17 | `kingdom_1_lord` | King Harlaus | Male (Male) | 5 | 4 | 1 | 5 | 61 | **100% Match** |
+| 18 | `kingdom_1_lady_1` | Lady Anna | Female (Female) | 1 | 1 | 2 | 25 | 21 | **100% Match** |
+| 19 | `refugee` | Refugee | Female (Female) | 1 | 1 | 0 | 0 | 0 | **100% Match** |
+| 20 | `peasant_woman` | Peasant Woman | Female (Female) | 1 | 1 | 0 | 0 | 0 | **100% Match** |
 
-> **验证结论**：20 个样本兵种双算法比对结果 **20/20 (100% PASS)**，证明当前位移与字段布局解析算法完全精准，与战团引擎硬件格式无缝契合。
+> **验证结论**: 20 样本Troop双算法比对结果 **20/20 (100% PASS)**, 证明当前移 & 字段布局解析算法完全精准,  & 战团引擎硬件格式None缝契合.
 
-### 1.2 数量口径剖析（2824 vs 3087 差异根因）
+### 1.2 Count Reconciliation (2824 vs 3087 Root Cause)
 
-针对此前报告中出现的数值差异，经全库深度遍历排查，两组数字的统计口径如下：
+针对此前报告 in 出现的数值差异, 经全库深度遍历排查, 两数字的统计口径如下: 
 
-| 统计口径 | 记录总数 | 构成拆解 | 说明与工程含义 |
+| 统计口径 | 记录总数 | 构成拆解 | Notes & 工程含义 |
 |---|---|---|---|---|
-| **口径一：全库物理记录数** | **3087** | 有效 2824 + 占位 263 | `module_troops.py` 中 1712 个兵种定义所包含的全部 face_keys 字段条目总和（每个兵种 1~2 个整数字段）。 |
-| └─ 未分配占位记录 (`fk == 0`) | **263** | 男性 263 / 女性 0 | 系统占位兵种、功能商人、不可见部队等代码未赋予面部数值的条目（值为 `0`）。 |
-| **口径二：实际有效面部代码** | **2824** | **男性 2320 + 女性 504** | 排除数值为 0 的空值占位条目后，**真正承载游戏内 3D 渲染与外观哈希的面部代码总数**。 |
+| **口径一: 全库物理记录数** | **3087** | 有效 2824 + 占 263 | `module_troops.py`  in  1712 Troop定义所包含的全部 face_keys 字段 entries目总和 (每Troop 1~2 整数字段). |
+| └─ 未分配占记录 (`fk == 0`) | **263** | Male 263 / Female 0 | 系统占Troop, 功能商, 不可见部队等代码未赋予面部数值的 entries目 (值为 `0`). |
+| **口径二: 实际有效面部代码** | **2824** | **Male 2320 + Female 504** | 排除数值为 0 的空值占 entries目后, **真正承载游戏内 3D 渲染 & 外观哈希的面部代码总数**. |
 
-> **数学恒等式**：`2320 (男有效) + 504 (女有效) = 2824 (有效总数)`；`2824 (有效) + 263 (零值占位) = 3087 (全库记录)`。两者口径完全吻合，差异原因彻底查明。
+> **数学恒等式**: `2320 (Male有效) + 504 (Female有效) = 2824 (有效总数)`; `2824 (有效) + 263 (零值占) = 3087 (全库记录)`.两者口径完全吻合, 差异原因彻底查明.
 
-### 1.3 现有兵种基础属性索引区间与列表长度对比
+### 1.3 现有Troop基础属性index区间 & 列表长度对比
 
-| 性别 | 有效代码数 | 属性字段 | 索引取值区间 `[min, max]` | `module_skins` 列表长度 | 安全评估与越界状态 |
+| Gender | 有效代码数 | 属性字段 | index取值区间 `[min, max]` | `module_skins` 列表长度 | 安全评估 & 越界状态 |
 |---|---|---|---|---|---|
-| **男性 (Male)** | 2320 | **发型 (Hair)** | `[0, 20]` | 21 | 索引完全落入 `0 ~ 20`，**0 越界** |
-| | | **胡须 (Beard)** | `[0, 36]` | 23 | 存在超界条目（37 条超界，由引擎运行时模除） |
-| | | **脸部贴图 (Face)** | `[0, 32]` | 20 | 存在极少数特定模板超界（1 条超界） |
-| **女性 (Female)** | 504 | **发型 (Hair)** | `[0, 16]` | 16 | 仅 1 条等于边界值 16（超界 1 条） |
-| | | **睫毛 (Beard)** | `[0, 32]` | 2 | 存在历史遗留胡须值（97 条超界，引擎模 2） |
-| | | **脸部贴图 (Face)** | `[0, 6]` | 5 | 12 条超界（主要是索引为 5 或 6） |
+| **Male (Male)** | 2320 | **Hair (Hair)** | `[0, 20]` | 21 | index完全落入 `0 ~ 20`, **0 越界** |
+| | | **Beard (Beard)** | `[0, 36]` | 23 | 存 at out of bounds entries目 (37  entriesout of bounds, 由引擎运行时模除) |
+| | | **脸部贴图 (Face)** | `[0, 32]` | 20 | 存 at 极少数特定模板out of bounds (1  entriesout of bounds) |
+| **Female (Female)** | 504 | **Hair (Hair)** | `[0, 16]` | 16 | 仅 1  entries等于边界值 16 (out of bounds 1  entries) |
+| | | **睫毛 (Beard)** | `[0, 32]` | 2 | 存 at 历史遗留Beard值 (97  entriesout of bounds, 引擎模 2) |
+| | | **脸部贴图 (Face)** | `[0, 6]` | 5 | 12  entriesout of bounds (主要是index为 5 或 6) |
 
-### 1.4 全库越界兵种名单（越界记录共 148 条）
+### 1.4 全库越界Troop名单 (越界记录共 148  entries)
 
-> **引擎运行机制解释**：Warband 引擎底层 C++ 解析人脸代码时，若读取到的属性索引 `index >= list_len`，会自动执行模运算 `actual_index = index % list_len`，因此游戏内不会发生崩溃，而是回环选取对应网格/贴图。本名单完整记录全库所有越界条目：
+> **引擎运行机制解释**: Warband 引擎底层 C++ 解析脸代码时, 若读取到的属性index `index >= list_len`, 会自动执行模运算 `actual_index = index % list_len`, 因此游戏内不会发生崩溃, 而是回环选取对应网格/贴图.本名单完整记录全库所有越界 entries目: 
 
-| 序号 | 兵种 ID | 兵种名称 | 字段位置 | 性别 | 越界字段 | 当前索引 | 列表上限 | 运行时引擎回环解析位置 |
+| No. | Troop ID | Troop名称 | 字段置 | Gender | 越界字段 | 当前index | 列表上限 | 运行时引擎回环解析置 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `follower_woman` | Camp Follower | fk2 | female | `beard` | **2** | 2 | `2 % 2 = 0` |
 | 2 | `hunter_woman` | Huntress | fk2 | female | `beard` | **2** | 2 | `2 % 2 = 0` |
@@ -218,46 +218,46 @@
 
 ---
 
-## 二、A2：`skins[0]` (man) 与 `skins[4]` (undead) 详细比对
+## 二, A2: `skins[0]` (man)  &  `skins[4]` (undead) 详细比对
 
 ### 2.1 列表逐项比对矩阵
 
-逐一比对 `skins[0]` 与 `skins[4]` 的全部发型、胡须、贴图与网格配置：
+逐一比对 `skins[0]`  &  `skins[4]` 的全部Hair, Beard, 贴图 & 网格配置: 
 
-| 比对列表属性 | `skins[0]` (man) 元素数 | `skins[4]` (undead) 元素数 | 逐项内容一致性 | 详细条目比对说明 |
+| 比对列表属性 | `skins[0]` (man) 元素数 | `skins[4]` (undead) 元素数 | 逐项内容Match性 | 详细 entries目比对Notes |
 |---|---|---|---|---|
-| **发型网格列表** | 21 | 21 | **100% 相同** | 元素完全对齐，零差异 |
-| **胡须网格列表** | 23 | 23 | **100% 相同** | 元素完全对齐，零差异 |
-| **发色贴图列表** | 5 | 5 | **100% 相同** | 元素完全对齐，零差异 |
-| **胡须材质列表** | 5 | 5 | **100% 相同** | 元素完全对齐，零差异 |
-| **面容材质元组列表** | 20 | 20 | **100% 相同** | 元素完全对齐，零差异 |
-| **面部滑块声明 (`face_keys`)** | 28 | 28 | **100% 相同** | 两者均直接引用 `man_face_keys` |
-| **头部网格 (`head_mesh`)** | `male_head` | `male_head` | **100% 相同** | 均使用原生 `male_head` |
-| **身体网格 (`body_mesh`)** | `malebody_u` | `malebody` | **不同** | s0 为 `malebody_u`(着衣)，s4 为 `malebody`(裸体) |
+| **Hair网格列表** | 21 | 21 | **100% identical** | elements aligned, zero diff |
+| **Beard网格列表** | 23 | 23 | **100% identical** | elements aligned, zero diff |
+| **发色贴图列表** | 5 | 5 | **100% identical** | elements aligned, zero diff |
+| **Beard材质列表** | 5 | 5 | **100% identical** | elements aligned, zero diff |
+| **面容材质元列表** | 20 | 20 | **100% identical** | elements aligned, zero diff |
+| **面部滑块声明 (`face_keys`)** | 28 | 28 | **100% identical** | 两者均直接引用 `man_face_keys` |
+| **头部网格 (`head_mesh`)** | `male_head` | `male_head` | **100% identical** | 均使用原生 `male_head` |
+| **身体网格 (`body_mesh`)** | `malebody_u` | `malebody` | **不同** | s0 为 `malebody_u`(着衣), s4 为 `malebody`(裸体) |
 
-### 2.2 同源性论证与工程结论
+### 2.2 同源性论证 & 工程结论
 
-1. **源码注释确凿证据**：在 `module_skins.py` 第 361 行，`skins[4]` 声明上方带有明确的英文注释：
+1. **源码注释确凿证据**:  at  `module_skins.py` 第 361 行, `skins[4]` 声明上方带有明确的英文注释: 
    ```python
    ( # Dummy skin to make calfwoman an odd numbered skin
      "undead", 0,
    ```
-   这无可辩驳地证明：**`skins[4]` 并非真正意义上的不死族，而纯粹是一个占位垫片（Dummy Spacer）**，其唯一目的就是占用偶数下标，以确保后续的 `calfwoman` 处于奇数下标 5，从而满足成人系统 `troop_type % 2 == 1` 的女性判定规则。
-2. **数据同源性确凿**：其所有发型、胡须、发色、胡须材质、脸部材质列表及 `man_face_keys` 是从 `skins[0]` / `skins[2]` 完全复制而来的副本，同源性达 100%。
-3. **同步决策建议**：
-   * 按照同源垫片的设计初衷，`skins[4]` 在理论上应当与 `skins[0]` 保持完全一致；
-   * 然而在用户阶段 B 指令中已严格明确：**“B1. 男性：追加到 skins[0] 与 skins[2] 的列表末尾，顺序和内容两边完全相同”**，并未要求追加 `skins[4]`；
-   * 且游戏内除极端异常情况下绝无任何活体部队被分配为 `undead`。因此，本报告正式建议：**严格按用户 B1 指令仅向 `skins[0]` 与 `skins[2]` 原位追加，`skins[4]` 保持不动**（或根据用户特别指示决定是否同步）。
+   这None可辩驳地证明: **`skins[4]` 并非真正意义上的不死族, 而纯粹是一占垫片 (Dummy Spacer)**, 其唯一目的就是占用偶数index, 以确保后续的 `calfwoman` 处于奇数index 5, 从而满足成系统 `troop_type % 2 == 1` 的Female判定规则.
+2. **数据同源性确凿**: 其所有Hair, Beard, 发色, Beard材质, 脸部材质列表及 `man_face_keys` 是从 `skins[0]` / `skins[2]` 完全复制而来的副本, 同源性达 100%.
+3. **同步决策建议**: 
+   * 按照同源垫片的设计初衷, `skins[4]`  at 理论上应当 &  `skins[0]` 保持完全Match; 
+   * 然而 at 用户Phase B 指令 in 已严格明确: **“B1. Male: 追加到 skins[0]  &  skins[2] 的列表末尾, 顺序和内容两边完全identical”**, 并未要求追加 `skins[4]`; 
+   * 且游戏内除极端异常情况下绝None任何活体部队被分配为 `undead`.因此, 本报告正式建议: **严格按用户 B1 指令仅向 `skins[0]`  &  `skins[2]` 原追加, `skins[4]` 保持不动** (或根据用户特别指示决定是否同步).
 
 ---
 
-## 三、A3：`woman` 皮肤头网格与变形帧机制核查
+## 三, A3: `woman` 皮肤头网格 & 变形帧机制核查
 
 ### 3.1 实际引用网格确认
 
-* **头网格名称**：`corprus_female_head`（位于底座 `Resource/misc.brf`）。
-* **女性皮肤关联状态**：`skins[1]` (`woman`)、`skins[3]` (`woman_nude`) 以及 `skins[5]` (`calfwoman`) 均统一定义并引用此网格。
-* **变形帧定义**：在 `module_skins.py` 中，`woman_face_keys` 仅声明了 4 个形变关键帧：
+* **头网格名称**: `corprus_female_head` (于底座 `Resource/misc.brf`).
+* **Female皮肤关联状态**: `skins[1]` (`woman`), `skins[3]` (`woman_nude`) 以及 `skins[5]` (`calfwoman`) 均统一定义并引用此网格.
+* **变形帧定义**:  at  `module_skins.py`  in , `woman_face_keys` 仅声明了 4 形变关键帧: 
   ```python
   [(40, 0, -1.0, 0.0, "Caucasian 2"),
    (30, 0, 0.0, 1.0, "Caucasian 1"),
@@ -265,103 +265,103 @@
    (280, 0, 0.0, 1.0, "Post-Edit")]
   ```
 
-### 3.2 43 个滑块 vs 4 个变形帧的实际工作原理
+### 3.2 43 滑块 vs 4 变形帧的实际工作原理
 
-1. **引擎硬件格式与数据存储**：
-   * 战团引擎的面部代码（Face Code，256 位）是通用数据容器。其高位控制字 `w2` 与 `w1` 硬件上固定提供了 43 个 3 位形变槽位（`morph_keys[0~42]`）。
-   * 这一格式对所有种族统一，因此女性兵种的面部代码同样存有 43 个滑块的数据。
-2. **运行时按需绑定机制 (Dynamic Morph Binding)**：
-   * 战团在编译生成 `skins.txt` 时，严格根据 `module_skins.py` 中各种族的 `face_keys` 数量写入形变列表（男性 28 个，女性 4 个）。
-   * 当引擎加载角色 3D 模型时，**只遍历当前种族在 `skins.txt` 中实际登记的形变项**。对于女性，引擎只读取前 4 个滑块对应的插值权重，并驱动 `corprus_female_head` 网格内的 4 个顶点动画帧进行形变叠加。
-   * 面部代码中多余的 39 个形变槽位，由于底层没有对应的 `skinkey_*` 注册，**被引擎直接忽略丢弃，绝不会引发越界访问或几何破面**。
-3. **捏脸界面表现**：在游戏内捏脸界面中，女性角色仅会渲染出这 4 个有效形变滑块。
-4. **结论**：当前女性头模与面部代码机制完全自洽。S3 阶段**不替换女性头网格，保持 4 个 keys 完全不变**，不仅绝对安全，而且杜绝了一切潜在的颈部裂口与破相风险。
+1. **引擎硬件格式 & 数据存储**: 
+   * 战团引擎的面部代码 (Face Code, 256 )是通用数据容器.其高控制字 `w2`  &  `w1` 硬件上固定提供了 43  3 形变槽 (`morph_keys[0~42]`).
+   * 这一格式对所有种族统一, 因此FemaleTroop的面部代码同样存有 43 滑块的数据.
+2. **运行时按需绑定机制 (Dynamic Morph Binding)**: 
+   * 战团 at 编译生成 `skins.txt` 时, 严格根据 `module_skins.py`  in 各种族的 `face_keys` Count写入形变列表 (Male 28 , Female 4 ).
+   * 当引擎加载角色 3D 模型时, **只遍历当前种族 at  `skins.txt`  in 实际登记的形变项**.对于Female, 引擎只读取前 4 滑块对应的插值权重, 并驱动 `corprus_female_head` 网格内的 4 顶点动画帧进行形变叠加.
+   * 面部代码 in 多余的 39 形变槽, 由于底层没有对应的 `skinkey_*` 注册, **被引擎直接忽略丢弃, 绝不会引发越界访问或几何破面**.
+3. **捏脸界面表现**:  at 游戏内捏脸界面 in , Female角色仅会渲染出这 4 有效形变滑块.
+4. **结论**: 当前Female头模 & 面部代码机制完全自洽.S3 Phase**不替换Female头网格, 保持 4  keys 完全不变**, 不仅绝对安全, 而且杜绝了一切潜 at 的颈部裂口 & 破相风险.
 
 ---
 
-## 四、A4：待导入 Gekokujo 资源清单与重名冲突排查
+## 四, A4: 待导入 Gekokujo 资源清单 & 重名冲突排查
 
-### 4.1 待导入发型清单（男 15 款 / 女 12 款）
+### 4.1 待导入Hair清单 (Male 15  styles / Female 12  styles)
 
-资源源自 `gekokujo_hair.brf`（将重命名为 `gk_gekokujo_hair.brf` 导入），所有发型均采用 Warband 原生 GLSL 标准网格格式 `mesha`，材质均为原生 `hair_blonde`，着色器为标准 `hair_shader_aniso`，由引擎实时染色，无需附带任何额外贴图。
+资源源自 `gekokujo_hair.brf` (将重命名为 `gk_gekokujo_hair.brf` 导入), 所有Hair均采用 Warband 原生 GLSL 标准网格格式 `mesha`, 材质均为原生 `hair_blonde`, 着色器为标准 `hair_shader_aniso`, 由引擎实时染色, None需附带任何额外贴图.
 
-#### 男性发型（15 款日式武士发髻/散发/月代）
-| 序号 | 网格名称 (Mesh) | 绑定材质 (Material) | 对应着色器 (Shader) | 外挂贴图依赖 |
+#### MaleHair (15  styles日式武士发髻/散发/月代)
+| No. | 网格名称 (Mesh) | 绑定材质 (Material) | 对应着色器 (Shader) | 外挂贴图依赖 |
 |---|---|---|---|---|
-| 1 | `gekokujo_man_hair_1` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 2 | `gekokujo_man_hair_2` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 3 | `gekokujo_man_hair_3` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 4 | `gekokujo_man_hair_4` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 5 | `gekokujo_man_hair_5` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 6 | `gekokujo_man_hair_6` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 7 | `gekokujo_man_hair_7` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 8 | `gekokujo_man_hair_8` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 9 | `gekokujo_man_hair_9` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 10 | `gekokujo_man_hair_10` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 11 | `gekokujo_man_hair_11` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 12 | `gekokujo_man_hair_12` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 13 | `gekokujo_man_hair_13` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 14 | `gekokujo_man_hair_14` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 15 | `gekokujo_man_hair_15` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
+| 1 | `gekokujo_man_hair_1` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 2 | `gekokujo_man_hair_2` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 3 | `gekokujo_man_hair_3` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 4 | `gekokujo_man_hair_4` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 5 | `gekokujo_man_hair_5` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 6 | `gekokujo_man_hair_6` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 7 | `gekokujo_man_hair_7` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 8 | `gekokujo_man_hair_8` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 9 | `gekokujo_man_hair_9` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 10 | `gekokujo_man_hair_10` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 11 | `gekokujo_man_hair_11` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 12 | `gekokujo_man_hair_12` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 13 | `gekokujo_man_hair_13` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 14 | `gekokujo_man_hair_14` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 15 | `gekokujo_man_hair_15` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
 
-#### 女性发型（12 款和式长发/盘发）
-| 序号 | 网格名称 (Mesh) | 绑定材质 (Material) | 对应着色器 (Shader) | 外挂贴图依赖 |
+#### FemaleHair (12  styles和式长发/盘发)
+| No. | 网格名称 (Mesh) | 绑定材质 (Material) | 对应着色器 (Shader) | 外挂贴图依赖 |
 |---|---|---|---|---|
-| 1 | `gekokujo_woman_hair_1` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 2 | `gekokujo_woman_hair_2` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 3 | `gekokujo_woman_hair_3` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 4 | `gekokujo_woman_hair_4` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 5 | `gekokujo_woman_hair_5` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 6 | `gekokujo_woman_hair_6` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 7 | `gekokujo_woman_hair_7` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 8 | `gekokujo_woman_hair_8` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 9 | `gekokujo_woman_hair_9` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 10 | `gekokujo_woman_hair_ren` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 11 | `gekokujo_woman_hair_corean` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
-| 12 | `gekokujo_woman_hair_coolsims` | `hair_blonde` | `hair_shader_aniso` | 无 (使用原生发色) |
+| 1 | `gekokujo_woman_hair_1` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 2 | `gekokujo_woman_hair_2` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 3 | `gekokujo_woman_hair_3` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 4 | `gekokujo_woman_hair_4` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 5 | `gekokujo_woman_hair_5` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 6 | `gekokujo_woman_hair_6` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 7 | `gekokujo_woman_hair_7` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 8 | `gekokujo_woman_hair_8` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 9 | `gekokujo_woman_hair_9` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 10 | `gekokujo_woman_hair_ren` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 11 | `gekokujo_woman_hair_corean` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
+| 12 | `gekokujo_woman_hair_coolsims` | `hair_blonde` | `hair_shader_aniso` | None (uses native hair color) |
 
-### 4.2 待导入东亚脸部材质与贴图清单 (4+4 架构)
+### 4.2 待导入东亚脸部材质 & 贴图清单 (4+4 架构)
 
-资源源自 `gekokujo_faces.brf`（重命名为 `gk_gekokujo_faces.brf` 导入）与 Gekokujo 面容库，材质着色器均为原生 `faceshader_high_specular` 及 `.LOD` 专用的 `faceshader_simple`，材质 flags 均为标准 `0x720` 与 `0x40700`，绝无非法透明通道或 Windows 专有标志：
+资源源自 `gekokujo_faces.brf` (重命名为 `gk_gekokujo_faces.brf` 导入) &  Gekokujo 面容库, 材质着色器均为原生 `faceshader_high_specular` 及 `.LOD` 专用的 `faceshader_simple`, 材质 flags 均为标准 `0x720`  &  `0x40700`, 绝None非法透明通道或 Windows 专有标志: 
 
-#### 女性东亚面容（4 款）
-| 序号 | 材质名 (Material) | 漫反射贴图 (diffA) | 法线贴图 (bump) | 高光贴图 (spec) | 着色器 (Shader) | 材质标志位 |
+#### Female东亚面容 (4  styles)
+| No. | 材质名 (Material) | 漫反射贴图 (diffA) | 法线贴图 (bump) | 高光贴图 (spec) | 着色器 (Shader) | 材质标志 |
 |---|---|---|---|---|---|---|
 | 1 | `gekokujo_womanface_asian_1` | `gekokujo_womanface_asian_1.dds` | `gekokujo_womanface_asian_normal.dds` | `woman_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 2 | `gekokujo_womanface_asian_2` | `gekokujo_womanface_asian_2.dds` | `gekokujo_womanface_asian_normal.dds` | `woman_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 3 | `gekokujo_womanface_asian_3` | `gekokujo_womanface_asian_3.dds` | `gekokujo_womanface_asian_normal.dds` | `woman_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 4 | `gekokujo_womanface_asian_4` | `gekokujo_womanface_asian_4.dds` | `gekokujo_womanface_asian_normal.dds` | `woman_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 
-#### 男性东亚面容（4 款）
-| 序号 | 材质名 (Material) | 漫反射贴图 (diffA) | 法线贴图 (bump) | 高光贴图 (spec) | 着色器 (Shader) | 材质标志位 |
+#### Male东亚面容 (4  styles)
+| No. | 材质名 (Material) | 漫反射贴图 (diffA) | 法线贴图 (bump) | 高光贴图 (spec) | 着色器 (Shader) | 材质标志 |
 |---|---|---|---|---|---|---|
 | 1 | `gekokujo_manface_asian1` | `gekokujo_manface_asian1.dds` | `manasian_normalmap.dds` | `man_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 2 | `gekokujo_manface_asian2` | `gekokujo_manface_asian2.dds` | `manasian_normalmap.dds` | `man_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 3 | `gekokujo_manface_asian3` | `gekokujo_manface_asian3.dds` | `manasian_normalmap.dds` | `man_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 | 4 | `manface_asian1` (底座预置) | `manface_asian1.dds` | `man_normalmap.dds` | `man_old_normalmap.dds` | `faceshader_high_specular` | `0x720` |
 
-> **技术勘误与发现**：
-> 1. 下克上原版 `gekokujo_faces.brf` 中男性材质实际上为 3 款（`gekokujo_manface_asian1~3`）；
-> 2. 经对底座深度扫描，底座自身的 `Resource/early_load.brf` 中**已经预置了** `manface_asian1`、`manface_asian2`、`manface_asian3` 3 套完整材质定义，且 `Textures/` 下已存在对应 DDS 文件！
-> 3. 因此，4+4 方案中男性可完美组合为：下克上 3 款专有脸模（`gekokujo_manface_asian1~3`）+ 底座已有的 `manface_asian1`（或全部纳入），既满足 4 款东亚脸配额，又实现零外部依赖。
+> **技术勘误 & 发现**: 
+> 1. 下克上原版 `gekokujo_faces.brf`  in Male材质实际上为 3  styles (`gekokujo_manface_asian1~3`); 
+> 2. 经对底座深度扫描, 底座自身的 `Resource/early_load.brf`  in **已经预置了** `manface_asian1`, `manface_asian2`, `manface_asian3` 3 套完整材质定义, 且 `Textures/` 下已存 at 对应 DDS 文件！
+> 3. 因此, 4+4 方案 in Male可完美合为: 下克上 3  styles专有脸模 (`gekokujo_manface_asian1~3`)+ 底座已有的 `manface_asian1` (或全部纳入), 既满足 4  styles东亚脸配额, 又实现零外部依赖.
 
 ### 4.3 重名冲突排查结果
 
-| 检查维度 | 扫描范围 | 冲突命中项 | 处理与规避策略 |
+| 检查维度 | 扫描范围 | 冲突命 in 项 | 处理 & 规避策略 |
 |---|---|---|---|
-| **网格重名 (Meshes)** | 全部 27 款发型 vs 229 个活跃 BRF | **0 冲突 (无重名)** | 所有发型均自带 `gekokujo_` 前缀，安全无虞 |
-| **材质重名 (Materials)** | 4+4 脸部材质 vs 978 个活跃材质 | **0 破坏性冲突** | `gekokujo_` 前缀材质均不存在；`manface_asian1` 原生于 `early_load.brf`，天然复用 |
-| **贴图重名 (Textures)** | 8 款 diffuse + 2 款 normal vs `Textures/` | 仅 `manasian_normalmap` 已存在 | 现有文件尺寸内容 100% 同源，覆盖或保留均零风险 |
+| **网格重名 (Meshes)** | 全部 27  stylesHair vs 229 活跃 BRF | **0 冲突 (None重名)** | 所有Hair均自带 `gekokujo_` 前缀, 安全None虞 |
+| **材质重名 (Materials)** | 4+4 脸部材质 vs 978 活跃材质 | **0 破坏性冲突** | `gekokujo_` 前缀材质均不存 at ; `manface_asian1` 原生于 `early_load.brf`, 天然复用 |
+| **贴图重名 (Textures)** | 8  styles diffuse + 2  styles normal vs `Textures/` | 仅 `manasian_normalmap` 已存 at  | 现有文件尺寸内容 100% 同源, 覆盖或保留均零风险 |
 
 ---
 
-## 五、A5：基线快照与 Git 标签确认
+## 五, A5: 基线快照 &  Git tag确认
 
-1. **Git 标签状态**：标签 `s2_done` 已于此前正确打入并校验（commit `f6fdfe1`）。
-2. **基线快照文件**：`tools/s3_baseline.json` 已成功生成，持久化固化了底座 6 个 skins 在 S3 操作前的全部数组内容（含 repr 字符串）。
-3. **基线关键数值摘要**：
+1. **Git tag状态**: 标签 `s2_done` 已于此前正确打入并校验 (commit `f6fdfe1`).
+2. **基线快照文件**: `tools/s3_baseline.json` 已成功生成, 持久化固化了底座 6  skins  at  S3 操作前的全部数内容 (含 repr 字符串).
+3. **基线关键数值摘要**: 
 
-| Skin 下标 | 种族名称 (Name) | 发型数 (hair) | 胡须数 (beard) | 发色数 (hair_tex) | 胡须材质数 (beard_tex) | 脸贴图数 (face_tex) |
+| Skin index | 种族名称 (Name) | Hair数 (hair) | Beard数 (beard) | 发色数 (hair_tex) | Beard材质数 (beard_tex) | 脸贴图数 (face_tex) |
 |---|---|---|---|---|---|---|
 | `0` | `man` | 21 | 23 | 5 | 5 | 20 |
 | `1` | `woman` | 16 | 2 | 5 | 1 | 5 |
@@ -372,60 +372,60 @@
 
 ---
 
-## 六、阶段 A 总结与停下等待确认
+## 六, Phase A 总结 & 停下等待确认
 
-至此，S3 阶段 A 全部只读核对工作已圆满完成：
-1. **面部代码位宽与布局** 经独立算法 20/20 验证，100% 无误；
-2. **2824 vs 3087 数量差异** 彻底查清，口径明确；
-3. **148 条越界名单** 完成定位，摸清引擎运行时模除机制；
-4. **`skins[0]` 与 `skins[4]` 关系** 查明为 Dummy 垫片同源结构，给出决策建议；
-5. **女性头模与变形机制** 确认 4 个 keys 自洽无冲突；
-6. **Gekokujo 资源清单与冲突检测** 全部 PASS，零致命碰撞；
-7. **基线快照** `tools/s3_baseline.json` 固化完毕。
+至此, S3 Phase A 全部只读核对工作已圆满完成: 
+1. **面部代码宽 & 布局** 经独立算法 20/20 验证, 100% None误; 
+2. **2824 vs 3087 Count差异** 彻底查清, 口径明确; 
+3. **148  entries越界名单** 完成定, 摸清引擎运行时模除机制; 
+4. **`skins[0]`  &  `skins[4]` 关系** 查明为 Dummy 垫片同源结构, 给出决策建议; 
+5. **Female头模 & 变形机制** 确认 4  keys 自洽None冲突; 
+6. **Gekokujo 资源清单 & 冲突检测** 全部 PASS, 零致命碰撞; 
+7. **基线快照** `tools/s3_baseline.json` 固化完毕.
 
 ---
 
-## 七、阶段 B 放行前小核对补充节 (Phase B Pre-flight Audit)
+## 七, Phase B 放行前小核对补充节 (Phase B Pre-flight Audit)
 
-> 依据阶段 A 审核通过意见及放行附加条件，在动手追加前完成以下深度核验与规划：
+> 依据Phase A 审核通过意见及放行附加 entries件,  at 动手追加前完成以下深度核验 & 规划: 
 
 ### 7.1 着色器精确核验 (`core_shaders.brf`)
-在战团原生核心着色器库 `/home/wxm/GOG Games/Mount Blade Warband/game/CommonRes/core_shaders.brf`（共 139 个着色器）中进行精确名称二进制检索：
-* `hair_shader_aniso`：**存在 (True)**，战团原生各向异性发丝着色器，支持发色调色板实时着色。
-* `faceshader_high_specular`：**存在 (True)**，战团原生高精度面容着色器，支持法线映射与高光。
-* `faceshader_simple`：**存在 (True)**，原生远景/LOD 面容着色器。
-* **结论**：所用着色器 100% 具备原生 GLSL 实现，无需替换等价着色器。
+ at 战团原生核心着色器库 `/home/wxm/GOG Games/Mount Blade Warband/game/CommonRes/core_shaders.brf` (共 139 着色器) in 进行精确名称二进制检索: 
+* `hair_shader_aniso`: **存 at  (True)**, 战团原生各向异性发丝着色器, 支持发色调色板实时着色.
+* `faceshader_high_specular`: **存 at  (True)**, 战团原生高精度面容着色器, 支持法线映射 & 高光.
+* `faceshader_simple`: **存 at  (True)**, 原生远景/LOD 面容着色器.
+* **结论**: 所用着色器 100% 具备原生 GLSL 实现, None需替换等价着色器.
 
-### 7.2 `skins[0]` 现有 20 款男脸贴图名称与下标定位
-底座 `skins[0]` 当前 20 款男性脸部贴图完整清单如下：
+### 7.2 `skins[0]` 现有 20  stylesMale脸贴图名称 & index定
+底座 `skins[0]` 当前 20  stylesMale脸部贴图完整清单如下: 
 
-| 下标 | 贴图/材质名 | 基础肤色 | 绑定材质 | 发色调色板数 | 说明与查重结论 |
+| index | 贴图/材质名 | 基础肤色 | 绑定材质 | 发色调色板数 | Notes & 查重结论 |
 |---|---|---|---|---|---|
-| 0 | `manface_young_2` | `0xffcbe0e0` | `['hair_blonde']` | 3 | 底座原生 |
-| 1 | `manface_midage` | `0xffdfefe1` | `['hair_blonde']` | 5 | 底座原生 |
-| 2 | `manface_young` | `0xffd0e0e0` | `['hair_blonde']` | 4 | 底座原生 |
-| 3 | `manface_young_3` | `0xffdceded` | `['hair_blonde']` | 3 | 底座原生 |
-| 4 | `manface_7` | `0xffc0c8c8` | `['hair_blonde']` | 2 | 底座原生 |
-| 5 | `manface_midage_2` | `0xfde4c8d8` | `['hair_blonde']` | 3 | 底座原生 |
-| 6 | `manface_rugged` | `0xffb0aab5` | `['hair_blonde']` | 2 | 底座原生 |
-| 7 | `manface_african` | `0xff807c8a` | `['hair_blonde']` | 2 | 底座原生 |
-| **8** | `manface_asian1` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已在其中 (下标 8)！** |
-| **9** | `manface_asian2` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已在其中 (下标 9)！** |
-| **10** | `manface_asian3` | `0xffbbb6ae` | `['hair_blonde']` | 2 | **已在其中 (下标 10)！** |
-| 11 | `manface_mideast1` | `0xffaeb0a6` | `['hair_blonde']` | 2 | 底座原生 |
-| 12 | `manface_mideast2` | `0xffd0c8c1` | `['hair_blonde']` | 2 | 底座原生 |
-| 13 | `manface_mideast3` | `0xffe0e8e8` | `['hair_blonde']` | 2 | 底座原生 |
-| 14 | `manface_black1` | `0xff87655c` | `['hair_blonde']` | 2 | 底座原生 |
-| 15 | `manface_black2` | `0xff5a342d` | `['hair_blonde']` | 2 | 底座原生 |
-| 16 | `manface_black3` | `0xff634d3e` | `['hair_blonde']` | 2 | 底座原生 |
-| 17 | `manface_white1` | `0xffe0e8e8` | `['hair_blonde']` | 5 | 底座原生 |
-| 18 | `manface_white2` | `0xffe0e8e8` | `['hair_blonde']` | 6 | 底座原生 |
-| 19 | `manface_white3` | `0xffe0e8e8` | `['hair_blonde']` | 4 | 底座原生 |
+| 0 | `manface_young_2` | `0xffcbe0e0` | `['hair_blonde']` | 3 | base native |
+| 1 | `manface_midage` | `0xffdfefe1` | `['hair_blonde']` | 5 | base native |
+| 2 | `manface_young` | `0xffd0e0e0` | `['hair_blonde']` | 4 | base native |
+| 3 | `manface_young_3` | `0xffdceded` | `['hair_blonde']` | 3 | base native |
+| 4 | `manface_7` | `0xffc0c8c8` | `['hair_blonde']` | 2 | base native |
+| 5 | `manface_midage_2` | `0xfde4c8d8` | `['hair_blonde']` | 3 | base native |
+| 6 | `manface_rugged` | `0xffb0aab5` | `['hair_blonde']` | 2 | base native |
+| 7 | `manface_african` | `0xff807c8a` | `['hair_blonde']` | 2 | base native |
+| **8** | `manface_asian1` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已 at 其 in  (index 8)！** |
+| **9** | `manface_asian2` | `0xffe3e8e1` | `['hair_blonde']` | 2 | **已 at 其 in  (index 9)！** |
+| **10** | `manface_asian3` | `0xffbbb6ae` | `['hair_blonde']` | 2 | **已 at 其 in  (index 10)！** |
+| 11 | `manface_mideast1` | `0xffaeb0a6` | `['hair_blonde']` | 2 | base native |
+| 12 | `manface_mideast2` | `0xffd0c8c1` | `['hair_blonde']` | 2 | base native |
+| 13 | `manface_mideast3` | `0xffe0e8e8` | `['hair_blonde']` | 2 | base native |
+| 14 | `manface_black1` | `0xff87655c` | `['hair_blonde']` | 2 | base native |
+| 15 | `manface_black2` | `0xff5a342d` | `['hair_blonde']` | 2 | base native |
+| 16 | `manface_black3` | `0xff634d3e` | `['hair_blonde']` | 2 | base native |
+| 17 | `manface_white1` | `0xffe0e8e8` | `['hair_blonde']` | 5 | base native |
+| 18 | `manface_white2` | `0xffe0e8e8` | `['hair_blonde']` | 6 | base native |
+| 19 | `manface_white3` | `0xffe0e8e8` | `['hair_blonde']` | 4 | base native |
 
-> **关键查重结论**：`manface_asian1~3` 已物理存在于底座的下标 8、9、10！阶段 B 追加时**绝对不重复追加 `manface_asian1~3`**，而仅追加 Gekokujo 专有的 `gekokujo_manface_asian1~3`（3 款新脸模）。
+> **关键查重结论**: `manface_asian1~3` 已物理存 at 于底座的index 8, 9, 10！Phase B 追加时**绝对不重复追加 `manface_asian1~3`**, 而仅追加 Gekokujo 专有的 `gekokujo_manface_asian1~3` (3  styles新脸模).
 
-### 7.3 `face_textures` 条目完整字段结构与 Gekokujo 原定义复刻
-在 `module_skins.py` 中，`face_textures` 列表的每个条目为 4 元组：
+### 7.3 `face_textures`  entries目完整字段结构 &  Gekokujo 原定义复刻
+ at  `module_skins.py`  in , `face_textures` 列表的每 entries目为 4 元: 
 ```python
 (
     texture_name,       # [0] str: 材质/贴图名称
@@ -435,14 +435,14 @@
 )
 ```
 
-为杜绝套用旧条目导致发色、肤色失真，新追加条目 100% 复制 Gekokujo 原定义数值：
-* **男性追加条目（3 款）**：
+为杜绝套用旧 entries目导致发色, 肤色失真, 新追加 entries目 100% 复制 Gekokujo 原定义数值: 
+* **Male追加 entries目 (3  styles)**: 
   ```python
   ("gekokujo_manface_asian1", 0xffe0e8e8, ["hair_blonde"], [0xff171313, 0xff007080c]),
   ("gekokujo_manface_asian2", 0xfde4c8d8, ["hair_blonde"], [0xff171313, 0xff007080c]),
   ("gekokujo_manface_asian3", 0xffe3e8e1, ["hair_blonde"], [0xff171313, 0xff007080c]),
   ```
-* **女性追加条目（4 款）**：
+* **Female追加 entries目 (4  styles)**: 
   ```python
   ("gekokujo_womanface_asian_1", 0xffaf9f7e, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
   ("gekokujo_womanface_asian_2", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
@@ -450,19 +450,19 @@
   ("gekokujo_womanface_asian_4", 0xffe3e8ef, ["hair_blonde"], [0xff0c0d19, 0xff007080c]),
   ```
 
-### 7.4 女发导入范围核减（9 款）与暂缓名单
-* **正式导入**：`gekokujo_woman_hair_1` ~ `gekokujo_woman_hair_9`（共 9 款标准和式发型）。
-* **暂缓导入**：`gekokujo_woman_hair_ren`、`gekokujo_woman_hair_corean`、`gekokujo_woman_hair_coolsims`（在外来资产登记表标注“来源待确认”）。
+### 7.4 Female发导入范围核减 (9  styles) & 暂缓名单
+* **正式导入**: `gekokujo_woman_hair_1` ~ `gekokujo_woman_hair_9` (共 9  styles标准和式Hair).
+* **暂缓导入**: `gekokujo_woman_hair_ren`, `gekokujo_woman_hair_corean`, `gekokujo_woman_hair_coolsims` ( at 外来资产登记表标注“来源待确认”).
 
-### 7.5 阶段 C 预期变化集合（固定为 14 条记录）
-由于追加只发生在列表末尾，所有小于旧上限的索引其解析结果物理不变。预期在阶段 C 发生解析变化的记录有且仅有以下 14 条越界回环记录：
-1. **12 条女性脸贴图索引 5 或 6**：
-   * 旧长度 5：索引 5 模 5 得 0 (`womanface_young_gaolu`)，索引 6 模 5 得 1 (`womanface_b_gaolu`)；
-   * 新长度 9：索引 5 原位解析为 `gekokujo_womanface_asian_1`，索引 6 原位解析为 `gekokujo_womanface_asian_2`。
-2. **1 条女性发型索引 16** (`npc7` Deshavi)：
-   * 旧长度 16：16 模 16 得 0 (`woman_hair_p`)；
-   * 新长度 25：16 原位解析为 `gekokujo_woman_hair_1`。
-3. **1 条男性脸贴图索引 32** (`Galeas`)：
-   * 旧长度 20：32 模 20 得 12 (`manface_mideast2`)；
-   * 新长度 23：32 模 23 得 9 (`manface_asian2`)。
-* **阶段 C 校验铁律**：阶段 C 变化集必须严格等于此 14 条记录，若出现任何第 15 条变化，即判定为 bug 并立即停止。
+### 7.5 Phase C 预期Changed Set合 (固定为 14  entries记录)
+由于追加只发生 at 列表末尾, 所有小于旧上限的index其解析结果物理不变.预期 at Phase C 发生解析变化的记录有且仅有以下 14  entries越界回环记录: 
+1. **12  entriesFemale脸贴图index 5 或 6**: 
+   * 旧长度 5: index 5 模 5 得 0 (`womanface_young_gaolu`), index 6 模 5 得 1 (`womanface_b_gaolu`); 
+   * 新长度 9: index 5 原解析为 `gekokujo_womanface_asian_1`, index 6 原解析为 `gekokujo_womanface_asian_2`.
+2. **1  entriesFemaleHairindex 16** (`npc7` Deshavi): 
+   * 旧长度 16: 16 模 16 得 0 (`woman_hair_p`); 
+   * 新长度 25: 16 原解析为 `gekokujo_woman_hair_1`.
+3. **1  entriesMale脸贴图index 32** (`Galeas`): 
+   * 旧长度 20: 32 模 20 得 12 (`manface_mideast2`); 
+   * 新长度 23: 32 模 23 得 9 (`manface_asian2`).
+* **Phase C 校验铁律**: Phase C Changed Set必须严格等于此 14  entries记录, 若出现任何第 15  entries变化, 即判定为 bug 并立即停止.

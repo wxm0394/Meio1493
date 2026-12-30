@@ -1,23 +1,22 @@
-# S3 资产预检反向破坏性测试报告 (s3_negative_test.md)
+# S3 Asset Precheck Negative Destructive Test Report (`s3_negative_test.md`)
 
-> **测试时间**：2026-10-08  
-> **测试目标**：对 `verify_s3_assets.py` 进行 3 组破坏性篡改注入，验证静态预检的防篡改阻断机制。
+> **Date**: 2026-10-08
+> **Target**: Verify tamper-blocking of `verify_s3_assets.py` across 3 destructive injections.
 
 ---
 
-## 一、破坏测试执行矩阵
+## 1. Destructive Test Execution Matrix
 
-| 序号 | 测试场景 | 篡改注入动作 | 预期行为 | 实际拦截结果 | 典型拦截告警输出 |
+| # | Scenario | Injected Mutation | Expected | Actual | Sample Intercept Output |
 |---|---|---|---|---|---|
-| 1 | **中间插入 (Middle Insertion)** | 在 skins[0] 发型列表第 2 个位置插入非法项 'MALICIOUS_INSERT_HAIR' | 非零退出码，报错拦截 | **100% 拦截通过 (PASS)** | `[FAIL] 发现以下 3 项错误: /   * skin[0] man 发型名称列表前缀与基线不一致! /   * skin[0] man 发型新增量异常: 期望 +15, 实际 +16` |
-| 2 | **只改一个配对皮肤 (Pair Asymmetry)** | 只在 skins[1] 末尾额外追加 'womanface_tamper_extra'，破坏 1/3/5 一致性 | 非零退出码，报错拦截 | **100% 拦截通过 (PASS)** | `[FAIL] 发现以下 3 项错误: /   * skin[0] man 发型新增量异常: 期望 +15, 实际 +16` |
-| 3 | **基线缺失 (Missing Baseline)** | 临时重命名 s3_baseline.json | 非零退出码，报错拦截 | **100% 拦截通过 (PASS)** | `[FAIL] 发现以下 1 项错误: /   * 基线文件缺失: /home/wxm/GOG Games/Mount Blade Warband/game/Modules/Meio1493/Meio1493_source/tools/s3_baseline.json` |
+| 1 | **Middle Insertion** | Insert `'MALICIOUS_INSERT_HAIR'` at index 2 of `skins[0]` hair list | Non-zero exit, blocked | **100% Intercepted (PASS)** | `[FAIL] 3 errors: skin[0] man hair prefix mismatch vs baseline; delta expected +15, got +16` |
+| 2 | **Pair Asymmetry** | Append `'womanface_tamper_extra'` to `skins[1]` only, breaking 1/3/5 parity | Non-zero exit, blocked | **100% Intercepted (PASS)** | `[FAIL] 3 errors: skin[0] man hair delta expected +15, got +16` |
+| 3 | **Missing Baseline** | Temporarily rename `s3_baseline.json` | Non-zero exit, blocked | **100% Intercepted (PASS)** | `[FAIL] 1 error: baseline file missing: .../tools/s3_baseline.json` |
 
 ---
 
-## 二、测试结论
-
-1. **中间插入阻断率 100%**：前缀列表与基线名称逐项强比对，彻底封死在已有合法资产前中段插队破坏既有兵种外观的可能。
-2. **配对不对称阻断率 100%**：跨皮肤同步检查与新增量严格断言，彻底防止只修改单个皮肤导致成人脱衣/穿衣变形。
-3. **基线强依赖闭环 100%**：基线缺失时立即抛错终止，防止在缺少标准快照的情况下盲目执行构建。
-4. **现场状态**：全部测试执行完毕后，现场数据与文件已 100% 恢复为原始干净状态。
+## 2. Conclusions
+1. **Middle insertion blocked 100%**: strict prefix comparison prevents shifting existing troop appearances.
+2. **Pair asymmetry blocked 100%**: cross-skin parity & delta assertions prevent nude/clothed mismatches.
+3. **Missing baseline blocked 100%**: immediate exit prevents blind builds without a snapshot.
+4. **Workspace state**: 100% restored to clean state after all tests.

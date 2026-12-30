@@ -1,14 +1,14 @@
-# 东方1135 (East1135 v1.3) 授权协议原文逐字抄录与合规性审查报告
+# East1135 (v1.3) License Verbatim Transcription & Compliance Audit
 
-> **资产来源**：`Modules/East1135 v1.3/readme.txt`  
-> **审查对象**：`female_head_diaochan` (女头模)、`face_01.dds` ~ `face_09.dds` (9款东方女脸贴图)、`face_01o.dds` (老龄法线贴图)、`hair_black*.dds` (5款黑发法线贴图)  
-> **审查原则**：逐条对照协议条款，严禁主观推定“允许复用”；对存在范围争议与定义空白处严格标注“待确认”，明确具体署名要求与格式规范。
+> **Source**: `Modules/East1135 v1.3/readme.txt`
+> **Audited Assets**: `female_head_diaochan` (female head mesh), `face_01.dds`–`face_09.dds` (9 East Asian female face textures), `face_01o.dds` (aged normal map), `hair_black*.dds` (5 black hair normal maps)
+> **Audit Principle**: Check strictly clause-by-clause; never infer "reuse permitted". Mark ambiguous scopes/definitions as "TBD Confirm", and record exact attribution requirements.
 
 ---
 
-## 一、协议与制作组说明原文逐字抄录 (Verbatim Transcription)
+## 1. Verbatim Transcription of License & Team Notice
 
-以下内容为 `Modules/East1135 v1.3/readme.txt` 全文逐字抄录，未做任何删节与修改：
+Preserved verbatim per D13 from `Modules/East1135 v1.3/readme.txt`:
 
 ```text
 # 来自制作组的信
@@ -91,90 +91,46 @@ MOD不开源，需要资源许可或者有能力的有兴趣的朋友想制作�
 ########################################################
 ```
 
----
-
-## 二、逐条对照合规性分析
-
-### 1. 协议适用范围与“子MOD”定性条款
-
-- **协议原文**：
-  - “MOD不开源，需要资源许可或者有能力的有兴趣的朋友想制作子MOD，请联系制作组QQ 410962231。”
-  - “石锤部落子MOD授权协议 V1”
-  - “发布时注明是 XX MOD XX 版本的子MOD”
-  - “遵循上述协议的情况下，可以不用知会制作组。”
-- **Meio1493 现状分析**：
-  - Meio1493 是基于 Dickplomacy Reloaded / Onin no Ran（下克上/应仁之乱体系）构建的日本战国早期历史 MOD，主体并非以《东方1135》或《十二世纪风云际会》为底模。
-  - 本轮仅引入了 East1135 的头模及配套贴图资产，属于“跨 MOD 借用单项美术资源”，并非以 East1135 为底座派生的“子MOD (Sub-mod)”。
-- **合规性结论**：**待确认（不可脑补允许复用）**。
-  - 该协议全文标题与具体条款均限定为“子MOD授权协议”，协议未明文豁免跨 MOD 借用单项资产的情形。
-  - 依照前言“需要资源许可……请联系制作组QQ 410962231”，公开发布前必须由模组负责人向石锤制作组（QQ: 410962231 / llqs偃靖）报备并取得明确资源借用许可，不可推定《子MOD协议》自动授权跨 MOD 使用。
+*Summary English Translation*: The mod is free and closed-source; asset licenses or sub-mods require contacting QQ `410962231` (OSP assets require contacting original authors). Sub-Mod License V1 requires: (1) mark as unofficial, do not reuse official version numbers, differentiate mod name and `main` image; (2) state it is a sub-mod of XX MOD XX version; (3) no unauthorized content; (4) no sublicensing authorized assets to other mods; (5) no non-PC/mobile ports; (6) no commercial use. If all terms are followed, prior notification is optional.
 
 ---
 
-### 2. OSP 资源归属与溯源条款
+## 2. Clause-by-Clause Compliance Analysis
 
-- **协议原文**：
-  - “其中的OSP资源请联系原作者。”
-- **Meio1493 现状分析**：
-  - 经资产比对，`female_head_diaochan`（貂蝉头模）在战团 Mod 圈内最早可能源于《风云三国》或 FCO 东方脸模 OSP 资源，East1135 制作组将其整合入 `meshes_face_gen2.brf`。
-- **合规性结论**：**待确认**。
-  - 若该头模为石锤部落原创，适用上述资源许可申请流程；
-  - 若该头模本身属于公共开放 OSP（如风云三国 OSP），则其授权受原 OSP 作者许可约束，石锤制作组已明确声明“其中的OSP资源请联系原作者”，不代行授权。需进一步核查中文站原发布帖以确认其原作者归属。
+### 1. Applicability & "Sub-Mod" Scope
+- **Original Text Summary**: Closed-source; asset licenses/sub-mods contact QQ `410962231`; Sub-Mod License V1 applies to sub-mods of `12TH`, `1135`, or `Tianming`.
+- **Meio1493 Status**: Built on Dickplomacy Reloaded / Onin no Ran rather than East1135 or 12TH. It imports only the East1135 head mesh and textures ("cross-mod single-asset borrowing", not a derivative sub-mod).
+- **Verdict**: **Pending confirmation (do not assume reuse is automatically permitted)**. Before public release, contact Shichui Buluo (`QQ 410962231` / `llqs偃靖`) for explicit borrowing permission. (Note: see `docs/licenses/permission_record.md` for user's 2026-10-09 statement.)
 
----
+### 2. OSP Ownership & Provenance
+- **Original Text**: "Contact the original authors for OSP resources included."
+- **Meio1493 Status**: `female_head_diaochan` may originate from *Fengyun Sanguo* or FCO East Asian face OSP integrated by East1135 into `meshes_face_gen2.brf`.
+- **Verdict**: **Pending confirmation**. If original to Shichui Buluo, use their licensing path; if public OSP, verify original author's license on the Chinese Mount & Blade forum.
 
-### 3. 署名要求与格式规范
+### 3. Attribution & Format Requirements
+- **Mod Name & Version**: Named `Meio1493` with independent versioning — compliant.
+- **Splash Image (`main.dds`)**: Uses independent Japanese ukiyo-e / Sengoku key art — compliant.
+- **Required Credit Block** (for release thread & credits):
+  > **Credits & Asset Attribution**:
+  > Female head mesh and East Asian face texture assets originate from Shichui Buluo (*East1135* / *12TH*).
+  > Official site: https://shichuibuluo.com/
+  > Official WeChat: 石锤部落
+  > Special thanks: Shichui Buluo team and lead `llqs偃靖`. This mod is unofficial and unaffiliated with Shichui Buluo.
 
-- **协议原文**：
-  - “子MOD必须注明是非官方版，不能沿用官方版的版本号，井且需要在MOD名称与main图片上与原版加以区分”
-  - “发布时注明是 XX MOD XX 版本的子MOD”
-- **Meio1493 现状分析与应对格式**：
-  - **MOD 名称与版本号**：本模组定名为 `Meio1493`，版本号独立管理，与石锤各官方作品完全不重合，完全合规。
-  - **启动图 (main.dds)**：Meio1493 采用独立日式浮世绘/战国风格启动主图，不使用石锤 MOD 主图，完全合规。
-  - **署名格式要求**：若经联系确认可采用或按借用格式署名，发布贴与 credits 必须包含以下严格格式：
-    > **鸣谢与资产出处声明**：  
-    > 本模组女性面部头模及东方贴图资产来源于石锤部落制作组（《东方1135》/《十二世纪风云际会》）。  
-    > 官方发布主页：https://shichuibuluo.com/  
-    > 官方微信公众号：石锤部落  
-    > 特别鸣谢：石锤部落制作组及负责人 llqs偃靖。本模组为非官方作品，与石锤部落官方无隶属关系。
+### 4. Non-Commercial Use Clause
+- Meio1493 is completely free, non-commercial fan work with zero paywalls, DLC bundling, or resale. **Verdict: Fully compliant.**
 
----
+### 5. No Sublicensing Clause
+- Meio1493 claims no original copyright on `female_head_diaochan` or accompanying textures and grants no third-party rights. **Verdict: Fully compliant.**
 
-### 4. 禁止商业用途条款
-
-- **协议原文**：
-  - “禁止将官方MOD内的任何资源用作商业用途”
-  - “《骑马与砍杀：战团》的MOD都是免费的，请勿从骗子手里购买，谨防上当受骗。”
-- **Meio1493 现状分析**：
-  - Meio1493 为完全免费、开源/社群共享的非商业同人模组，绝无任何收费、付费赞助解锁、DLC 捆绑或商业倒卖行为。
-- **合规性结论**：**完全合规**。
+### 6. Platform Restriction Clause
+- Targets PC *Mount & Blade: Warband* (Linux / Windows) only; no mobile port planned. **Verdict: Fully compliant.**
 
 ---
 
-### 5. 禁止二次授权条款
-
-- **协议原文**：
-  - “授权给子MOD的资源不允许二次授权给其它MOD”
-- **Meio1493 现状分析**：
-  - Meio1493 严守资产界限，不在任何文档或协议中声称对 `female_head_diaochan` 或其配套贴图拥有原创版权，严禁向任何第三方授予使用许可。第三方若需使用必须直接联系石锤部落或原作者。
-- **合规性结论**：**完全合规**。
-
----
-
-### 6. 游戏端限制条款
-
-- **协议原文**：
-  - “子MOD不允许移植到非PC游戏端（如手机端）”
-- **Meio1493 现状分析**：
-  - Meio1493 仅面向 PC 端《骑马与砍杀：战团》（Linux / Windows 平台），无移植移动端计划。
-- **合规性结论**：**完全合规**。
-
----
-
-## 三、最终审计结论与执行建议
-
-1. **当前开发阶段 (S3)**：内部技术验证与调优使用，当前状态为**本地受控工程**。
-2. **正式公开发布前 (S7/S8)**：
-   - **红线行动**：必须通过 QQ (410962231) 或 Bilibili (bili_9712558177) 联系石锤部落负责人“llqs偃靖”，正式报备“Meio1493 拟借用 East1135 v1.3 的 `female_head_diaochan` 头模与 9 款贴图”，取得明确授权书面答复；
-   - **格式落地**：在发布贴顶端与模组 README 严格执行上述署名格式；
-   - **备用兜底**：若石锤制作组明确不开放跨 MOD 单项借用，则保留回退或切换其他开源 OSP 脸模之预案。
+## 3. Final Audit Conclusion & Action Plan
+1. **Current Dev Stage (S3)**: Internal technical verification/tuning in a **locally controlled workspace**.
+2. **Before Public Release (S7/S8)**:
+   - **Red-line action**: Obtain explicit written confirmation via QQ (`410962231`) or Bilibili (`bili_9712558177`) with `llqs偃靖` covering `female_head_diaochan` and the 9 face textures;
+   - **Attribution**: Place the required credit block at the top of the release post and README;
+   - **Fallback**: Keep a fallback plan to switch to alternative open-source OSP face meshes if cross-mod borrowing is declined.

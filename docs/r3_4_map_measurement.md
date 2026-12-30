@@ -1,93 +1,85 @@
-# R3-4 地图范围测量与评估报告
+# R3-4 Map Extent Measurement and Evaluation Report
 
-## 0. 用户需求
+## 0. User Requirement
+The user drew a rectangle on a full map of Japan (`docs/map_frame.png`, pixel bounds `Y[174..223], X[196..245]`), explicitly stating: **frame bounds = Onin no Ran (ONR) map coverage area**.
 
-用户在日本全图上画了一个框（`docs/map_frame.png` 中的黑色矩形，像素范围 Y[174..223], X[196..245]），
-并明确声明：**画框的范围 = 应仁之乱 (ONR) 地图的覆盖区域**。
-
-本报告基于 ONR `parties.txt` 中已知城市的游戏坐标与现实经纬度的对应关系，完成以下五项分析。
+Using game coordinates of known cities in ONR `parties.txt` paired with real-world latitude/longitude, this report covers five analyses.
 
 ---
 
-## 1. ONR 地图对应的现实范围
+## 1. Real-World Extent of the ONR Map
 
-### 1.1 坐标反推方法
-
-使用 ONR `parties.txt` 中 10 个锚点城市（South_Kyoto、Himeji、Sakai、Nara、Otsu、Wakayama、Tsuruga、Hyogo、Obama、Hikone），对 ONR 坐标 (X, Y) 与现实经纬度做最小二乘线性回归：
+### 1.1 Coordinate Regression Method
+Least-squares linear regression of ONR `(X, Y)` vs. real lat/lon using 10 anchor cities (`South_Kyoto`, `Himeji`, `Sakai`, `Nara`, `Otsu`, `Wakayama`, `Tsuruga`, `Hyogo`, `Obama`, `Hikone`):
 
 ```
 Lat = 0.000550·X + (−0.004924)·Y + 34.9775
 Lon = (−0.006193)·X + (−0.000940)·Y + 135.4718
 ```
 
-> 残差: 纬度误差 ≤ 0.043°，经度误差 ≤ 0.082°（最大误差在敦贺方向）。
+> Residuals: latitude error ≤ 0.043°, longitude error ≤ 0.082° (max error toward Tsuruga).
 
-### 1.2 ONR 地图四角的现实坐标
-
-| 角落 | ONR 坐标 | 现实坐标 | 对应位置 |
+### 1.2 Real-World Coordinates of Map Corners
+| Corner | ONR Coords | Real Coords | Location |
 |------|----------|----------|----------|
-| SW (西南) | (−192.9, 196.1) | 33.91°N, 136.48°E | 纪伊半岛东部・伊势湾 |
-| NW (西北) | (−192.9, −197.8) | 35.85°N, 136.85°E | 越前・敦贺以北 |
-| NE (东北) | (196.1, −197.8) | 36.06°N, 134.44°E | 但马・丹后以北 |
-| SE (东南) | (196.1, 196.1) | 34.12°N, 134.07°E | 播磨・淡路以西 |
-| **中心** | (0, 0) | **34.98°N, 135.47°E** | **大阪・京都之间** |
+| SW | (−192.9, 196.1) | 33.91°N, 136.48°E | Eastern Kii Peninsula / Ise Bay |
+| NW | (−192.9, −197.8) | 35.85°N, 136.85°E | Echizen / north of Tsuruga |
+| NE | (196.1, −197.8) | 36.06°N, 134.44°E | North of Tajima / Tango |
+| SE | (196.1, 196.1) | 34.12°N, 134.07°E | West of Harima / Awaji |
+| **Center** | (0, 0) | **34.98°N, 135.47°E** | **Between Osaka and Kyoto** |
 
-### 1.3 覆盖面积
-
-| 指标 | 数值 |
+### 1.3 Coverage Area
+| Metric | Value |
 |------|------|
-| 纬度跨度 | 33.91°N ~ 36.06°N（~2.15°，≈239 km） |
-| 经度跨度 | 134.07°E ~ 136.85°E（~2.78°，≈253 km） |
-| 粗略矩形面积 | ~60,000 km² |
-| 比例尺 | ~0.656 km/unit（平均值，局部偏差 ±50%） |
+| Latitude span | 33.91°N–36.06°N (~2.15°, ≈239 km) |
+| Longitude span | 134.07°E–136.85°E (~2.78°, ≈253 km) |
+| Approximate area | ~60,000 km² |
+| Scale | ~0.656 km/unit (avg, ±50% local deviation) |
 
-### 1.4 覆盖的令制国
-
-| 令制国 | 对应现代地区 | 覆盖状态 |
+### 1.4 Covered Historical Provinces
+| Province | Modern Area | Coverage |
 |--------|-------------|----------|
-| 山城 | 京都 | ✅ 核心 |
-| 大和 | 奈良 | ✅ 核心 |
-| 摄津 | 大阪北部 | ✅ 核心 |
-| 河内 | 大阪东南 | ✅ 核心 |
-| 和泉 | 大阪南部 | ✅ 核心 |
-| 近江 | 滋贺 | ✅ 核心 |
-| 丹波 | 京都府西 | ✅ 核心 |
-| 播磨 | �的路 | ✅ 核心 |
-| 若狭 | 小浜 | ✅ 核心 |
-| 丹后 | 宫津 | ✅ 核心 |
-| 但马 | 出石 | ✅ 核心 |
-| 伊贺 | 上野 | ✅ 核心 |
-| 纪伊 | 和歌山 | ⚠️ 北部 |
-| 越前 | 福井 | ⚠️ 边缘（敦贺在图内） |
-| 因幡 | �的取 | ⚠️ 边缘 |
-| 伯耆 | 米子 | ⚠️ 边缘 |
-| 伊势 | 三重北 | ⚠️ 边缘 |
+| Yamashiro | Kyoto | ✅ Core |
+| Yamato | Nara | ✅ Core |
+| Settsu | Northern Osaka | ✅ Core |
+| Kawachi | SE Osaka | ✅ Core |
+| Izumi | Southern Osaka | ✅ Core |
+| Omi | Shiga | ✅ Core |
+| Tanba | Western Kyoto Pref. | ✅ Core |
+| Harima | Himeji | ✅ Core |
+| Wakasa | Obama | ✅ Core |
+| Tango | Miyazu | ✅ Core |
+| Tajima | Izushi | ✅ Core |
+| Iga | Ueno | ✅ Core |
+| Kii | Wakayama | ⚠️ Northern part |
+| Echizen | Fukui | ⚠️ Edge (Tsuruga inside) |
+| Inaba | Tottori | ⚠️ Edge |
+| Hoki | Yonago | ⚠️ Edge |
+| Ise | Northern Mie | ⚠️ Edge |
 
 ---
 
-## 2. 九家势力与 ONR 框的关系
-
-| 势力 | 核心领国 | 与框的关系 | 说明 |
+## 2. Nine Factions vs. ONR Frame
+| Faction | Core Provinces | Relation to Frame | Notes |
 |------|----------|------------|------|
-| **细川家** | 摄津・丹波・山城 | ✅ **框内** | 核心完全在框内 |
-| **畠山家** | 河内・大和・纪伊 | ✅ **框内** | 核心完全在框内 |
-| **六角家** | 近江南部 | ✅ **框内** | 核心完全在框内 |
-| **山名家** | 但马・因幡・伯耆 | ⚠️ **框内/边缘** | 但马在框内；因幡/伯耆在边缘 |
-| **朝仓家** | 越前 | ⚠️ **边缘** | 敦贺在框内；一乘谷在边缘~框外 |
-| **大内家** | 周防・长门・北九州 | ❌ **框外** | 山口、下关等完全不在框内 |
-| **京极/神保** | 越中・飞驒 | ❌ **框外** | 放生津等完全不在框内 |
-| **一揆(宗教)** | 加贺・�的津/京都 | ⚠️ **框内(散布)** | 山科本愿寺在框内；加贺在框外 |
-| **足利幕府** | 京都 | ✅ **框内** | — |
+| **Hosokawa** | Settsu, Tanba, Yamashiro | ✅ **Inside** | Core fully inside |
+| **Hatakeyama** | Kawachi, Yamato, Kii | ✅ **Inside** | Core fully inside |
+| **Rokkaku** | Southern Omi | ✅ **Inside** | Core fully inside |
+| **Yamana** | Tajima, Inaba, Hoki | ⚠️ **Inside/Edge** | Tajima inside; Inaba/Hoki on edge |
+| **Asakura** | Echizen | ⚠️ **Edge** | Tsuruga inside; Ichijodani on edge/outside |
+| **Ouchi** | Suo, Nagato, N. Kyushu | ❌ **Outside** | Yamaguchi, Shimonoseki completely outside |
+| **Kyogoku/Jinbo** | Etchu, Hida | ❌ **Outside** | Hojutsu completely outside |
+| **Ikki (Religious)** | Kaga / Kyoto | ⚠️ **Inside (scattered)** | Yamashina Hongan-ji inside; Kaga outside |
+| **Ashikaga Shogunate** | Kyoto | ✅ **Inside** | — |
 
-> **关键问题**：若使用 ONR 范围地图，大内家和京极/神保 **完全没有核心领地在地图上**，必须向西/向北扩展，或放弃这两家作为可玩势力。
+> **Key Issue**: With the ONR-bounded map, Ouchi and Kyogoku/Jinbo have **no core territory on the map**, requiring westward/northward expansion or dropping them as playable factions.
 
 ---
 
-## 3. ONR 城镇间最小距离与京都周边间距
+## 3. Minimum Inter-Town Distances & Kyoto Spacing
 
-### 3.1 全局最近 10 对据点
-
-| 距离 (units) | ≈ km | 城市 A | 城市 B |
+### 3.1 Top 10 Closest Pairs Globally
+| Distance (units) | ≈ km | City A | City B |
 |------------|------|--------|--------|
 | 3.16 | 2.1 | South_Kyoto | East_Kyoto |
 | 3.61 | 2.4 | South_Kyoto | West_Kyoto |
@@ -100,9 +92,8 @@ Lon = (−0.006193)·X + (−0.000940)·Y + 135.4718
 | 17.11 | 11.2 | East_Kyoto | Uji |
 | 18.51 | 12.1 | Kakogawa | Akashi |
 
-### 3.2 京都到邻近据点
-
-| 距离 (units) | ≈ km | 从 | 到 |
+### 3.2 Kyoto to Neighboring Strongholds
+| Distance (units) | ≈ km | From | To |
 |------------|------|-----|-----|
 | 14.20 | 9.3 | South_Kyoto | Uji |
 | 19.28 | 12.6 | East_Kyoto | Otsu |
@@ -110,77 +101,68 @@ Lon = (−0.006193)·X + (−0.000940)·Y + 135.4718
 | 35.95 | 23.6 | North_Kyoto | Enryaku-ji |
 | 36.14 | 23.7 | South_Kyoto | Kameyama |
 
-### 3.3 参考意义
-
-- ONR 的京都四分区间距 3~6 units，对应现实 2~4 km，说明 ONR 地图在京都核心区做了很密集的据点布局。
-- 京都到第一个非京都据点（宇治）约 14 units ≈ 9 km，留出了"京都内部骑行几分钟"的距离感。
-- 非京都据点之间最小间距约 18 units ≈ 12 km（加古川-明石）。
-- **启示**：若 Meio1493 也在京都放 4 个据点（上京、下京 + 2 个寺社），间距 3~6 units 是可参考的设计基准。
+### 3.3 Design Takeaway
+- ONR's 4 Kyoto quarters sit 3–6 units apart (~2–4 km), densely packed.
+- Kyoto to first non-Kyoto site (Uji) is ~14 units (~9 km), preserving a "few minutes riding across Kyoto" feel.
+- Minimum spacing between non-Kyoto sites is ~18 units (~12 km, Kakogawa–Akashi).
+- **Takeaway**: If Meio1493 places 4 Kyoto nodes (Kamigyo, Shimogyo + 2 temples), 3–6 units spacing is a solid benchmark.
 
 ---
 
-## 4. 西扩到北九州的面积与顶点估算
+## 4. Westward Expansion to Northern Kyushu: Area & Vertex Estimate
 
-### 4.1 扩展距离
-
-| 指标 | 数值 |
+### 4.1 Expansion Distance
+| Metric | Value |
 |------|------|
-| ONR 当前经度跨度 | 134.07°E ~ 136.85°E（2.78°，≈253 km） |
-| 西扩到下关 (130.95°E) | 需增加 3.12°（≈284 km） |
-| 面积增加比例 | **+112%**（南北跨度不变时） |
+| Current ONR lon span | 134.07°E–136.85°E (2.78°, ≈253 km) |
+| Expand west to Shimonoseki (130.95°E) | Add 3.12° (≈284 km) |
+| Area increase | **+112%** (constant lat span) |
 
-### 4.2 顶点估算
-
-| 方案 | 顶点密度 | 总顶点估算 | 备注 |
+### 4.2 Vertex Estimates
+| Option | Vertex Density | Estimated Total Vertices | Notes |
 |------|----------|------------|------|
-| **全程 ONR 密度** | 0.33/sq unit | ~105,000 | ❌ 超过引擎建议上限 80,000 |
-| **ONR 核心 + 外延低密度** | 混合 | ~70,000~75,000 | ⚠️ 接近上限 |
-| **全程 Meio1493 密度** | 0.032/sq unit | ~25,000~30,000 | ✅ 安全但过于稀疏 |
-| **中间方案** | 近畿高/外延中 | ~50,000~60,000 | ✅ 推荐 |
+| **Full ONR density** | 0.33/sq unit | ~105,000 | ❌ Exceeds recommended engine cap of 80,000 |
+| **ONR core + lower outer density** | Hybrid | ~70,000–75,000 | ⚠️ Near cap |
+| **Full Meio1493 density** | 0.032/sq unit | ~25,000–30,000 | ✅ Safe but too sparse |
+| **Balanced option** | High Kinai / mid outer | ~50,000–60,000 | ✅ Recommended |
 
-### 4.3 假设与风险
-
-- **假设**：西扩仅沿经度方向延伸，纬度跨度不变。实际若要覆盖九州北部（福冈、门司），纬度可能需要南移，进一步增加面积。
-- **风险**：超过 80,000 顶点的地图在引擎中可能出现 AI 寻路性能下降。
-- **建议**：采用**渐变密度**——近畿核心区保持高精度，中国/北九州区域降低三角面密度，控制总量在 60,000 以内。
+### 4.3 Assumptions & Risks
+- Assumes pure westward expansion with unchanged latitude span; covering N. Kyushu (Fukuoka, Moji) may require extending south.
+- Maps above 80,000 vertices risk AI pathfinding slowdowns.
+- Recommendation: **graded density** — high detail in Kinai core, lower triangle density in Chugoku/N. Kyushu, keeping total under 60,000.
 
 ---
 
-## 5. 世界地图编辑方式
+## 5. World Map Editing Workflow
 
-### 5.1 map.txt 格式
-
+### 5.1 `map.txt` Format
 ```
-49947                          ← 顶点数 N
--192.914856 -196.143433 1.500  ← 第1个顶点 X Y Z
--189.686157 -197.757782 1.500  ← 第2个顶点
-...                            ← 共 N 行
-99002                          ← 面数 M
+49947                          ← vertex count N
+-192.914856 -196.143433 1.500  ← vertex 1 X Y Z
+-189.686157 -197.757782 1.500  ← vertex 2
+...                            ← N lines total
+99002                          ← face count M
 0 0  3  0  1  224              ← terrain_code flags num_verts v1 v2 v3
-0 0  3  0  224  223            ← 第2个面
-...                            ← 共 M 行
+0 0  3  0  224  223            ← face 2
+...                            ← M lines total
 ```
+`terrain_code`: 0=plain, 1=forest, 2=steppe/marsh, 3=sea, 4=river, 5=desert, 7=snow, 8=shore, 10=mountain, 11=deep forest, 12=estuary/marsh.
 
-terrain_code 含义：0=草地 1=森林 2=沼泽 3=海水 4=河流 5=沙漠 7=雪地 8=海岸 10=山脉 11=深森林 12=河口/沼泽
-
-### 5.2 编辑工具
-
-| 工具 | 用途 | 优势 |
+### 5.2 Editing Tools
+| Tool | Purpose | Advantage |
 |------|------|------|
-| **Thorgrim Map Editor (TME)** | 可视化顶点网格编辑 | 拖拽高程/地形类型；导入导出 map.txt |
-| **文本编辑 / Python 脚本** | 批量修改坐标/面属性 | 适合缩放、平移、合并地图 |
-| **ModuleSystem** | 不涉及 map.txt | map.txt 运行时直接读取，不走编译 |
+| **Thorgrim Map Editor (TME)** | Visual vertex mesh editor | Drag elevation/terrain; import/export `map.txt` |
+| **Text editor / Python scripts** | Batch transform coords/faces | Scaling, shifting, merging maps |
+| **ModuleSystem** | Does not touch `map.txt` | Loaded directly at runtime |
 
-### 5.3 修改工作流
+### 5.3 Workflow
+1. Generate/edit `map.txt` via TME or script
+2. Update X, Y coordinates of all strongholds in `parties.txt`
+3. Link strongholds to battle/visit scenes in `scenes.txt`
+4. Launch game to test (no ModuleSystem compile needed)
 
-1. 用 TME 或脚本生成/编辑 `map.txt`
-2. 在 `parties.txt` 中更新所有据点的 X, Y 坐标
-3. 在 `scenes.txt` 中关联据点与战斗/访问场景
-4. 启动游戏即可测试（无需 ModuleSystem 编译）
-
-### 5.4 注意事项
-
-- 引擎性能上限建议 **< 80,000 顶点**
-- 面数 ≈ 顶点数 × 2
-- 过大地图导致 AI 寻路变慢
-- terrain_code 直接影响移动速度和战斗地形模板
+### 5.4 Notes
+- Recommended engine limit: **< 80,000 vertices**
+- Faces ≈ vertices × 2
+- Oversized maps slow AI pathfinding
+- `terrain_code` directly governs travel speed and battle terrain templates

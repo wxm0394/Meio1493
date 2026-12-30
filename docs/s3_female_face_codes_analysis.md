@@ -1,14 +1,13 @@
-# S3 女性面部代码 (Face Codes) 形变位解码与分布统计报告
+# S3 Female Face Codes Morph-Key Decode & Distribution Report
 
-## 1. 概览
+## 1. Overview
+- **Female troops/heroes**: 357
+- **Valid non-zero face codes**: 600
+- **Face codes with extreme morph values**: 447
 
-- **女性兵种/英雄总数**：357
-- **有效非零面部代码总数**：600
-- **存在极端形变特征的面部代码数**：447
+## 2. 28 Morph-Key Value Distribution
 
-## 2. 28 个形变键位 (Morph Keys) 取值分布统计
-
-| 键位序号 | 形变键名称 | 0 (极小) | 1 | 2 | 3 (中性) | 4 | 5 | 6 | 7 (极大) | 均值 | 极端率 (0或7) |
+| Key # | Morph Key Name | 0 (Min) | 1 | 2 | 3 (Neutral) | 4 | 5 | 6 | 7 (Max) | Mean | Extreme Rate (0 or 7) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | `Chin_Forward` | 369 | 18 | 25 | 69 | 24 | 30 | 8 | 57 | 1.61 | 71.0% |
 | 1 | `Jaw_Width` | 369 | 30 | 26 | 58 | 24 | 25 | 6 | 62 | 1.58 | 71.8% |
@@ -39,60 +38,9 @@
 | 26 | `Mouth-Nose_Distance` | 373 | 42 | 28 | 58 | 23 | 21 | 54 | 1 | 1.33 | 62.3% |
 | 27 | `Post-Edit` | 319 | 0 | 4 | 30 | 0 | 0 | 0 | 247 | 3.04 | 94.3% |
 
-## 3. 旧脸码在 28 键体系下的含义漂移与破相原因
+## 3. Root Cause of Distortion under 28-Key Scheme
+Base female face codes originally used 21-key (FCO) or 4-key (Native) layouts. Unused high bits (mostly 0 or 7) map directly onto critical features under the 28-key layout (`Mouth-Nose_Distance`, `Chin_Size`, `Face_Ratio`, `Eye_Depth`), producing extreme distortion.
 
-1. **历史背景**：底座（Dickplomacy / Onin no Ran）女性面部代码原生采用 FCO 21 键或 Native 4 键结构。
-2. **含义位移**：
-   - 在旧体系下高位未使用的填充位（大量默认值 7 或 0），在 12th 的 28 键系统下被映射到了关键五官：
-     - 键位 26 (`Mouth-Nose_Distance` 人中长度)
-     - 键位 22 (`Chin_Size` 下巴大小)
-     - 键位 20 (`Face_Ratio` 面部比例)
-     - 键位 12 (`Eye_Depth` 眼睛深度)
-   - 这导致部分女性 NPC（如未重置初始脸的领主夫人、酒馆女侍）直接拉满人中或下巴，呈现畸形外星人面容。
-
-## 4. 优化方案设计（归一为中性 vs 限幅）——仅出方案，不修改代码
-
-### 方案 A：敏感键位限幅方案 (Clamping to Safe Range [2, 5])——推荐
-- **原理**：保留 NPC 原有脸部特征的大体走向（如圆脸、瘦脸），但将 28 个键位的取值严格约束在 `[2, 5]` 安全中性区间，切除 `0, 1`（过度收缩）与 `6, 7`（过度拉伸）的畸形极值。
-- **优点**：千人千面依然保留，个性化五官不丢失，彻底杜绝外星人下巴或大额头。
-- **实现逻辑**：针对 `troops.txt` / `module_troops.py` 中女性代码，若某键位值 `< 2` 调整为 `2`，若 `> 5` 调整为 `5`。
-
-### 方案 B：全量归一为中性方案 (Reset to Neutral Baseline 3)
-- **原理**：将所有女性兵种与 NPC 的全部 28 个形变键位直接置为默认中性值 `3` (`0b011`)。
-- **优点**：100% 绝对美观、零畸形风险，完全展现 `female_head_diaochan` 的原始对称黄金比例脸型。
-- **缺点**：所有女性 NPC 的骨架脸型变为同款标准脸，仅依靠 9 款贴图与发型区分。
-
-## 5. 典型异常样本清单（Top 30）
-
-| 兵种/人物 ID | 角色名称 | 代码序号 | 异常敏感特征 | 完整键位采样 |
-|---|---|---|---|---|
-| `cstm_custom_troop_1_tier_1_0_0` | A1 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_1` | A2 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_2` | A3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_3` | A4 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_4` | A5 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_5` | A6 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_6` | A7 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_1_tier_1_0_6` | A7 Troop | fk2 | Eye_Depth=7, Face_Ratio=7, Chin_Size=7 | `[7L, 7L, 7L, 6L, 6L, 6L, 7L, 7L, 7L, 5L]...` |
-| `cstm_custom_troop_2_tiers_1_0_0` | A1 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_0` | A1 Troop | fk2 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_1` | A2 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_1_1` | B2 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_2` | A3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_1_2` | B3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_3` | A4 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_1_3` | B4 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_4` | A5 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_1_4` | B5 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_5` | A6 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_0_5` | A6 Troop | fk2 | Eye_Depth=7, Face_Ratio=7, Chin_Size=7 | `[7L, 7L, 7L, 6L, 6L, 6L, 7L, 7L, 7L, 5L]...` |
-| `cstm_custom_troop_2_tiers_1_1_5` | B6 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_2_tiers_1_1_5` | B6 Troop | fk2 | Eye_Depth=7, Face_Ratio=7, Chin_Size=7 | `[7L, 7L, 7L, 6L, 6L, 6L, 7L, 7L, 7L, 5L]...` |
-| `cstm_custom_troop_3_tiers_1_0_0` | A1 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_0_0` | A1 Troop | fk2 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_0_1` | A2 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_1_1` | B2 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_1_1` | B2 Troop | fk2 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_0_2` | A3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_1_2` | B3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
-| `cstm_custom_troop_3_tiers_1_2_2` | C3 Troop | fk1 | Mouth-Nose=0, Eye_Depth=0, Face_Ratio=0, Chin_Size=0 | `[0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L]...` |
+## 4. Proposed Fixes (Plan Only)
+- **Option A (Recommended)**: clamp every key to safe neutral range `[2, 5]` (preserves individual variation while removing 0/1/6/7 extremes).
+- **Option B**: reset all 28 keys to neutral `3` (`0b011`) — zero distortion, uniform head silhouette.

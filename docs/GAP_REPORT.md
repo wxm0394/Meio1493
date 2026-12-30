@@ -1,79 +1,78 @@
-# 1493 明应政变 Mod 素材盘点与缺口报告 (GAP_REPORT)
+# 1493 Meio Coup Mod Asset Inventory and Gap Report (GAP_REPORT)
 
-## 1. 目标时代基准与背景
-- **时代定位**：日本室町幕府后期（1493 年明应之变前后）。
-- **时代特征**：
-  - **绝无铁炮**：葡萄牙人于 1543 年（种子岛事件）才将火绳枪传入日本，相差整整 50 年。
-  - **绝无层塔/望楼式高层天守**：织丰时代（1570 年代安土城）才出现大型天守。室町后期的城塞为依托山地地形的土垒、空堀、木栅、干橹的土木山城，或平地豪族居馆（屋敷）。
-  - **盔甲以小札类胴丸、腹卷、古流大铠、腹当为主**：晚期流行的铁板拼合“当世具足”（如桶侧胴、雪之下胴、南蛮胴）在此时期尚未出现或极罕见。
-  - **公家文化浓厚**：幕府位于京都室町，足利将军家与细川、日野、三条等公卿公家政争频繁，需要宫廷/贵族服饰。
+## 1. Target Era Baseline & Background
+- **Era Positioning**: Late Muromachi shogunate Japan (around the 1493 Meio Incident).
+- **Historical Characteristics**:
+  - **Strictly no firearms (teppo)**: The Portuguese did not introduce matchlocks to Japan until 1543 (Tanegashima), a full 50 years later.
+  - **Strictly no multi-tiered/watchtower-style high tenshu**: Large castle keeps only emerged in the Azuchi-Momoyama period (1570s Azuchi Castle). Late Muromachi fortifications were earthen-and-timber mountain castles (*yamajiro*) built around earthworks, dry moats, wooden palisades, and simple watchtowers, or flatland clan mansions (*yashiki*).
+  - **Armor dominated by kozane-based domaru, haramaki, classical o-yoroi, and hara-ate**: Late-period forged iron-plate *tosei-gusoku* (such as okegawa-do, yukinoshita-do, nanban-do) had not yet appeared or were extremely rare.
+  - **Strong court noble (kuge) culture**: The shogunate sat in Muromachi, Kyoto; political struggles among the Ashikaga shoguns and court nobles such as Hosokawa, Hino, and Sanjo were frequent, requiring court/aristocratic attire.
 
 ---
 
-## 2. 六类核心素材对照表
+## 2. Six Core Asset Categories Comparison Table
 
-| 素材大类 | 具体子类 | Gekokujo (下克上) 状态 | Tainted Paths 状态 | 1493 时代判断 | 理由与处理建议 |
+| Category | Subcategory | Gekokujo Status | Tainted Paths Status | 1493 Era Verdict | Rationale & Recommendation |
 |---|---|---|---|---|---|
-| **武器** | 太刀 (Tachi) / 野太刀 | 有 (21 款) | 缺 (欧式/杂项) | **完全适用** | 室町后期骑兵及精锐武士主要佩刀。全数保留，加前缀 `gk_` 导入。 |
-| | 薙刀 (Naginata) | 有 (11 款) | 缺 | **完全适用** | 僧兵、武家主要长柄武器。全数保留。 |
-| | 枪 / 长枪 (Yari) | 有 (25 款) | 缺 | **完全适用** | 素枪、袋枪、竹枪等完全符合步战集约化趋势。保留。 |
-| | 和弓 (Yumi) | 有 (15 款) | 缺 | **完全适用** | 重弓、竹弓，主力远射武器。保留。 |
-| | 打刀 (Katana) / 胁差 / 短刀 | 有 (11 款打刀 + 多款短刀) | 缺 | **完全适用** | 步战拔刀术普及，符合室町中期以后的打刀发展。保留。 |
-| | 铁炮 / 火绳枪 (Teppo) | 有 (5 款铁炮 + 2 种弹药) | 缺 (部分欧式火枪) | **年代严重不对** | 晚了 50 年。**坚决不导入**，排除出模块。 |
-| **盔甲与头盔** | 叠腹当 / 腹卷 (Tatami/Haramaki) | 有 (9 款) | 缺 | **完全适用** | 步卒、中下层武士典型护甲。保留。 |
-| | 小札甲 / 毛引威胴丸 (Kozane/Kebiki) | 有 (21 款 `gekokujo_kebiki_*`) | 缺 | **完全适用** | 室町时期典型高级武士护甲。高优先级导入。 |
-| | 桶侧胴 / 板札具足 (Okegawa) | 有 (30+ 款) | 缺 | **年代不对** | 16世纪中叶为抵御铁炮而生的量产板甲。建议：剔除带织田/德川/伊达家纹的版本，仅挑选 2-3 件素色版本改名为杂兵胴甲作为过度替代。 |
-| | 南蛮胴 (Nanban Armor) | 有 (6 款) | 缺 | **年代严重不对** | 西洋胸甲改造，1570 年代后出现。**坚决删除/不导入**。 |
-| | 乌帽子形兜 (Eboshi Kabuto) | 有 (多款) | 缺 | **完全适用** | 折纸形、立乌帽子形兜，典型室町风尚。保留。 |
-| | 筋兜 (Suji-Bachi) | 有 (多款) | 缺 | **完全适用** | 室町时代经典头盔。保留。 |
-| | 阵笠 (Jingasa) / 菅笠 (Sugegasa) | 有 (30+ 款) | 缺 | **部分适用** | 素色笠适用；战国晚期特定家纹阵笠年代不对，需去除后期家纹。 |
-| | 桃形兜 (Momonari Kabuto) | 有 (12 款) | 缺 | **年代严重不对** | 仿葡萄牙头盔演变，晚期产物。**坚决删除/不导入**。 |
-| **公家服饰** | 朝廷公卿装束 (束带/衣冠/直衣/狩衣) | **缺** | 缺 | **缺失严重** | 下克上仅有武士袴、羽织和民人和服，缺乏宫廷公家装束。S5前需寻找外部资源或暂用高等级僧袍/直垂替代。 |
-| | 宫廷女性服装 (十二单/袿姿) | **缺** | 缺 | **缺失严重** | 下克上仅有一般女性小袖和服 (`gekokujo_kimono_3_*`)。需要补缺。 |
-| **日常服装** | 武士日常服 (直垂/袴/羽织) | 有 (18 款) | 缺 | **完全适用** | 完全符合武士平素着装。保留。 |
-| | 町人/劳作者服 (小袖/野良着) | 有 (6 款) | 缺 | **完全适用** | 完全符合平民与商户。保留。 |
-| | 僧侣/山伏/巫女服 | 有 (4 款) | 缺 | **完全适用** | 一向宗、天台宗等势力必备。保留。 |
-| | 女性町人家常服 | 有 (6 款) | 缺 | **完全适用** | 町家女性可用。保留。 |
-| **场景** | 城镇场景 (Town) | 有 (262 个场景) | 缺 | **完全适用** | 均为木造町屋、商铺、长屋结构，无违和感。S8 选用。 |
-| | 居馆 / 武家屋敷 (Mansion) | 有 (多款 props & 场景) | 缺 | **完全适用** | 榻榻米、障子、屏风齐备，符合 1493 年领主居所。S8 选用。 |
-| | 山城 (Castle) | 有 (257 个山城场景) | 缺 | **完全适用** | 下克上的城堡均为土垒、橹台、木门构成的中世山城，无现代天守阁。完全契合。 |
-| | 寺院 (Temple) | 偏缺 (有 props，独立场景少) | 缺 | **部分缺失** | 延历寺/本愿寺建议利用居馆/山城道具自行拼搭。 |
-| | 浴场 / 钱汤 (Bathhouse) | 缺 | **有** (`scn_public_bath.sco`) | **完全适用** | Tainted Paths 自带完整浴场场景，道具轻量，S7 导入核心目标。 |
-| **旗帜/指物** | 背负指物 (Sashimono) | 有 (45 款) | 缺 | **部分适用** | 素色指物可用；织田/德川/伊达等后期家纹**年代/势力不对**，需剔除并替换为细川、畠山、大内、山名等 1493 势力家纹。 |
-| | 大地图旗帜 / 战场旗印 | 原生保留 | 缺 | **待替换** | 需要制作 1493 主要大名（细川九曜/引两、大内大内菱等）旗帜。 |
+| **Weapons** | Tachi / Nodachi | Yes (21) | Missing (European/misc) | **Fully suitable** | Primary sword for late Muromachi cavalry and elite samurai. Keep all, import with `gk_` prefix. |
+| | Naginata | Yes (11) | Missing | **Fully suitable** | Primary polearm for warrior monks and samurai. Keep all. |
+| | Yari (Spears) | Yes (25) | Missing | **Fully suitable** | Su-yari, fukuro-yari, bamboo spears match intensive infantry combat trend. Keep. |
+| | Yumi (Bows) | Yes (15) | Missing | **Fully suitable** | Heavy bows and bamboo bows, main ranged weapon. Keep. |
+| | Katana / Wakizashi / Tanto | Yes (11 katana + multiple tanto) | Missing | **Fully suitable** | Infantry draw-cut techniques spread widely, fitting mid-to-late Muromachi development. Keep. |
+| | Teppo / Matchlock | Yes (5 firearms + 2 ammo) | Missing (some European muskets) | **Severely anachronistic** | 50 years too late. **Strictly do not import**; exclude from module. |
+| **Armor & Helmets** | Tatami-gusoku / Haramaki | Yes (9) | Missing | **Fully suitable** | Typical armor for foot soldiers and lower-to-mid samurai. Keep. |
+| | Kozane / Kebiki-odoshi Domaru | Yes (21 `gekokujo_kebiki_*`) | Missing | **Fully suitable** | Typical high-ranking Muromachi samurai armor. High-priority import. |
+| | Okegawa-do / Plate-laced gusoku | Yes (30+) | Missing | **Anachronistic** | Mid-16th-century mass-produced plate armor developed against firearms. Recommendation: drop Oda/Tokugawa/Date clan-crest variants; keep only 2–3 plain variants renamed as ashigaru torso armor as temporary filler. |
+| | Nanban Armor | Yes (6) | Missing | **Severely anachronistic** | Adapted from Western cuirasses, appeared after the 1570s. **Strictly delete / do not import**. |
+| | Eboshi Kabuto | Yes (multiple) | Missing | **Fully suitable** | Folded and standing eboshi-shaped helmets, classic Muromachi style. Keep. |
+| | Suji-Bachi Kabuto | Yes (multiple) | Missing | **Fully suitable** | Classic Muromachi helmet. Keep. |
+| | Jingasa / Sugegasa | Yes (30+) | Missing | **Partially suitable** | Plain conical hats fit; late Sengoku clan-crest jingasa are anachronistic and must have crests removed. |
+| | Momonari Kabuto | Yes (12) | Missing | **Severely anachronistic** | Derived from Portuguese helmets; late-period item. **Strictly delete / do not import**. |
+| **Court Noble Attire** | Kuge court robes (sokutai / ikan / noshi / kariginu) | **Missing** | Missing | **Severely missing** | Gekokujo only has samurai hakama/haori and commoner kimono, lacking court robes. Before S5, source externally or temporarily use high-tier monk robes / hitatare. |
+| | Court female attire (junihitoe / uchiki) | **Missing** | Missing | **Severely missing** | Gekokujo only has standard female kosode kimono (`gekokujo_kimono_3_*`). Needs gap filling. |
+| **Everyday Clothing** | Samurai daily wear (hitatare / hakama / haori) | Yes (18) | Missing | **Fully suitable** | Fits everyday samurai dress. Keep. |
+| | Townsperson / laborer wear (kosode / noragi) | Yes (6) | Missing | **Fully suitable** | Fits commoners and merchants. Keep. |
+| | Monk / yamabushi / miko robes | Yes (4) | Missing | **Fully suitable** | Essential for Ikko-ikki, Tendai, etc. Keep. |
+| | Female townsperson casual wear | Yes (6) | Missing | **Fully suitable** | Usable for urban female NPCs. Keep. |
+| **Scenes** | Town scenes | Yes (262 scenes) | Missing | **Fully suitable** | Wooden machiya, shops, and nagaya structures, zero anachronism. Selected in S8. |
+| | Mansion / samurai residence | Yes (multiple props & scenes) | Missing | **Fully suitable** | Tatami, shoji, and folding screens present, fitting 1493 lord residences. Selected in S8. |
+| | Mountain castles (*yamajiro*) | Yes (257 castle scenes) | Missing | **Fully suitable** | Gekokujo castles are medieval earthwork/watchtower/wood-gate mountain forts with no modern tenshu. Excellent match. |
+| | Temples | Scarce (props exist, few standalone scenes) | Missing | **Partially missing** | Build Enryaku-ji / Hongan-ji by assembling mansion/castle props. |
+| | Public bathhouse / sento | Missing | **Yes** (`scn_public_bath.sco`) | **Fully suitable** | Tainted Paths includes a complete bathhouse scene with lightweight props; core S7 import target. |
+| **Banners / Sashimono** | Back-mounted sashimono | Yes (45) | Missing | **Partially suitable** | Plain sashimono usable; Oda/Tokugawa/Date late-period crests are **anachronistic/wrong-faction** and must be replaced with Hosokawa, Hatakeyama, Ouchi, Yamana, etc. |
+| | Overworld banners / battle standards | Keep native | Missing | **Pending replacement** | Create 1493 major daimyo banners (Hosokawa nine-stars/two-bars, Ouchi diamond, etc.). |
 
 ---
 
-## 3. Tainted Paths 资源与浴场场景深度分析
-- **读取方式**：Tainted Paths 无 Module System 源码，通过直接解析编译产物 `scenes.txt`、`scene_props.txt` 与二进制场景网格文件 `SceneObj/scn_public_bath.sco`。
-- **浴场场景 (`scn_public_bath.sco`) 详细依赖**：
-  - 文件大小：14,204 bytes。
-  - 场景内部仅包含 **19 种道具、共 37 个放置实例**，复杂度远低于预期。
-  - **原生 Native 道具（无需外引）**：
+## 3. Deep Analysis of Tainted Paths Assets & Bathhouse Scene
+- **Inspection Method**: Tainted Paths has no Module System source; analyzed directly from compiled `scenes.txt`, `scene_props.txt`, and binary scene mesh `SceneObj/scn_public_bath.sco`.
+- **Bathhouse scene (`scn_public_bath.sco`) dependencies**:
+  - File size: 14,204 bytes.
+  - Contains only **19 prop types, 37 total placed instances** — far simpler than expected.
+  - **Native props (no external import needed)**:
     - `spr_arena_barrier_b` (14)
     - `spr_barrier_4m` (2), `spr_barrier_8m` (1), `spr_ramp_12m` (1)
     - `spr_table_round_b` (1), `spr_cup` (2), `spr_bowl` (1), `spr_jug` (1), `spr_candle_b` (1)
-  - **Tainted Paths 独占自定义道具（需在 S7 移植或替换）**：
-    - `spr_carpet_with_pillows_a`, `spr_carpet_with_pillows_b`（地毯与坐垫）
-    - `spr_5_stand_cloth`（衣架布架）
-    - `spr_5_grate`（地性格栅/排水格栅）
-    - `spr_5_mill_flour_sack_desk_a`（浴场储物案台）
-    - `spr_0_3_h_2`（浴池水面/浴盆主体，关键模型）
-    - `spr_light_red`, `spr_city_fly_day`, `spr_city_fire_fly_night`（光影/飞虫氛围粒子）
-  - **读取不到或需注意部分**：
-    - 缺少场景专用的入口点脚本逻辑，S7 需在 `module_scenes.py` 中规范登记 entry points (0, 1, 2...)。
+  - **Tainted Paths exclusive custom props (must port or replace in S7)**:
+    - `spr_carpet_with_pillows_a`, `spr_carpet_with_pillows_b` (carpets and cushions)
+    - `spr_5_stand_cloth` (cloth drying/hanging rack)
+    - `spr_5_grate` (floor/drain grate)
+    - `spr_5_mill_flour_sack_desk_a` (bathhouse storage counter)
+    - `spr_0_3_h_2` (bath water surface / tub body, key model)
+    - `spr_light_red`, `spr_city_fly_day`, `spr_city_fire_fly_night` (lighting / ambient insect particles)
+  - **Unreadable / attention items**:
+    - Lacks scene-specific entry point script logic; S7 must properly register entry points (0, 1, 2...) in `module_scenes.py`.
 
 ---
 
-## 4. 成人内容与女性角色排查
-### 4.1 角色清单与年龄判定
-- **下克上女性角色**：
-  - 共 100+ 位贵族女性 (`kingdom_*_lady_*`)：均为成年贵妇。但名字多取材自战国末期（Lady Matsu, Lady Gracia, Lady Yodo），S5 需校订。
-  - 战国女武将：甲斐姬 (Kaihime)、千姬 (Sen)、鹤姬 (Tsuruhime)、井伊直虎 (Naotora)，均在 1493 年未出生，列入年代错误名单。
-  - 女性同伴：含东方 Project 彩蛋角色 (Youmu, Meiling 等)，数值为成年兵种，但不符合历史沉浸感。
-  - **未成年角色拦截**：`trp_kidnapped_girl`（被绑架少女），**坚决禁止**挂接任何成人交互。
-- **Tainted Paths 女性角色**：
-  - 包含 `trp_prostitute_1` 至 `trp_prostitute_48`（48 名成年妓女/侍女 NPC）。
-  - 各类女性城镇走卒、旅人、女战士。
-  - 严格确保所有挂载到浴场、旅笼互动中的 NPC 均为全年龄合规之成年女性设定。
-
+## 4. Adult Content & Female Character Audit
+### 4.1 Character List & Age Assessment
+- **Gekokujo female characters**:
+  - 100+ noblewomen (`kingdom_*_lady_*`): all adult ladies. Names mostly come from late Sengoku (Lady Matsu, Lady Gracia, Lady Yodo); must be revised in S5.
+  - Sengoku female warriors: Kaihime, Sen, Tsuruhime, Ii Naotora — none were born by 1493; listed as anachronistic.
+  - Female companions: includes Touhou Project easter-egg characters (Youmu, Meiling, etc.); statted as adults, but break historical immersion.
+  - **Minor character block**: `trp_kidnapped_girl` — **strictly prohibited** from attaching any adult interactions.
+- **Tainted Paths female characters**:
+  - Includes `trp_prostitute_1` through `trp_prostitute_48` (48 adult courtesan/attendant NPCs).
+  - Various female townsfolk, travelers, and female fighters.
+  - Strictly ensure every NPC attached to bathhouse/inn interactions is a compliant adult female character.
