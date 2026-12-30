@@ -1,22 +1,21 @@
-# DECISIONS（锁定，非用户明确批准不得更改）
-D1 目标：全套日本化（人名、地名、势力名、称号、文化名），界面不得再出现卡拉迪亚内容。
-D2 势力：kingdom_7=细川（紫，不变）；kingdom_1~6 套皮为越中公方、大内、山名、畠山尚顺、六角、朝仓；
-   kingdom_8、9 空闲预留。不新增第 8、9 王国，除非用户批准。[kingdom_8、9 部分已被 D2' 取代]
-D3 id 不改名，只改显示名、归属与数据。
-D4 成人系统所有功能在任何版本必须保留；红线文件清单见 HANDOFF；guard 每阶段必跑。
-D5 不新增外来资产，除非来源和许可已核实并经用户确认。
-D6 先用数据差异化势力（兵种、援军、守军、初始财富），不改机制；机制类需求另议。
-D7 史实条目一律标"可靠/待核对"；拿不准不阻断，继续并标注。
-D8 beta 定义：见 HANDOFF。
-D9 [作废] 原额度策略作废，取消按 tokens 仓促交付阿尔法；按正常节奏稳步推进，每阶段保证随时可进游戏稳定测试。
-D10 老存档不兼容，不修复。
-D11 零卡拉迪亚：全模组不得出现卡拉迪亚痕迹，包含中英文文本、csv 语言文件、UI/背景图片、音乐、大地图与场景。
-D12 报告真实性与验证分离：报告中的测试通过、平衡性优势/短板等结论必须由脚本真实计算生成，严禁编造或写死；静态校验通过与游戏内实机验证必须严格分开单列汇报。
-D2' 势力改九家，用户定稿表原文存 docs/nine_factions.md，一字不改；kingdom_8、9 获批。
-D13 授权文件只记录用户提供的事实与原文，agent 不得代写条款、作者、许可类型。借鉴外部开源代码（如 TLD）须把许可文本抄入 docs/licenses/，并在 credits 记录。
-D14 宁缺毋滥：无对应素材的装备槽留空，不用替代品凑；缺口主动汇报。
-D15 色系统一与唯一：同势力的头盔、铠甲、衣物同一色系，高阶与低阶一致；
-    头盔与甲胄禁止跨势力复用；不做旗指物，势力辨识靠色系一贯。
-D16 中文显示字符串每个汉字之间加空格（与原 csv 一致），由生成器统一处理，不手改。
-D17 地图选定前，不再改据点分配与城名考证（本轮据点相关只读）。
-D18 不引入 WSE2（用户决定）；机制类需求先做最小实验再立项，逐项经用户批准。
+# DECISIONS (Locked — Do Not Change Without Explicit User Approval)
+
+- **D1** Goal: Full Japanization (character names, place names, faction names, titles, culture names); no Calradia content may remain in the UI.
+- **D2** Factions: `kingdom_7` = Hosokawa (purple, unchanged); `kingdom_1`–`6` reskinned as Ecchu-Kubo, Ouchi, Yamana, Hatakeyama Hisanobu, Rokkaku, Asakura; `kingdom_8` and `9` reserved idle. Do not add an 8th/9th kingdom unless approved by the user. *[Partially superseded by D2'.]*
+- **D3** Do not rename IDs; only change display names, ownership, and data.
+- **D4** All adult-system features must be preserved in every version; red-line file list is in `HANDOFF.md`; run the guard script every stage.
+- **D5** Do not add external assets unless source and license are verified and confirmed by the user.
+- **D6** Differentiate factions with data first (troops, reinforcements, garrisons, starting wealth), not mechanics; mechanical changes require separate discussion.
+- **D7** Mark historical facts as "reliable / needs verification"; uncertainty does not block progress—continue and annotate.
+- **D8** Beta definition: see `HANDOFF.md`.
+- **D9** *[Voided]* The old token-quota policy is voided; stop rushing an alpha for token limits. Advance steadily and keep every stage launchable and stable for testing.
+- **D10** Old saves are incompatible; do not fix backwards compatibility.
+- **D11** Zero Calradia: no trace of Calradia may remain anywhere in the mod (EN/CN text, CSV language files, UI/background images, music, world map, scenes).
+- **D12** Report honesty & separation of verification: test passes, balance strengths/weaknesses, etc. must come from real script computation—never fabricated or hardcoded. Always report static checks separately from in-game live verification.
+- **D2'** Nine factions finalized; verbatim user table stored in `docs/nine_factions.md` (do not alter a single character). `kingdom_8` and `9` approved.
+- **D13** License files record only user-provided facts and verbatim originals; agents must not invent terms, authors, or license types. Copy third-party OSS license texts (e.g., TLD) into `docs/licenses/` and credit them.
+- **D14** Quality over filler: leave equipment slots empty if no matching asset exists; report gaps proactively rather than padding with stand-ins.
+- **D15** Unified & unique color schemes: helmets, armor, and garments within a faction share one palette across low and high tiers. Do not reuse helmets/armor across factions. No sashimono back-banners—faction identity comes from consistent color.
+- **D16** Chinese display strings insert a space between every Han character (matching existing CSVs), handled uniformly by generators—never by hand.
+- **D17** Do not modify settlement assignments or castle-name research until the map is selected (settlements are read-only in this round).
+- **D18** Do not adopt WSE2 (user decision); run minimal experiments before greenlighting mechanics work, approved item by item.
