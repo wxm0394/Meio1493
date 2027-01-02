@@ -526,3 +526,20 @@ menu_meio1493_coup_opening|明 应 二 年 四 月 （1493 年 4 月 ）——�
 mno_meio1493_coup_back_yoshiki|誓 死 辅 佐 流 亡 将 军 足 利 义 材 复 国 （ 前 往 山 口 大 内 馆 面 见 义 材 ） 。
 mno_meio1493_coup_back_hosokawa|拥 护 管 领 细 川 政 元 与 京 都 新 幕 府 。
 mno_meio1493_coup_stay_neutral|静 观 九 家 争 锋 ， 暂 不 站 队 （ 获 得 500 文 盘 缠 ） 。
+mno_town_vc_shipyard|前 往 战 国 水 军 造 船 所（船 坞）。
+mno_camp_vc_naval_ops|检 阅 战 国 水 军 舰 队 与 航 海 事 务。
+menu_vc_shipyard_main|{s12} 战 国 水 军 造 船 所^现 有 船 只：{reg1} / 10 | 舰 队 总 载 员：{reg2} 人 | 当 前 部 队：{reg7} 人^旗 舰：{s11} | 平 均 船 体 耐 久：{reg3}%^在 此 可 建 造 各 型 战 国 战 船、修 缮 受 损 船 体，或 直 接 扬 帆 出 海。
+mno_vc_shipyard_set_sail|率 领 战 国 舰 队 从 此 港 扬 帆 出 海。
+mno_vc_buy_atakebune|建 造 大 安 宅 船（载 员 90，18000 文）。
+mno_vc_buy_sekibune|建 造 关 船（载 员 55，10000 文）。
+mno_vc_buy_kangosen|建 造 勘 合 商 船（载 员 65，8500 文）。
+mno_vc_buy_hayabune|建 造 早 船（载 员 35，6000 文）。
+mno_vc_buy_kobaya|建 造 小 早（载 员 20，3200 文）。
+mno_vc_buy_barge|建 造 沿 岸 驳 船（载 员 25，2200 文）。
+mno_vc_shipyard_repair_all|全 面 修 缮 受 损 舰 队 船 体（{reg4} 文）。
+mno_vc_shipyard_sell_ship|退 役 并 出 售 最 新 一 艘 船 只（返 还 50% 货 款）。
+mno_vc_shipyard_leave|返 回 城 镇 广 场。
+menu_vc_naval_camp|战 国 水 军 舰 队 名 册^现 有 船 只：{reg1} / 10 | 舰 队 总 载 员：{reg2} 人 | 当 前 部 队：{reg7} 人^旗 舰：{s11} | 平 均 船 体 耐 久：{reg3}%^沿 海 造 船 港：三 国、敦 贺、堺、德 岛、冈 山、下 关、博 多。
+mno_vc_camp_disembark_coast|在 附 近 海 岸 靠 岸 登 陆。
+mno_vc_camp_rescue_sakai|紧 急 返 航 堺 港（海 上 卡 死 脱 离）。
+mno_vc_camp_naval_back|返 回 营 地 菜 单。

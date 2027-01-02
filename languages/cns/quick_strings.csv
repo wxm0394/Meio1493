@@ -475,3 +475,17 @@ qstr_You_step_into_the_steaming_bathhouse._Press_TAB_to_leave.|你 踏 入 热 �
 qstr_Exiled_Shogun_Ashika|流 亡 将 军 足 利 义 材 正 在 山 口 （ 大 内 家 领 地 ） 领 主 大 厅 等 候 ， 前 往 与 他 对 话 即 可 开 启 复 国 线 ！
 qstr_Word_of_your_loyalty|你 效 忠 管 领 细 川 政 元 的 消 息 迅 速 传 遍 京 都 与 畿 内 。
 qstr_You_keep_your_counse|你 按 兵 不 动 。 坊 间 传 闻 遭 废 黜 的 将 军 足 利 义 材 已 避 难 于 周 防 山 口 。
+qstr_Coastal_Barge|沿 岸 驳 船
+qstr_Atakebune_Warship|大 安 宅 船
+qstr_Sekibune_Warship|关 船
+qstr_Hayabune_Raider|早 船
+qstr_Kobaya_Skiff|小 早
+qstr_Kangosen_Trade_Junk|勘 合 商 船
+qstr_Naval_Victory!_Captu|海 战 大 捷！俘 获 敌 军 {s10}（耐 久 {reg10}%）。
+qstr_Commissioned_a_new_{|新 造 的 {s10} 已 编 入 你 的 战 国 舰 队！
+qstr_Fleet_overloaded_({r|舰 队 超 载（{reg11} 人 / 载 员 上 限 {reg12} 人），请 先 增 购 船 只！
+qstr_Sengoku_fleet_weighs|战 国 舰 队 起 锚 出 航！一 帆 风 顺。
+qstr_Shipwrights_have_res|船 匠 已 将 你 舰 队 全 部 船 只 的 耐 久 修 复 至 100%。
+qstr_Sold_{s10}_for_{reg1|已 出 售 {s10}，获 得 {reg13} 文。
+qstr_Disembarked_safely_o|已 安 全 在 海 岸 登 陆。
+qstr_Fleet_safely_returne|舰 队 已 安 全 返 航 至 堺 港。
