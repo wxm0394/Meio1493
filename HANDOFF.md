@@ -119,3 +119,14 @@
 ## 红线 boundary bend 记录（2026-12-15）
 - 经用户 2026-12-15 授权，s5 改动已进入 `module_animations.py`、`module_mission_templates.py`、`module_scripts.py`（动作/测试台/脚本终态）；上表红线逻辑（成人触发器 `type += 2` / `type -= 2`、性别判断函数）未被触动，今后改动仍须避开。
 - `module_troops.py`、`header_troops.py`、`module_skins.py` 本次未碰；animations 第 503~514 条与合入前 main 逐条一致。
+
+## S11 记录（2027-01-02）— 战国水军海战系统（VC 架构）与安全 P1/P2 建模整合
+- 分支：`feat/s11-naval-and-safe-p1-p2`（基于 `origin/main` `fdd13bb`，零触碰五大红线文件）。
+- **安全 P1/P2 建模管线**：
+  - `touhou_p1_items.py`（101 件 1493 日式冷兵器与足具，剔除 8 件火枪/霰弹枪/作弊装，修复 `hit_points` 与 9 阵营挂载）。
+  - `touhou_p2_scene_props.py`（239 件日式建筑与场景物件，剔除 6 件火车/现代/巫女物件，零跨 mod 触发器）。
+  - `tools/deploy_priority1_2_3_migration.py` 重写为严格 BRF v1 `material` chunk 专属着色器降级器（仅改 material chunk 内非原生 shader，绝不损坏 `material` chunk 头、网格名与蒙皮着色器，并自动清理历史 P3 残留）。
+- **战国水军海战系统（`vc_naval_*`）**：
+  - 新增 `vc_naval_constants.py` / `vc_naval_scene_props.py` / `vc_naval_scripts.py` / `vc_naval_game_menus.py` / `vc_naval_mission_templates.py`，采用隔离槽位（`party >= 400`, `agent >= 130`, `prop >= 50`），零 WSE 指令。
+  - 支持 7 大沿海港（三国、敦贺、堺、德岛、冈山、下关、博多）建造/修缮/出售 6 型战国战船（大安宅船/关船/早船/小早/勘合商船/沿岸驳船）、10 船舰队编组、营地靠岸/堺港脱困、海战船体损耗与战后俘船。
+  - 新增 `tools/build_naval_collision_brf.py`（8 型既有船体 BRF 与 `bo_*` 碰撞体巡检）与 `tools/verify_vc_naval.py`。

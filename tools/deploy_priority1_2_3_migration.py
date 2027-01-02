@@ -1,258 +1,299 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-deploy_priority1_2_3_migration.py
-一键批量无损迁移部署脚本 (Touhou Gensokyo Warfare → Meio1493)
+tools/deploy_priority1_2_3_migration.py
+Meio1493 安全 P1/P2 战国资产部署脚本（零红线 ModMerger 管线）
 
-本脚本记录并可复现三批优先级的全量资产迁移：
-  P1: 日本战国装备与靴子 (Gekokujo weapons + boots)
-  P2: 建筑、场景与大型道具 (8 scene/building BRFs + 245 scene props)
-  P3: 武器、防具、角色模型、特效与旗帜 (49 BRFs + 1243 items)
-
-迁移内容：
-  1. BRF 资源包复制到 Resource/
-  2. DDS 材质贴图复制到 Textures/
-  3. module.ini 注册 load_mod_resource / load_module_resource
-  4. item_kinds1.txt 追加物品条目 (P1: 103, P3: 1243)
-  5. scene_props.txt 追加场景道具条目 (P2: 245)
-
-用法:
-  python3 tools/deploy_priority1_2_3_migration.py
-
-前置条件:
-  - 源模组路径: ../Touhou Gensokyo Warfare/
-  - 目标模组路径: 当前工作目录 (Meio1493)
+修复要点（取代 fdd13bb 旧版破坏性脚本）：
+1. 彻底移除 P3 东方/拿破仑火枪/核心系统覆盖 BRF，并自动清理 ../Resource/ 与 ../module.ini 中可能残留的 P3 污染。
+2. 修正目录层级：SOURCE_DIR = Meio1493_source/，TARGET_MOD = ../ (Meio1493)，SOURCE_MOD = ../../Touhou Gensokyo Warfare。
+3. 从源目录重新拷贝干净的 10 个 P1/P2 BRF（覆盖此前可能被盲替损坏的副本），仅使用严格 BRF Material 结构体解析器
+   修改 material 记录内的 shader 字段（绝不碰顶层块头 "material"、模型名、材质名与原生蒙皮着色器），
+   蒙皮自定义着色器降级为 agent_shader，非蒙皮自定义着色器降级为 diffuse_shader。
+4. 保留 BRF 内原始大小写同步 DDS 贴图到 ../Textures/（适配 Linux 大小写敏感文件系统）。
+5. 绝不直接拼接编译产物 item_kinds1.txt / scene_props.txt；物品与道具由 touhou_p1_items.py 与
+   touhou_p2_scene_props.py 经 ModMerger + python2 ./compile.py 编译产出。
 """
-
+import argparse
 import os
 import re
 import shutil
+import struct
+import sys
 
-# === 路径配置 ===
-SOURCE_MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                          "..", "Touhou Gensokyo Warfare")
-TARGET_MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE_RES = os.path.join(SOURCE_MOD, "Resource")
-SOURCE_TEX = os.path.join(SOURCE_MOD, "Textures")
-TARGET_RES = os.path.join(TARGET_MOD, "Resource")
-TARGET_TEX = os.path.join(TARGET_MOD, "Textures")
-TARGET_INI = os.path.join(TARGET_MOD, "module.ini")
-TARGET_ITEMS = os.path.join(TARGET_MOD, "item_kinds1.txt")
-TARGET_PROPS = os.path.join(TARGET_MOD, "scene_props.txt")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SOURCE_DIR = os.path.dirname(SCRIPT_DIR)          # Meio1493_source
+TARGET_MOD = os.path.dirname(SOURCE_DIR)          # Meio1493
+DEFAULT_SRC_MOD = os.path.join(os.path.dirname(TARGET_MOD), "Touhou Gensokyo Warfare")
 
-# === P1: Gekokujo 装备 ===
 P1_BRFS = ["gekokujo_weapons", "gekokujo_boots"]
-
-# === P2: 建筑与场景 ===
 P2_BRFS = [
     "50_tianzhao_building", "fort", "sencea", "senceb",
-    "sencec", "senced", "sencee", "sencelife"
+    "sencec", "senced", "sencee", "sencelife",
 ]
+ALLOWED_BRFS = P1_BRFS + P2_BRFS
 
-# === P3: 武器、防具、角色、特效、旗帜 ===
-P3_BRFS = [
-    "materials", "multiplayer", "std_banners", "std_banners_default",
-    "std_flags_vertical", "particles_2", "th_shaders", "th_face",
-    "th_materials", "th_ani", "map_icons_th", "renwu", "renwub",
-    "renwuc", "renwud", "wuqi", "cwr", "th_item", "th_armor",
-    "th_weapons", "th_skin", "th_test", "renwue", "renwuf",
-    "wuqib", "r_ani", "mtl", "touhou_particles", "fly",
-    "llew", "mm_british_firearms", "mm_french_firearms", "mm_german_firearms",
+# 此前旧脚本可能误导入的 P3 东方/火枪/着色器污染包（绝对不删核心 CommonRes 同名包以外的原有 Meio1493 包）
+P3_CLEANUP_BRFS = [
+    "th_shaders", "th_face", "th_materials", "th_ani", "map_icons_th",
+    "renwu", "renwub", "renwuc", "renwud", "wuqi", "cwr", "th_item",
+    "th_armor", "th_weapons", "th_skin", "th_test", "renwue", "renwuf",
+    "wuqib", "r_ani", "mtl", "touhou_particles", "fly", "llew",
+    "mm_british_firearms", "mm_french_firearms", "mm_german_firearms",
     "mm_russian_firearms", "mm_shaders", "ani_crouch_down", "th_horse",
     "th_miko", "renwug", "th_newface_a", "th_newadd_item", "th_mesh",
-    "wuqi_new", "renwu_new", "anim_spearwall", "book", "cg",
-    "beard", "th_Koakuma"
+    "wuqi_new", "renwu_new", "anim_spearwall", "book", "cg", "th_Koakuma",
 ]
 
-ALL_BRFS = P1_BRFS + P2_BRFS + P3_BRFS
+VALID_BRF_CHUNKS = {
+    "rfver ", "rfver", "texture", "material", "mesh", "body",
+    "skeleton", "animation", "shader", "end",
+}
+
+NATIVE_SHADER_PREFIXES = (
+    "standart_shader", "specular_shader", "diffuse_shader", "agent_shader",
+    "iron_shader", "flora_shader", "water_shader", "simple_shader",
+    "envmap_shader", "hair_shader", "face_shader", "map_", "dot3",
+    "bump_static", "tex_mul_color", "font_uniform", "no_shading",
+    "soft_sun", "rotten_", "ocean_shader", "skybox_shader",
+)
+UNSAFE_SHADER_MARKERS = (
+    "_instanced", "cwe_", "th_", "mm_", "_noterraincolor", "custom_",
+)
 
 
-def copy_brfs():
-    """复制所有 BRF 文件到目标 Resource/"""
-    copied = 0
-    for brf in ALL_BRFS:
-        src = os.path.join(SOURCE_RES, f"{brf}.brf")
-        dst = os.path.join(TARGET_RES, f"{brf}.brf")
-        if os.path.isfile(src):
-            shutil.copyfile(src, dst)
-            copied += 1
-            print(f"  [BRF] {brf}.brf ({os.path.getsize(dst):,} bytes)")
-        else:
-            print(f"  [SKIP] {brf}.brf not found in source")
-    print(f"Total BRFs copied: {copied}")
-    return copied
+def is_safe_native_shader(name):
+    low = name.lower()
+    if any(m in low for m in UNSAFE_SHADER_MARKERS):
+        return False
+    return low.startswith(NATIVE_SHADER_PREFIXES)
 
 
-def copy_textures():
-    """提取 BRF 引用的 DDS 贴图并复制到目标 Textures/"""
-    all_dds_refs = set()
-    for brf in ALL_BRFS:
-        p = os.path.join(TARGET_RES, f"{brf}.brf")
-        if not os.path.isfile(p):
-            continue
-        data = open(p, "rb").read()
-        for m in re.finditer(rb"[A-Za-z0-9_\-\.]{3,}", data):
-            token = m.group().decode("ascii", errors="ignore").lower()
-            if token.endswith(".dds"):
-                all_dds_refs.add(token)
+def _read_str(buf, pos):
+    if pos + 4 > len(buf):
+        raise ValueError("EOF reading str len")
+    slen = struct.unpack_from("<I", buf, pos)[0]
+    pos += 4
+    if slen > 512 or pos + slen > len(buf):
+        raise ValueError(f"Invalid str len {slen} at {pos}")
+    s = buf[pos : pos + slen].decode("latin1")
+    return s, pos + slen
 
-    existing_dds = set(f.lower() for f in os.listdir(TARGET_TEX) if f.lower().endswith(".dds"))
-    missing_dds = all_dds_refs - existing_dds
 
-    copied = 0
-    for dds in sorted(missing_dds):
-        src = os.path.join(SOURCE_TEX, dds)
-        dst = os.path.join(TARGET_TEX, dds)
-        if os.path.isfile(src):
-            shutil.copyfile(src, dst)
-            copied += 1
-        else:
-            for f in os.listdir(SOURCE_TEX):
-                if f.lower() == dds:
-                    shutil.copyfile(os.path.join(SOURCE_TEX, f), dst)
-                    copied += 1
+def _pack_str(s):
+    b = s.encode("latin1")
+    return struct.pack("<I", len(b)) + b
+
+
+def _parse_and_downgrade_material_chunk(buf, chunk_start):
+    """严格解析 Warband BRF v1 material 区块，仅替换其中非原生 shader 字段。
+    验证结束位置严格对齐下一个合法 BRF 顶级块头，否则回退不改写。
+    """
+    hdr, pos = _read_str(buf, chunk_start)
+    if hdr != "material":
+        return None
+    if pos + 4 > len(buf):
+        return None
+    count = struct.unpack_from("<I", buf, pos)[0]
+    pos += 4
+    if count > 5000:
+        return None
+
+    # Try standard Warband v1 material layout:
+    # name(str), flags(u32), shader(str), diffA(str), diffB(str), bump(str), env(str), spec(str), 4 floats(16B), render_order(u32)
+    # Also try older layout without diffB/render_order if needed.
+    for str_fields, tail_bytes in [(5, 20), (5, 16), (4, 20), (4, 16)]:
+        cur = pos
+        out = bytearray(_pack_str("material") + struct.pack("<I", count))
+        replaced = []
+        ok = True
+        try:
+            for _ in range(count):
+                mat_name, cur = _read_str(buf, cur)
+                if cur + 4 > len(buf):
+                    ok = False
                     break
-    print(f"Total DDS textures copied: {copied} (of {len(missing_dds)} missing)")
-    return copied
+                flags_raw = buf[cur : cur + 4]
+                cur += 4
+                shader_name, cur = _read_str(buf, cur)
+                new_shader = shader_name
+                if shader_name and not is_safe_native_shader(shader_name):
+                    if "skin" in shader_name.lower():
+                        new_shader = "agent_shader"
+                    elif "envmap" in shader_name.lower() or "metal" in shader_name.lower():
+                        new_shader = "iron_shader"
+                    else:
+                        new_shader = "diffuse_shader"
+                    replaced.append((mat_name, shader_name, new_shader))
 
-
-def register_ini():
-    """在 module.ini 中注册所有 BRF"""
-    with open(TARGET_INI, "r", encoding="utf-8", errors="ignore") as f:
-        content = f.read()
-
-    added = 0
-    for brf in ALL_BRFS:
-        pattern = rf"load_(mod|module)_resource\s*=\s*{re.escape(brf)}\b"
-        if not re.search(pattern, content):
-            content += f"\nload_mod_resource = {brf}"
-            added += 1
-
-    if added:
-        with open(TARGET_INI, "w", encoding="utf-8") as f:
-            f.write(content)
-    print(f"module.ini: {added} new registrations added")
-    return added
-
-
-def parse_items(path):
-    with open(path, "rb") as f:
-        content = f.read().decode("utf-8", errors="ignore")
-    lines = content.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    items = []
-    curr = []
-    for line in lines[2:]:
-        if line.startswith(" itm_") or line.startswith("itm_"):
-            if curr:
-                items.append(curr)
-            curr = [line]
-        elif curr:
-            curr.append(line)
-    if curr:
-        items.append(curr)
-    return items
-
-
-def append_items():
-    """从 Touhou item_kinds1.txt 追加缺失物品到 Meio1493"""
-    t_items = parse_items(os.path.join(SOURCE_MOD, "item_kinds1.txt"))
-    m_items = parse_items(TARGET_ITEMS)
-
-    m_regular = [i for i in m_items if i[0].split()[0] != "itm_items_end"]
-    m_end = [i for i in m_items if i[0].split()[0] == "itm_items_end"]
-    m_ids = set(i[0].split()[0] for i in m_regular)
-
-    seen = set(m_ids)
-    missing = []
-    for itm in t_items:
-        iid = itm[0].split()[0]
-        if iid != "itm_items_end" and iid not in seen:
-            missing.append(itm)
-            seen.add(iid)
-
-    new_count = len(m_regular) + len(missing) + len(m_end)
-    out = ["itemsfile version 3", f"{new_count}"]
-    for i in m_regular:
-        out.extend(i)
-    for i in missing:
-        out.extend(i)
-    for i in m_end:
-        out.extend(i)
-
-    with open(TARGET_ITEMS, "wb") as f:
-        f.write("\r\n".join(out).encode("utf-8"))
-    print(f"item_kinds1.txt: {len(missing)} items appended, total {new_count}")
-    return len(missing)
-
-
-def parse_props(path):
-    with open(path, "rb") as f:
-        content = f.read().decode("utf-8", errors="ignore")
-    lines = content.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    props = []
-    curr = []
-    for line in lines[2:]:
-        if line.startswith("spr_"):
-            if curr:
-                props.append(curr)
-            curr = [line]
-        elif curr:
-            curr.append(line)
-    if curr:
-        props.append(curr)
-    return props
-
-
-def append_props():
-    """从 Touhou scene_props.txt 追加缺失场景道具到 Meio1493"""
-    t_props = parse_props(os.path.join(SOURCE_MOD, "scene_props.txt"))
-    m_props = parse_props(TARGET_PROPS)
-    m_ids = set(p[0].split()[0] for p in m_props if p[0].split())
-
-    # 提取 P2 BRF 的 mesh 名称
-    mesh_names = set()
-    for brf in P2_BRFS:
-        p = os.path.join(TARGET_RES, f"{brf}.brf")
-        if not os.path.isfile(p):
+                out += _pack_str(mat_name) + flags_raw + _pack_str(new_shader)
+                for _sf in range(str_fields):
+                    tex_s, cur = _read_str(buf, cur)
+                    out += _pack_str(tex_s)
+                if cur + tail_bytes > len(buf):
+                    ok = False
+                    break
+                out += buf[cur : cur + tail_bytes]
+                cur += tail_bytes
+            if not ok:
+                continue
+            # Strictly verify we landed on a valid next top-level BRF chunk header!
+            next_hdr, _ = _read_str(buf, cur)
+            if next_hdr in VALID_BRF_CHUNKS:
+                return cur, bytes(out), replaced
+        except ValueError:
             continue
-        data = open(p, "rb").read()
-        for m in re.finditer(rb"[A-Za-z0-9_\-\.]{3,}", data):
-            mesh_names.add(m.group().decode("ascii", errors="ignore").lower())
+    return None
 
-    matched = []
-    for p in t_props:
-        parts = p[0].split()
-        if len(parts) >= 4 and parts[3].lower() in mesh_names:
-            matched.append(p)
 
-    new_props = [p for p in matched if p[0].split()[0] not in m_ids]
-    new_count = len(m_props) + len(new_props)
+def downgrade_brf_materials_strict(brf_path):
+    """仅定位合法顶级 'material' 区块并安全降级其中的 shader 字符串，绝不破坏块头或网格名。"""
+    with open(brf_path, "rb") as f:
+        buf = f.read()
 
-    out = ["scene_propsfile version 1", f" {new_count}"]
-    for p in m_props:
-        out.extend(p)
-    for p in new_props:
-        out.extend(p)
+    marker = struct.pack("<I", 8) + b"material"
+    search_pos = 0
+    total_replaced = []
+    out_buf = bytearray()
+    last_copied = 0
 
-    with open(TARGET_PROPS, "wb") as f:
-        f.write("\r\n".join(out).encode("utf-8"))
-    print(f"scene_props.txt: {len(new_props)} props appended, total {new_count}")
-    return len(new_props)
+    while True:
+        idx = buf.find(marker, search_pos)
+        if idx < 0:
+            break
+        res = _parse_and_downgrade_material_chunk(buf, idx)
+        if res is not None:
+            end_pos, new_chunk, replaced = res
+            out_buf += buf[last_copied:idx]
+            out_buf += new_chunk
+            last_copied = end_pos
+            search_pos = end_pos
+            total_replaced.extend(replaced)
+        else:
+            search_pos = idx + 1
+
+    if total_replaced:
+        out_buf += buf[last_copied:]
+        with open(brf_path, "wb") as f:
+            f.write(out_buf)
+    return total_replaced
+
+
+def extract_dds_refs_preserve_case(brf_path):
+    """提取 BRF 中引用的 .dds 文件名，严格保留原始大小写（适配 Linux ext4）。"""
+    data = open(brf_path, "rb").read()
+    refs = set()
+    for m in re.finditer(rb"[A-Za-z0-9_\-\.]{3,}\.[Dd][Dd][Ss]", data):
+        refs.add(m.group().decode("ascii", errors="ignore"))
+    return refs
+
+
+def cleanup_p3(target_res, target_ini):
+    removed_brfs = 0
+    for brf in P3_CLEANUP_BRFS:
+        p = os.path.join(target_res, f"{brf}.brf")
+        if os.path.isfile(p):
+            os.remove(p)
+            removed_brfs += 1
+    removed_ini = 0
+    if os.path.isfile(target_ini):
+        with open(target_ini, "r", encoding="utf-8", errors="ignore") as f:
+            lines = f.readlines()
+        new_lines = []
+        ban_set = set(b.lower() for b in P3_CLEANUP_BRFS)
+        for line in lines:
+            m = re.match(r"^\s*load_(?:mod|module)_resource\s*=\s*([^\s#]+)", line, re.I)
+            if m and m.group(1).lower() in ban_set:
+                removed_ini += 1
+                continue
+            new_lines.append(line)
+        if removed_ini:
+            with open(target_ini, "w", encoding="utf-8") as f:
+                f.writelines(new_lines)
+    print(f"[Step 0] 清理残留 P3 污染: 删除 {removed_brfs} 个 BRF, 移除 {removed_ini} 条 module.ini 注册")
+
+
+def copy_and_downgrade_brfs(src_res, target_res):
+    if not os.path.isdir(src_res):
+        print(f"[ERROR] 源 Resource 目录不存在: {src_res}")
+        sys.exit(1)
+    src_map = {f.lower(): f for f in os.listdir(src_res) if f.lower().endswith(".brf")}
+    copied = 0
+    for brf in ALLOWED_BRFS:
+        fname = src_map.get(f"{brf}.brf".lower())
+        if not fname:
+            print(f"  [SKIP] 源目录未找到 {brf}.brf")
+            continue
+        src = os.path.join(src_res, fname)
+        dst = os.path.join(target_res, f"{brf}.brf")
+        shutil.copyfile(src, dst)
+        replaced = downgrade_brf_materials_strict(dst)
+        copied += 1
+        print(f"  [BRF] {brf}.brf ({os.path.getsize(dst):,} bytes) | 安全降级 shader: {len(replaced)} 处")
+        for mat_n, old_s, new_s in replaced[:6]:
+            print(f"        {mat_n}: {old_s} -> {new_s}")
+    print(f"[Step 1] 完成拷贝并安全降级 {copied}/{len(ALLOWED_BRFS)} 个 P1/P2 BRF")
+
+
+def copy_textures_case_exact(src_tex, target_tex, target_res):
+    if not os.path.isdir(src_tex) or not os.path.isdir(target_tex):
+        print(f"[WARN] 跳过贴图同步（目录不存在）: src={src_tex}, dst={target_tex}")
+        return
+    src_map = {f.lower(): f for f in os.listdir(src_tex) if f.lower().endswith(".dds")}
+    existing_exact = set(os.listdir(target_tex))
+    refs = set()
+    for brf in ALLOWED_BRFS:
+        p = os.path.join(target_res, f"{brf}.brf")
+        if os.path.isfile(p):
+            refs.update(extract_dds_refs_preserve_case(p))
+    copied = 0
+    for ref in sorted(refs):
+        if ref in existing_exact:
+            continue
+        src_name = src_map.get(ref.lower())
+        if src_name:
+            shutil.copyfile(os.path.join(src_tex, src_name), os.path.join(target_tex, ref))
+            existing_exact.add(ref)
+            copied += 1
+    print(f"[Step 2] Linux 精确大小写贴图同步完成: 新增 {copied} 张 (共扫描引用 {len(refs)} 张)")
+
+
+def register_ini(target_ini):
+    if not os.path.isfile(target_ini):
+        print(f"[ERROR] 未找到 {target_ini}")
+        sys.exit(1)
+    with open(target_ini, "r", encoding="utf-8", errors="ignore") as f:
+        content = f.read()
+    added = 0
+    for brf in ALLOWED_BRFS:
+        if not re.search(rf"load_(?:mod|module)_resource\s*=\s*{re.escape(brf)}\b", content, re.I):
+            if not content.endswith("\n"):
+                content += "\n"
+            content += f"load_mod_resource = {brf}\n"
+            added += 1
+    if added:
+        with open(target_ini, "w", encoding="utf-8") as f:
+            f.write(content)
+    print(f"[Step 3] module.ini 注册完成: 新增 {added} 条 (总允许列表 {len(ALLOWED_BRFS)} 个 P1/P2 BRF)")
 
 
 def main():
-    print("=== Priority 1/2/3 Migration Deployment ===")
-    print("\n[Step 1] Copying BRF files...")
-    copy_brfs()
-    print("\n[Step 2] Copying DDS textures...")
-    copy_textures()
-    print("\n[Step 3] Registering in module.ini...")
-    register_ini()
-    print("\n[Step 4] Appending items to item_kinds1.txt...")
-    append_items()
-    print("\n[Step 5] Appending props to scene_props.txt...")
-    append_props()
-    print("\n=== Deployment complete ===")
+    parser = argparse.ArgumentParser(description="Meio1493 安全 P1/P2 资产部署工具")
+    parser.add_argument("--source-mod", default=DEFAULT_SRC_MOD, help="Touhou Gensokyo Warfare 目录路径")
+    args = parser.parse_args()
+
+    target_res = os.path.join(TARGET_MOD, "Resource")
+    target_tex = os.path.join(TARGET_MOD, "Textures")
+    target_ini = os.path.join(TARGET_MOD, "module.ini")
+    src_res = os.path.join(args.source_mod, "Resource")
+    src_tex = os.path.join(args.source_mod, "Textures")
+
+    print(f"=== Meio1493 Safe P1/P2 Deployment ===\n  TARGET_MOD: {TARGET_MOD}\n  SOURCE_MOD: {args.source_mod}")
+    cleanup_p3(target_res, target_ini)
+    copy_and_downgrade_brfs(src_res, target_res)
+    copy_textures_case_exact(src_tex, target_tex, target_res)
+    register_ini(target_ini)
+    print("=== 完成！请接着执行 python2 ./compile.py 与校验脚本 ===")
 
 
 if __name__ == "__main__":

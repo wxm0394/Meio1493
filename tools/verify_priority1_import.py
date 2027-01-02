@@ -1,66 +1,71 @@
 #!/usr/bin/env python3
-"""Verify Meio1493 item_kinds1.txt integrity after Priority 1 import."""
+# -*- coding: utf-8 -*-
+"""Verify Meio1493 Priority 1 (Gekokujo historical weapons & footwear) ModMerger & BRF integrity."""
+import ast
+import os
+import re
+import struct
 import sys
 
-DST = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/Meio1493/item_kinds1.txt"
-SRC = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/Touhou Gensokyo Warfare/item_kinds1.txt"
-
-
-def parse_items(path):
-    with open(path, "rb") as f:
-        raw = f.read()
-    lines = raw.decode("utf-8", errors="ignore").splitlines()
-    header = lines[0]
-    count = int(lines[1].strip())
-    items = []
-    curr = []
-    for line in lines[2:]:
-        if line.startswith(" itm_"):
-            if curr:
-                items.append(curr)
-                curr = []
-        if line.strip() or curr:
-            curr.append(line)
-    if curr:
-        items.append(curr)
-    return header, count, items
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SOURCE_DIR = os.path.dirname(SCRIPT_DIR)
+TARGET_MOD = os.path.dirname(SOURCE_DIR)
+P1_MODULE = os.path.join(SOURCE_DIR, "touhou_p1_items.py")
+P1_BRFS = ["gekokujo_weapons", "gekokujo_boots"]
+BAN_KW = ("arquebus", "teppo", "shotgun", "pistol", "musket", "rifle", "bullet", "cartridge", "cannon", "_new_new")
 
 
 def main():
-    dst_header, dst_count, dst_items = parse_items(DST)
-    src_header, src_count, src_items = parse_items(SRC)
+    errors = []
+    print("=== Priority 1 Verification (1493 Safe ModMerger) ===")
+    if not os.path.isfile(P1_MODULE):
+        print(f"[FAIL] 缺少 {P1_MODULE}")
+        sys.exit(1)
+    txt = open(P1_MODULE, encoding="utf-8").read()
+    ast.parse(txt, filename=P1_MODULE)
 
-    print(f"DST header: {dst_header!r}, count field: {dst_count}")
-    print(f"DST parsed items: {len(dst_items)}")
-    assert len(dst_items) == dst_count, f"MISMATCH: parsed {len(dst_items)} != header {dst_count}"
-    print("OK: DST item count matches header.")
+    ids = re.findall(r'^\s*\["([^"]+)",\s*"([^"]+)",', txt, re.M)
+    print(f"  touhou_p1_items.py 条目数: {len(ids)}")
+    if len(ids) < 90:
+        errors.append(f"P1 物品数异常偏少: {len(ids)}")
 
-    dst_ids = set(it[0].split()[0] for it in dst_items)
-    src_gekokujo = [it for it in src_items if it[0].strip().startswith("itm_gekokujo_")]
-    missing = [it for it in src_gekokujo if it[0].split()[0] not in dst_ids]
-    print(f"Source gekokujo items: {len(src_gekokujo)}")
-    print(f"Missing from DST: {len(missing)}")
-    assert len(missing) == 0, f"Still missing {len(missing)} items: {[m[0].split()[0] for m in missing[:10]]}"
-    print("OK: All 109 source gekokujo items present in DST.")
+    seen = set()
+    for iid, iname in ids:
+        low = (iid + " " + iname).lower()
+        if any(k in low for k in BAN_KW):
+            errors.append(f"违反 1493 红线的火器/作弊物品混入: {iid} ({iname})")
+        if iid in seen:
+            errors.append(f"重复物品 ID: {iid}")
+        seen.add(iid)
 
-    # Verify itm_items_end is last
-    assert dst_items[-1][0].split()[0] == "itm_items_end", "itm_items_end is not last item!"
-    print("OK: itm_items_end is the last item.")
+    bad_hp = re.findall(r'hit_points\(([1-9]\d*)\)', txt)
+    if bad_hp:
+        errors.append(f"存在非零武器 hit_points 位域污染: {bad_hp[:5]}")
+    if "fac_kingdom_9" not in txt:
+        errors.append("all_kingdoms 缺少 fac_kingdom_7..9 势力")
 
-    # Verify line endings are clean CRLF
-    with open(DST, "rb") as f:
-        raw = f.read()
-    assert b"\r\n" in raw, "No CRLF found!"
-    assert b"\r\r\n" not in raw, "Double CR found!"
-    print("OK: Clean CRLF line endings.")
+    # Local BRF sanity check (if running on Kali)
+    res_dir = os.path.join(TARGET_MOD, "Resource")
+    if os.path.isdir(res_dir):
+        mat_hdr = struct.pack("<I", 8) + b"material"
+        for brf in P1_BRFS:
+            p = os.path.join(res_dir, f"{brf}.brf")
+            if not os.path.isfile(p):
+                errors.append(f"缺少 BRF: {p}")
+            else:
+                raw = open(p, "rb").read()
+                if b"diffuse_shader" in raw and mat_hdr not in raw and b"mesh" in raw:
+                    errors.append(f"{brf}.brf 疑似 material 块头被破坏，请重新运行 deploy_priority1_2_3_migration.py")
+                else:
+                    print(f"  [OK] {brf}.brf ({os.path.getsize(p):,} bytes)")
+    else:
+        print("  [INFO] 非本地运行目录，跳过 ../Resource/*.brf 物理检查")
 
-    # Verify no duplicate item IDs
-    ids = [it[0].split()[0] for it in dst_items]
-    dupes = set(x for x in ids if ids.count(x) > 1)
-    assert not dupes, f"Duplicate item IDs: {dupes}"
-    print("OK: No duplicate item IDs.")
-
-    print("\nALL VERIFICATION CHECKS PASSED.")
+    if errors:
+        for e in errors:
+            print(f"  [FAIL] {e}")
+        sys.exit(1)
+    print("[PASS] Priority 1 全部校验通过！")
 
 
 if __name__ == "__main__":
