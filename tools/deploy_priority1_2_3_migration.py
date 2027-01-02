@@ -118,8 +118,10 @@ def _parse_and_downgrade_material_chunk(buf, chunk_start):
                 shader_name, cur = _read_str(buf, cur)
                 new_shader = shader_name
                 if shader_name and not is_safe_native_shader(shader_name):
-                    if "skin" in shader_name.lower():
+                    if "skin" in shader_name.lower() and "noskin" not in shader_name.lower():
                         new_shader = "agent_shader"
+                    elif "specular" in shader_name.lower():
+                        new_shader = "iron_shader"
                     elif "envmap" in shader_name.lower() or "metal" in shader_name.lower():
                         new_shader = "iron_shader"
                     else:
