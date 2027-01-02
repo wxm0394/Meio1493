@@ -55,3 +55,4 @@ mt_ship_battle_reversed = 53
 mt_meio1493_props_museum = 54
 mt_tpe_tournament_standard = 55
 mt_tpe_tournament_native_gear = 56
+mt_tp_public_bath_visit = 57

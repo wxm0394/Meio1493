@@ -16,10 +16,10 @@ from module_constants import *
 
 # TP_BATH_PROP_START
 tp_bath_scene_props = [
-    ("5_stand_cloth", 0, "stand_cloth", "bo_stand_cloth", []),
+    ("0_3_h_2", 0, "0_3_h_2", "bo_0_3_h_2", []),
     ("5_grate", 0, "grate", "bograte", []),
-    ("5_mill_flour_sack_desk_a", 0, "mill_flour_sack_desk_a", "bo_mill_flour_sack_desk_a", []),
-    ("0_3_h_2", 0, "village_house_a", "bo_village_house_a", []),
+    ("5_mill_flour_sack_desk_a", 0, "mill_flour_sack_desk_a", "0", []),
+    ("5_stand_cloth", 0, "stand_cloth", "0", []),
 ]
 # TP_BATH_PROP_END
 
